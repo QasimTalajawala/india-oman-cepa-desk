@@ -1,0 +1,12 @@
+# downloaded official PDFs and their text (fetch with tools/fetch_sources.sh)
+sources/
+# trade-statistics pages saved by tools/tradestat.py
+ts_*.html
+# local tooling
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.png
+
+!docs/*.png

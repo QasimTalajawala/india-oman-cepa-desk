@@ -314,19 +314,22 @@ function search(q){
   if(!r.length)r=ITEMS.filter(i=>i.h.startsWith(d6.slice(0,2)));
   return r;
  }
- const toks=raw.split(/[^a-z0-9]+/).filter(t=>t.length>1);
+ const STOP=new Set(["kg","kgs","g","gm","mt","ton","tons","tonne","tonnes","ml","ltr","litre","litres","mm","cm","m","pcs","pc","bag","bags","pack","packs","packed","packing","box","boxes","carton","cartons","bulk","of","and","or","for","the","in","with","per","to","from","a","an","new","quality","grade","type","made"]);
+ const toks0=raw.split(/[^a-z0-9]+/).filter(t=>t.length>1&&!/^\d+$/.test(t)),toks=toks0.filter(t=>!STOP.has(t)).length?toks0.filter(t=>!STOP.has(t)):toks0;
  const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
  return ITEMS.map(i=>{
-  const hay=(i.d+" "+i.k).toLowerCase(),words=hay.split(/[^a-z0-9]+/),dw=i.d.toLowerCase().split(/[^a-z0-9]+/);
+  const sg=w=>w.replace(/ies$/,"y").replace(/(?<=[^s])s$/,"");
+  const hay=(i.d+" "+i.k).toLowerCase(),words=hay.split(/[^a-z0-9]+/),dw=i.d.toLowerCase().split(/[^a-z0-9]+/).map(sg),ws=words.map(sg);
   let s=0;
   for(const t of toks){
-   if(dw.includes(t))s+=4;
-   else if(words.includes(t))s+=3;
+   const ts=sg(t);
+   if(dw.includes(ts))s+=4;
+   else if(ws.includes(ts))s+=3;
    else if(words.some(w=>w.startsWith(t)||(t.length>4&&t.startsWith(w)&&w.length>3)))s+=2;
    else if(hay.includes(t))s+=1;
   }
   return [i,s+((i.f===S.dir||i.f==="B")?0.5:0)];
- }).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]||tv(b[0])-tv(a[0])).map(x=>x[0]);
+ }).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]||tv(b[0])-tv(a[0])).filter((x,_,A)=>toks.length<2||x[1]>=A[0][1]*0.45).map(x=>x[0]);
 }
 /* when an 8-digit code is typed, select that national line */
 function pickNational(q){
@@ -370,7 +373,6 @@ function pathHtml(l,p){
  const P=pathPts(l);if(!P||P[1].v==null)return "";
  const mx=Math.max(...P.map(x=>x.v),0.01);
  if(P.length<=2)return "";
- if(false)return `<div class="hb"><div><span>MFN base rate, 2022</span><i style="width:${P[0].v/mx*100}%"></i><b>${pct(P[0].v)}</b></div><div class="c"><span>${l.k==="TRC"?"CEPA rate":"CEPA rate, from 1 Jun 2026"}</span><i style="width:${P[1].v/mx*100}%"></i><b>${pct(P[1].v)}</b></div></div>`;
  const last=P.length-1;
  return `<div class="path" role="img" aria-label="Duty by CEPA year: ${P.map(x=>(x.b?"base ":"year "+x.y+" ")+pct(x.v)).join(", ")}">${P.map((x,i)=>`<div class="${x.b?"b":x.now?"now":i===last?"end":"mid"}"><span>${pct(x.v)}</span><i style="height:${x.v/mx*80}%"></i></div>`).join("")}</div>
  <div class="yrs">${P.map(x=>`<span>${x.b?"Base":x.y}</span>`).join("")}</div>
@@ -855,7 +857,8 @@ function suggest(){
  if(q.length<2){SG.hidden=true;return}
  const r=search(q).slice(0,7),p=party(S.dir);
  if(!r.length){SG.hidden=true;return}
- SG.innerHTML=r.map(i=>`<button type="button" role="option" data-h="${i.h}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumShort(i,p))}</span></span></button>`).join("");
+ SG.innerHTML=r.map(i=>`<button type="button" role="option" data-h="${i.h}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumShort(i,p))}</span></span></button>`).join("")
+  +`<div class="sgf"><button type="button" data-act="search">Search for “${esc(q.length>40?q.slice(0,40)+"…":q)}”</button>${aiReady?`<button type="button" data-act="ai">Classify with AI</button>`:""}</div>`;
  SG.hidden=false;
 }
 $("#sform").onsubmit=ev=>{ev.preventDefault();doSearch($("#q").value)};
@@ -863,7 +866,7 @@ $("#q").oninput=suggest;
 $("#q").onfocus=suggest;
 $("#q").onkeydown=ev=>{if(ev.key==="ArrowDown"&&!SG.hidden){ev.preventDefault();SG.querySelector("button").focus()}else if(ev.key==="Escape")SG.hidden=true};
 SG.onkeydown=ev=>{const bs=[...SG.querySelectorAll("button")],i=bs.indexOf(document.activeElement);if(ev.key==="ArrowDown"){ev.preventDefault();(bs[i+1]||bs[i]).focus()}else if(ev.key==="ArrowUp"){ev.preventDefault();i<=0?$("#q").focus():bs[i-1].focus()}else if(ev.key==="Escape"){SG.hidden=true;$("#q").focus()}};
-SG.onclick=ev=>{const b=ev.target.closest("button[data-h]");if(!b)return;S.q=$("#q").value;openH(b.dataset.h)};
+SG.onclick=ev=>{const a=ev.target.closest("button[data-act]");if(a){SG.hidden=true;if(a.dataset.act==="ai")$("#aibtn").click();else doSearch($("#q").value);return}const b=ev.target.closest("button[data-h]");if(!b)return;S.q=$("#q").value;openH(b.dataset.h)};
 document.addEventListener("click",ev=>{if(!ev.target.closest(".qbox"))SG.hidden=true});
 $("#aibtn").onclick=()=>{SG.hidden=true;if(S.view!=="home"&&S.view!=="lookup"){if(S.sel)location.hash="hs-"+S.sel;else location.hash=""}aiClassify()};
 $("#brand").onclick=ev=>{ev.preventDefault();S.q="";S.miss="";$("#q").value="";$("#aiout").innerHTML="";SG.hidden=true;if(location.hash&&location.hash!=="#")location.hash="";else route(true)};
