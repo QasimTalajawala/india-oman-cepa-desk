@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India–Oman CEPA Desk</title>
+<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement: enter a product description or HS code to see the import duty with and without CEPA, the rules of origin and the documents needed. Includes an origin self-check calculator, step-by-step document checklists and a data-provenance view. Looks like a trade desk with a deep sea-teal header and red accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1517);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4f616a,#a1b3ba);
+--line:light-dark(#d8e1e4,#26363c);--panel:light-dark(#f2f7f8,#142126);--sea:light-dark(#0b3a45,#0a2a32);
+--red:light-dark(#c8102e,#ff6b7d);--redbg:light-dark(#fdecef,#3a1820);--saf:light-dark(#b85c0f,#ffad5c);
+--teal:light-dark(#0d6b7a,#5cc6d6);--blue:light-dark(#2b56a8,#8fb2ff);--amber:light-dark(#8a5a00,#f0c060);--ambg:light-dark(#fff4dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+
+/* header */
+header{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+header svg.sea{position:absolute;inset:auto 0 0 0;width:100%;height:120px;opacity:.5;pointer-events:none}
+.note{display:inline-block;background:#ffffff1f;border:1px solid #ffffff40;border-radius:6px;padding:4px 10px;font-size:13px;margin-bottom:14px}
+.sub{color:#cfe3e7;max-width:66ch;margin:10px 0 22px}
+.dir{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.dir button{min-height:44px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:#fff;padding:8px 18px;font-weight:600}
+.dir button[aria-pressed=true]{background:#fff;color:#0b3a45;border-color:#fff}
+.dir small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1 1 280px;min-height:52px;border-radius:10px;border:0;padding:0 16px;background:#fff;color:#13242e;font-size:17px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+:root:not([data-theme=light]) .btn.pri{color:#1a0b0e}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .btn.pri{color:#fff}}
+:root[data-theme=light] .btn.pri{color:#fff}
+header .btn{min-height:52px;border:0}
+header .btn.ghost{background:#ffffff22;color:#fff;border:1px solid #ffffff55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px;align-items:center}
+.chips button{border:1px solid #ffffff44;background:transparent;color:#e7f3f5;border-radius:999px;padding:6px 12px;min-height:36px}
+
+/* tabs */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;padding:14px 14px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+main section[hidden]{display:none}
+
+/* lookup layout */
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.list{max-height:46vh;overflow-y:auto;border-bottom:1px solid var(--line);padding-bottom:6px}}
+@media(min-width:861px){.grid>div:first-child{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;padding-right:4px}}
+.list{display:flex;flex-direction:column;gap:6px}
+.list button{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+.list button[aria-current=true]{border-color:var(--red);background:var(--redbg)}
+.hs{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list .d{font-size:14px;line-height:1.35}
+.list .fl{font-size:13px;color:var(--mute)}
+.meta{color:var(--mute);font-size:14px}
+.ai{border:1px solid var(--teal);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--panel)}
+.ai p{margin:6px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);background:var(--bg)}
+.card+.card{margin-top:18px}
+.head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:6px}
+.head .hs{font-size:clamp(26px,3vw,36px);color:var(--red)}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+@media(max-width:560px){.rates{grid-template-columns:minmax(0,1fr)}}
+.rate{background:var(--panel);border-radius:12px;padding:14px}
+.rate .l{font-size:13px;color:var(--mute)}
+.rate .v{font-family:"Inter Tight",Inter,sans-serif;font-size:34px;font-weight:700;line-height:1.1;margin:4px 0}
+.rate .v.big{color:var(--red)}
+.rate .v.pend{font-size:20px;color:var(--mute)}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--mute);opacity:.55}
+.bar i.c{background:var(--red);opacity:1}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid currentColor;vertical-align:middle}
+.b-v{color:var(--teal)}.b-s{color:var(--blue)}.b-h{color:var(--mute)}.b-i{color:var(--amber);background:var(--ambg);border-color:transparent}.b-p{color:var(--red)}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:var(--mute)}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin-top:10px}
+@media(max-width:640px){.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{font-size:13px;color:var(--mute);display:block}
+.calc input,.calc select,.f input,.f select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.out div{border-top:2px solid var(--line);padding-top:6px}
+.out b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+.out .save b{color:var(--red)}
+ul.req{padding-left:20px;margin:8px 0}
+ul.req li{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.callout{background:var(--ambg);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px;margin:12px 0}
+.empty{color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:12px}
+.gen{white-space:pre-wrap;background:var(--panel);border-radius:10px;padding:14px;font-size:15px;margin-top:12px}
+
+/* origin */
+.f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+@media(max-width:700px){.f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td input,td select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--bg)}
+.pill{display:inline-block;border-radius:6px;padding:2px 10px;font-weight:700;font-size:14px}
+.ok{background:light-dark(#e3f2f4,#123038);color:var(--teal)}
+.no{background:var(--redbg);color:var(--red)}
+.na{background:var(--panel);color:var(--mute)}
+.verdict{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:6px 0 4px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 18px;margin:8px 0}
+.checks label{font-size:15px;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
+.checks input{width:20px;height:20px;margin-top:2px;flex:none}
+
+/* docs */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps input{width:22px;height:22px;margin-top:3px}
+.steps b{display:block}
+.steps .who{font-size:13px;color:var(--saf);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* data */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:16px 0 8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border-top:3px solid var(--sea);padding-top:8px}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(24px,2.6vw,34px);line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.cov{display:grid;gap:10px;margin:12px 0}
+.cov .bar{grid-template-columns:minmax(0,15em) minmax(0,1fr) 4em}
+.cov .bar i{background:var(--sea);opacity:1}
+.stackbar{display:flex;height:18px;border-radius:6px;overflow:hidden;margin:10px 0}
+.stackbar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.timeline{display:grid;gap:0;margin-top:10px}
+.timeline div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.timeline b{font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}}
+.pipe div{background:var(--panel);border-radius:12px;padding:14px;border-left:4px solid var(--sea)}
+.pipe div:nth-child(2){border-left-color:var(--teal)}
+.pipe div:nth-child(3){border-left-color:var(--red)}
+.pipe b{display:block;margin-bottom:4px}
+.pipe span{font-size:14px;color:var(--mute)}
+ol.srcs{padding-left:22px}
+ol.srcs li{margin:6px 0;font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filters select,.filters input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.nl{margin:0}
+.nlbox{max-height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin:6px 0 4px}
+.nlbox thead th{position:sticky;top:0;background:var(--bg);z-index:1}
+.nl tr[hidden]{display:none}
+.nl tr{cursor:pointer}
+.nl tr[aria-selected=true] td{background:var(--redbg)}
+.nl td:first-child{width:34px}
+.nl input{width:20px;height:20px;margin:2px 0 0}
+.nl .hs{font-size:15px}
+details.nld summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:32px}
+.mod{font-size:14px;color:var(--mute);margin-top:4px}
+.psr{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(20px,2.2vw,26px);font-weight:700;color:var(--red);margin:4px 0}
+.mix{display:grid;gap:8px;margin:10px 0}
+.mix .bar{grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em}
+.mix .bar i{background:var(--teal);opacity:1}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <svg class="sea" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C150 50 300 90 450 70 S750 50 900 72 S1100 88 1200 66 V120 H0Z" fill="#0f4c59"/>
+    <path d="M0 92 C200 78 380 108 600 92 S1000 80 1200 96 V120 H0Z" fill="#12596a"/>
+  </svg>
+  <div class="wrap">
+    <div class="note">Prototype for the ICAI Muscat CEPA AI Hackathon · rates and origin rules checked against the official CEPA text · not legal, tax or customs advice</div>
+    <h1>India–Oman CEPA Desk</h1>
+    <p class="sub">Enter a product or HS code (six or eight digits) to see the import duty with and without the CEPA, the product-specific rule of origin and the documents for the shipment. The CEPA has been in force since 1 June 2026.</p>
+    <div class="dir" role="group" aria-label="Direction of trade">
+      <button id="d-IO" data-dir="IO" aria-pressed="true">India → Oman<small>Indian export, Omani import duty</small></button>
+      <button id="d-OI" data-dir="OI" aria-pressed="false">Oman → India<small>Omani export, Indian import duty</small></button>
+    </div>
+    <form class="search" id="sform" role="search">
+      <input id="q" type="search" autocomplete="off" placeholder="e.g. LLDPE film-grade granules, basmati rice, 7604.29, 0804.10.10" aria-label="Product description or HS code">
+      <button class="btn pri" type="submit">Search</button>
+      <button class="btn ghost" type="button" id="aibtn" hidden>Classify with AI</button>
+    </form>
+    <div class="chips" id="chips"><span>Try:</span></div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#lookup" data-t="lookup">Lookup</a>
+  <a href="#origin" data-t="origin">Origin check</a>
+  <a href="#documents" data-t="documents">Documents</a>
+  <a href="#data" data-t="data">Data &amp; sources</a>
+</div></nav>
+
+<main>
+  <section id="v-lookup" class="band"><div class="wrap grid">
+    <div>
+      <div id="aiout"></div>
+      <p class="meta" id="rcount"></p>
+      <div class="list" id="results"></div>
+    </div>
+    <div id="detail"></div>
+  </div></section>
+
+  <section id="v-origin" class="band" hidden><div class="wrap">
+    <h2>Does the product qualify as originating?</h2>
+    <p class="meta" style="max-width:72ch">Self-check against Chapter 3 of the agreement. A product is originating if it is wholly obtained, or if it meets the product-specific rule for its line in Annex 3B: a change in tariff classification, a minimum value addition, or both.</p>
+    <div class="card" id="ocard"></div>
+  </div></section>
+
+  <section id="v-documents" class="band" hidden><div class="wrap">
+    <h2>Documents and steps to claim the CEPA rate</h2>
+    <p class="meta" style="max-width:72ch">Tick steps as you go: ticks stay in this browser. Each step cites the article it comes from. Steps marked Secondary source or Pending describe procedures set outside the agreement text.</p>
+    <div class="row" style="margin:10px 0 4px"><button class="btn" id="copydocs" type="button">Copy checklist</button><span class="meta" id="copydocsmsg"></span></div>
+    <div class="cols" id="docs"></div>
+  </div></section>
+
+  <section id="v-data" class="band" hidden><div class="wrap" id="data"></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  Prototype for demonstration and evaluation only. Not legal, tax or customs advice. Tariff lines, base rates, modalities and product-specific rules are taken from the official CEPA annexes published by India's Department of Commerce. Each figure carries a status label: confirm phased-down rates in the implementing notifications before relying on them. Built with public schedules only: no confidential client data.
+</div></footer>
+

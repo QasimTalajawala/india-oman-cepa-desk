@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India–Oman CEPA Desk</title>
+<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement: enter a product description or HS code to see the import duty with and without CEPA, the rules of origin and the documents needed. Includes an origin self-check calculator, step-by-step document checklists and a data-provenance view. Looks like a trade desk with a deep sea-teal header and red accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1517);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4f616a,#a1b3ba);
+--line:light-dark(#d8e1e4,#26363c);--panel:light-dark(#f2f7f8,#142126);--sea:light-dark(#0b3a45,#0a2a32);
+--red:light-dark(#c8102e,#ff6b7d);--redbg:light-dark(#fdecef,#3a1820);--saf:light-dark(#b85c0f,#ffad5c);
+--teal:light-dark(#0d6b7a,#5cc6d6);--blue:light-dark(#2b56a8,#8fb2ff);--amber:light-dark(#8a5a00,#f0c060);--ambg:light-dark(#fff4dc,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:700}
+h3{font-size:18px;font-weight:700}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+
+/* header */
+header{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+header svg.sea{position:absolute;inset:auto 0 0 0;width:100%;height:120px;opacity:.5;pointer-events:none}
+.note{display:inline-block;background:#ffffff1f;border:1px solid #ffffff40;border-radius:6px;padding:4px 10px;font-size:13px;margin-bottom:14px}
+.sub{color:#cfe3e7;max-width:66ch;margin:10px 0 22px}
+.dir{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.dir button{min-height:44px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:#fff;padding:8px 18px;font-weight:600}
+.dir button[aria-pressed=true]{background:#fff;color:#0b3a45;border-color:#fff}
+.dir small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1 1 280px;min-height:52px;border-radius:10px;border:0;padding:0 16px;background:#fff;color:#13242e;font-size:17px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 16px;font-weight:600}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+:root:not([data-theme=light]) .btn.pri{color:#1a0b0e}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .btn.pri{color:#fff}}
+:root[data-theme=light] .btn.pri{color:#fff}
+header .btn{min-height:52px;border:0}
+header .btn.ghost{background:#ffffff22;color:#fff;border:1px solid #ffffff55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:14px;align-items:center}
+.chips button{border:1px solid #ffffff44;background:transparent;color:#e7f3f5;border-radius:999px;padding:6px 12px;min-height:36px}
+
+/* tabs */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;padding:14px 14px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+main section[hidden]{display:none}
+
+/* lookup layout */
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.list{max-height:46vh;overflow-y:auto;border-bottom:1px solid var(--line);padding-bottom:6px}}
+@media(min-width:861px){.grid>div:first-child{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto;padding-right:4px}}
+.list{display:flex;flex-direction:column;gap:6px}
+.list button{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:44px}
+.list button[aria-current=true]{border-color:var(--red);background:var(--redbg)}
+.hs{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list .d{font-size:14px;line-height:1.35}
+.list .fl{font-size:13px;color:var(--mute)}
+.meta{color:var(--mute);font-size:14px}
+.ai{border:1px solid var(--teal);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--panel)}
+.ai p{margin:6px 0}
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px);background:var(--bg)}
+.card+.card{margin-top:18px}
+.head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-bottom:6px}
+.head .hs{font-size:clamp(26px,3vw,36px);color:var(--red)}
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+@media(max-width:560px){.rates{grid-template-columns:minmax(0,1fr)}}
+.rate{background:var(--panel);border-radius:12px;padding:14px}
+.rate .l{font-size:13px;color:var(--mute)}
+.rate .v{font-family:"Inter Tight",Inter,sans-serif;font-size:34px;font-weight:700;line-height:1.1;margin:4px 0}
+.rate .v.big{color:var(--red)}
+.rate .v.pend{font-size:20px;color:var(--mute)}
+.bars{display:grid;gap:8px;margin:6px 0 4px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--mute);opacity:.55}
+.bar i.c{background:var(--red);opacity:1}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;border-radius:999px;padding:1px 9px;white-space:nowrap;border:1px solid currentColor;vertical-align:middle}
+.b-v{color:var(--teal)}.b-s{color:var(--blue)}.b-h{color:var(--mute)}.b-i{color:var(--amber);background:var(--ambg);border-color:transparent}.b-p{color:var(--red)}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:var(--mute)}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin-top:10px}
+@media(max-width:640px){.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+label{font-size:13px;color:var(--mute);display:block}
+.calc input,.calc select,.f input,.f select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.out div{border-top:2px solid var(--line);padding-top:6px}
+.out b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:22px;font-variant-numeric:tabular-nums}
+.out .save b{color:var(--red)}
+ul.req{padding-left:20px;margin:8px 0}
+ul.req li{margin:4px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.callout{background:var(--ambg);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px;margin:12px 0}
+.empty{color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:12px}
+.gen{white-space:pre-wrap;background:var(--panel);border-radius:10px;padding:14px;font-size:15px;margin-top:12px}
+
+/* origin */
+.f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+@media(max-width:700px){.f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td input,td select{width:100%;min-height:40px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--bg)}
+.pill{display:inline-block;border-radius:6px;padding:2px 10px;font-weight:700;font-size:14px}
+.ok{background:light-dark(#e3f2f4,#123038);color:var(--teal)}
+.no{background:var(--redbg);color:var(--red)}
+.na{background:var(--panel);color:var(--mute)}
+.verdict{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:6px 0 4px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 18px;margin:8px 0}
+.checks label{font-size:15px;color:var(--ink);display:flex;gap:8px;align-items:flex-start}
+.checks input{width:20px;height:20px;margin-top:2px;flex:none}
+
+/* docs */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.steps input{width:22px;height:22px;margin-top:3px}
+.steps b{display:block}
+.steps .who{font-size:13px;color:var(--saf);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* data */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:16px 0 8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border-top:3px solid var(--sea);padding-top:8px}
+.kpi b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(24px,2.6vw,34px);line-height:1.1;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.cov{display:grid;gap:10px;margin:12px 0}
+.cov .bar{grid-template-columns:minmax(0,15em) minmax(0,1fr) 4em}
+.cov .bar i{background:var(--sea);opacity:1}
+.stackbar{display:flex;height:18px;border-radius:6px;overflow:hidden;margin:10px 0}
+.stackbar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.timeline{display:grid;gap:0;margin-top:10px}
+.timeline div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}
+.timeline b{font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:900px){.pipe{grid-template-columns:minmax(0,1fr)}}
+.pipe div{background:var(--panel);border-radius:12px;padding:14px;border-left:4px solid var(--sea)}
+.pipe div:nth-child(2){border-left-color:var(--teal)}
+.pipe div:nth-child(3){border-left-color:var(--red)}
+.pipe b{display:block;margin-bottom:4px}
+.pipe span{font-size:14px;color:var(--mute)}
+ol.srcs{padding-left:22px}
+ol.srcs li{margin:6px 0;font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.filters select,.filters input{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.nl{margin:0}
+.nlbox{max-height:380px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin:6px 0 4px}
+.nlbox thead th{position:sticky;top:0;background:var(--bg);z-index:1}
+.nl tr[hidden]{display:none}
+.nl tr{cursor:pointer}
+.nl tr[aria-selected=true] td{background:var(--redbg)}
+.nl td:first-child{width:34px}
+.nl input{width:20px;height:20px;margin:2px 0 0}
+.nl .hs{font-size:15px}
+details.nld summary{cursor:pointer;font-weight:600;padding:6px 0;min-height:32px}
+.mod{font-size:14px;color:var(--mute);margin-top:4px}
+.psr{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(20px,2.2vw,26px);font-weight:700;color:var(--red);margin:4px 0}
+.mix{display:grid;gap:8px;margin:10px 0}
+.mix .bar{grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em}
+.mix .bar i{background:var(--teal);opacity:1}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <svg class="sea" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C150 50 300 90 450 70 S750 50 900 72 S1100 88 1200 66 V120 H0Z" fill="#0f4c59"/>
+    <path d="M0 92 C200 78 380 108 600 92 S1000 80 1200 96 V120 H0Z" fill="#12596a"/>
+  </svg>
+  <div class="wrap">
+    <div class="note">Prototype for the ICAI Muscat CEPA AI Hackathon · rates and origin rules checked against the official CEPA text · not legal, tax or customs advice</div>
+    <h1>India–Oman CEPA Desk</h1>
+    <p class="sub">Enter a product or HS code (six or eight digits) to see the import duty with and without the CEPA, the product-specific rule of origin and the documents for the shipment. The CEPA has been in force since 1 June 2026.</p>
+    <div class="dir" role="group" aria-label="Direction of trade">
+      <button id="d-IO" data-dir="IO" aria-pressed="true">India → Oman<small>Indian export, Omani import duty</small></button>
+      <button id="d-OI" data-dir="OI" aria-pressed="false">Oman → India<small>Omani export, Indian import duty</small></button>
+    </div>
+    <form class="search" id="sform" role="search">
+      <input id="q" type="search" autocomplete="off" placeholder="e.g. LLDPE film-grade granules, basmati rice, 7604.29, 0804.10.10" aria-label="Product description or HS code">
+      <button class="btn pri" type="submit">Search</button>
+      <button class="btn ghost" type="button" id="aibtn" hidden>Classify with AI</button>
+    </form>
+    <div class="chips" id="chips"><span>Try:</span></div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#lookup" data-t="lookup">Lookup</a>
+  <a href="#origin" data-t="origin">Origin check</a>
+  <a href="#documents" data-t="documents">Documents</a>
+  <a href="#data" data-t="data">Data &amp; sources</a>
+</div></nav>
+
+<main>
+  <section id="v-lookup" class="band"><div class="wrap grid">
+    <div>
+      <div id="aiout"></div>
+      <p class="meta" id="rcount"></p>
+      <div class="list" id="results"></div>
+    </div>
+    <div id="detail"></div>
+  </div></section>
+
+  <section id="v-origin" class="band" hidden><div class="wrap">
+    <h2>Does the product qualify as originating?</h2>
+    <p class="meta" style="max-width:72ch">Self-check against Chapter 3 of the agreement. A product is originating if it is wholly obtained, or if it meets the product-specific rule for its line in Annex 3B: a change in tariff classification, a minimum value addition, or both.</p>
+    <div class="card" id="ocard"></div>
+  </div></section>
+
+  <section id="v-documents" class="band" hidden><div class="wrap">
+    <h2>Documents and steps to claim the CEPA rate</h2>
+    <p class="meta" style="max-width:72ch">Tick steps as you go: ticks stay in this browser. Each step cites the article it comes from. Steps marked Secondary source or Pending describe procedures set outside the agreement text.</p>
+    <div class="row" style="margin:10px 0 4px"><button class="btn" id="copydocs" type="button">Copy checklist</button><span class="meta" id="copydocsmsg"></span></div>
+    <div class="cols" id="docs"></div>
+  </div></section>
+
+  <section id="v-data" class="band" hidden><div class="wrap" id="data"></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  Prototype for demonstration and evaluation only. Not legal, tax or customs advice. Tariff lines, base rates, modalities and product-specific rules are taken from the official CEPA annexes published by India's Department of Commerce. Each figure carries a status label: confirm phased-down rates in the implementing notifications before relying on them. Built with public schedules only: no confidential client data.
+</div></footer>
+
+<script>
+{
+/* ---------- sources ---------- */
+const F="https://www.commerce.gov.in/files/2025-12/";
+const SRC={
+ a2a:{t:"Annex 2A: Schedule of Specific Tariff Commitments of India (official CEPA text, Department of Commerce)",u:F+"17062025_Final-Updated_2A-India-Goods-Schedule-Cleanv2-uploaded.pdf"},
+ a2b:{t:"Annex 2B: Schedule of Specific Tariff Commitments of Oman (official CEPA text, Department of Commerce)",u:F+"17062025_Final-2B-Oman-Goods-Schedule-Clean-uploaded.pdf"},
+ ch2:{t:"Chapter 2: Trade in Goods (official CEPA text: Art. 2.2 customs duty, Art. 2.4 customs duties)",u:F+"4.-Chapter-2-Trade-In-Goods.pdf"},
+ ch3:{t:"Chapter 3: Rules of Origin (official CEPA text)",u:F+"7.-Chapter-3-Rules-Of-Origin.pdf"},
+ a3a:{t:"Annex 3A: Minimum Required Information (official CEPA text)",u:F+"8.-Annex-3A-Minimum-Required-Information.pdf"},
+ a3b:{t:"Annex 3B: Product Specific Rules (official CEPA text)",u:F+"9.-Annex-3B-Product-Specific-Rules.pdf"},
+ a3c:{t:"Annex 3C: Certificate of Origin template and notes (official CEPA text)",u:F+"10.-Annex-3C-Certificate-of-Origin-Template.pdf"},
+ n20:{t:"Notification No. 20/2026-Customs, 31 May 2026: India's year-by-year CEPA rates (not yet checked)",u:"https://taxinformation.cbic.gov.in/"},
+ n48:{t:"Notification No. 48/2026-Customs (N.T.), 29 May 2026: the origin rules as notified in India (not yet cross-checked against the agreement text)",u:"https://taxinformation.cbic.gov.in/"},
+ car:{t:"CAROTAR 2020: Customs (Administration of Rules of Origin under Trade Agreements) Rules, Notification No. 81/2020-Customs (N.T.)",u:"https://taxinformation.cbic.gov.in/"},
+ knn:{t:"KNN India: CEPA takes effect 1 June; Oman zero duty on 98.08% of lines (99.38% of India's exports); India liberalises 77.79% of lines (94.81% of imports from Oman)",u:"https://knnindia.co.in/news/newsdetails/global/indiaoman-cepa-takes-effect-june-1-nearly-all-exports-get-duty-free-access"},
+ adda:{t:"Adda247: India notifies TRQ allocation procedure under India–Oman CEPA (DGFT, July 2026)",u:"https://currentaffairs.adda247.com/india-notifies-trq-allocation-procedure-under-india-oman-cepa/"},
+ ib:{t:"India Briefing: India–Oman CEPA goes live (certificates of origin through DGFT's eCoO platform, Trade Notice 06/2026-27)",u:"https://www.india-briefing.com/news/india-oman-cepa-2026-tariff-benefits-trade-opportunities-45308.html"},
+ ts:{t:"DGCI&S export-import data bank (tradestat.commerce.gov.in): India's exports to and imports from Oman by HS six-digit line, FY 2024–25, US$ million",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
+ pib:{t:"PIB press release: India–Oman bilateral trade US$10.61 bn in FY 2024–25",u:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2213203"},
+ moc:{t:"Department of Commerce: India–Oman CEPA page (all chapters and annexes)",u:"https://www.commerce.gov.in/?p=21780"}
+};
+const ST={
+ v:{l:"Verified",d:"Checked against the official CEPA text"},
+ i:{l:"Indicative",d:"Estimate derived from the official modality: confirm before use"},
+ s:{l:"Secondary source",d:"Reported by a named publication; not in the agreement text"},
+ p:{l:"Pending",d:"Set outside the agreement text; not yet checked"}
+};
+
+/* ---------- official national lines (Annex 2A India, Annex 2B Oman), generated by tools/build.py ---------- */
+const SCHED={"271012":{"in":[[2009,"27101221","Light Naphtha","2.5","TEI"],[2010,"27101222","Heavy Naphtha","2.5","TEI"],[2011,"27101229","Full Range Naphtha","2.5","TEI"],[2012,"27101231","Solvent 60/80","5","TEP over 5 years"],[2013,"27101232","Solvent 50/120","5","TEP over 5 years"],[2014,"27101239","Solvent 145/205","5","TEP over 5 years"],[2015,"27101241","Motor Gasoline Conforming To Standard Is 2796","2.5","TEI"],[2016,"27101242","E 20 Fuel Conforming To Standard Is 17021","2.5","TEI"],[2017,"27101249","M15 Fuel Conforming To Standard Is 17026","2.5","TEI"],[2018,"27101250","Aviation Gasoline conforming to Standard IS 1604","0","TEI"],[2019,"27101290","Other","5","TEP over 5 years"]],"om":[["27101211","Light straight","5","A"],["27101212","Whole","5","A"],["27101213","Reformed","5","A"],["27101214","Natural gasoline","5","A"],["27101219","Other","5","A"],["27101221","For engines ( excluding plane engines )","5","A"],["27101222","For jet-plane engine ( JP4 )","5","A"],["27101223","For other plane engines","5","A"],["27101229","For other purposes","5","A"],["27101231","For engines","5","A"],["27101232","For electricity generators, including those used for ships","5","A"],["27101233","For heating","5","A"],["27101239","For other purposes","5","A"],["27101241","For ships","5","A"],["27101242","Partially refined crude oil (topped crude)","5","A"],["27101249","Other","5","A"]]},"271019":{"in":[[2020,"27101920","Solvent 125/240 (Petroleum Hydrocarbon Solvent) As Specified Under Standard Is 1745","5","TEP over 5 years"],[2021,"27101931","Kerosene Intermediate","5","TEP over 5 years"],[2022,"27101932","Kerosene Conforming To Standard Is 1459","5","TEP over 5 years"],[2023,"27101939","Aviation Turbine Fuels, Kerosene Type Conforming To Standard Is 1571","5","TEP over 5 years"],[2024,"27101941","Gas Oil","5","TEP over 5 years"],[2025,"27101942","Vacuum Gas Oil","5","TEP over 5 years"],[2026,"27101943","Light Diesel Oil Conforming To Standard Is 15770","5","TEP over 5 years"],[2027,"27101944","Automotive Diesel Fuel, Not Containing Bio-Diesel, Conforming To Standard Is 1460","2.5","TEP over 5 years"],[2028,"27101949","High Flash High Speed Diesel Fuel Conforming To Standard Is 16861","2.5","TEP over 5 years"],[2029,"27101951","Grade LV","5","TEP over 5 years"],[2030,"27101952","Grade Mv1","5","TEP over 5 years"],[2031,"27101953","Grade Mv2","5","TEP over 5 years"],[2032,"27101959","Grade Hv","5","TEP over 5 years"],[2033,"27101961","Distillate Oil","5","TEP over 5 years"],[2034,"27101969","Residual Oil","5","TEP over 5 years"],[2035,"27101971","Base Oil","5","TEP over 5 years"],[2036,"27101972","Engine Oil (Internal Combustion Engine Crankcase Oils) Conforming To Is 13656","5","TEP over 5 years"],[2037,"27101973","Engine Oil Conforming To Is 14234","5","TEP over 5 years"],[2038,"27101974","Automotive Gear Oil Conforming To Is 1118","5","TEP over 5 years"],[2039,"27101975","Industrial Gear Oil Conforming To Is 8406","5","TEP over 5 years"],[2040,"27101976","General Purpose Machinery And Spindle Oils Conforming To Standard Is 493","5","TEP over 5 years"],[2041,"27101977","Turbine Lubricating Oil Conforming To Standard Is 1012","5","TEP over 5 years"],[2042,"27101978","Other Lubricating Oil, Conforming To Any Other Bis Standard","5","TEP over 5 years"],[2043,"27101979","Other Lubricating Oil, Not Conforming To Any Bis Standard","5","TEP over 5 years"],[2044,"27101981","Cutting Oil Conforming To Standard Is 1115","5","TEP over 5 years"],[2045,"27101982","Cutting Oil (Neat) Conforming To Standard Is 3065","5","TEP over 5 years"],[2046,"27101983","Hydraulic Oil Conforming To Standard Is 3098 Or Is 11656","5","TEP over 5 years"],[2047,"27101984","Industrial White Oil Conforming To Standard Is 1083","5","TEP over 5 years"],[2048,"27101985","Insulating Oil For Transformer And Circuit-Breaker (Transformer And Circuit-Breaker Oils) Conforming To Standard Is 335 Or Is 12463","5","TEP over 5 years"],[2049,"27101986","Mineral Oil For Cosmetic Industry Conforming To Standard Is 7299","5","TEP over 5 years"],[2050,"27101987","Jute Batching Oil Conforming To Standard Is 1758","5","TEP over 5 years"],[2051,"27101988","Other Cutting Oil, Hydraulic Oil, Industrial White Oil, Jute Batching Oil, Mineral Oil For Cosmetic Industry, Transformer Oil Conforming To Any Other Bis Standard","5","TEP over 5 years"],[2052,"27101989","Other Cutting Oil, Hydraulic Oil, Industrial White Oil, Jute Batching Oil, Mineral Oil For Cosmetic Industry, Transformer Oil, Not Conforming To Any Bis Standard","5","TEP over 5 years"],[2053,"27101990","Other","5","TEP over 5 years"]],"om":[["27101911","Base oils","5","A"],["27101912","For spark-ignition engines (gasoline)","5","A"],["27101913","For compression-ignition engines (diesel)","5","A"],["27101914","For manual transmission gears","5","A"],["27101915","For automatic transmission gears","5","A"],["27101919","Other","5","A"],["27101991","For cutting","5","A"],["27101992","For cleaning","5","A"],["27101993","For mould release","5","A"],["27101994","For hydraulic brakes","5","A"],["27101995","For hydraulic and turbo systems","5","A"],["27101996","For transformer and circuit breakers","5","A"],["27101997","White oils (such as paraffin oil and vaseline oil)","5","A"],["27101998","Other lubricating oils (greasing oil)","5","A"],["27101999","Other","5","A"]]},"281820":{"in":[[2176,"28182010","Alumina, Calcined","5","TEI"],[2177,"28182090","Other","7.5","TEI"]],"om":[["28182000","Aluminium oxide, other than artificial corundum","5","A"]]},"100630":{"in":[[934,"10063010","Rice, Parboiled","70","EXC"],[935,"10063020","Basmati Rice","70","EXC"],[936,"10063090","Other","70","EXC"]],"om":[["10063000","Semi-milled or wholly milled rice, whether or not polished or glazed","0","A"]]},"020230":{"in":[[50,"02023000","Boneless","30","EXC"]],"om":[["02023010","Minced","5","A"],["02023090","Other","5","A"]]},"030617":{"in":[[321,"03061711","Accelerated Freeze Dried (Afd)","30","TEI"],[322,"03061719","Other","30","TEI"],[323,"03061720","Vannamei Shrimp (Litopenaeus Vannamei)","30","EXC"],[324,"03061730","Indian White Shrimp (Fenneropenaeus Indicus)","30","EXC"],[325,"03061740","Black Tiger Shrimp (Penaeus Monodon)","30","EXC"],[326,"03061750","Flower Shrimp (Penaeus Semisulcatus)","30","EXC"],[327,"03061790","Other","30","EXC"]],"om":[["03061700","Other shrimps and prawns","0","A"]]},"070310":{"in":[[558,"07031010","Onions","0","EXC"],[559,"07031020","Shallots","0","EXC"]],"om":[["07031011","Onions for food (green or dry rind)","0","A"],["07031012","Onions (for sowing)","0","A"],["07031020","Shallots","0","A"]]},"080450":{"in":[[703,"08045010","Guavas, Fresh Or Dried","30","EXC"],[704,"08045021","Mangoes, Fresh, Alphonso (Hapus)","30","EXC"],[705,"08045022","Mangoes, Fresh, Banganapalli","30","EXC"],[706,"08045023","Mangoes, Fresh, Chausa","30","EXC"],[707,"08045024","Mangoes, Fresh, Dasheri","30","EXC"],[708,"08045025","Mangoes, Fresh, Langda","30","EXC"],[709,"08045026","Mangoes, Fresh, Kesar","30","EXC"],[710,"08045027","Mangoes, Fresh, Totapuri","30","EXC"],[711,"08045028","Mangoes, Fresh, Mallika","30","EXC"],[712,"08045029","Mangoes, Fresh, Other","30","EXC"],[713,"08045030","Mangoes, Sliced Dried","30","EXC"],[714,"08045040","Mango Pulp","30","EXC"],[715,"08045090","Other","30","EXC"]],"om":[["08045010","Guavas","0","A"],["08045020","Mangoes","0","A"],["08045030","Mangosteens","0","A"]]},"090240":{"in":[[813,"09024010","Content Exceeding 3 Kg. But Not Exceeding 20 Kg","100","EXC"],[814,"09024020","Black Tea, Leaf In Bulk","100","EXC"],[815,"09024030","Black Tea, Dust In Bulk","100","EXC"],[816,"09024040","Tea Bags","100","EXC"],[817,"09024050","Black Tea, Agglomerated In Forms Such As Ball, Brick And Tablets","100","EXC"],[818,"09024060","Black Tea, Waste","100","EXC"],[819,"09024090","Other","100","EXC"]],"om":[["09024000","Other black tea (fermented) and other partly fermented tea","0","A"]]},"090411":{"in":[[821,"09041110","Pepper, Long","30","EXC"],[822,"09041120","Light Black Pepper","70","EXC"],[823,"09041130","Black Pepper, Garbled","70","EXC"],[824,"09041140","Black Pepper Ungarbled","70","EXC"],[825,"09041150","Green Pepper, Dehydrated","70","EXC"],[826,"09041160","Pepper Pinheads","70","EXC"],[827,"09041170","Green Pepper, Frozen Or Dried","70","EXC"],[828,"09041180","Pepper Other Than Green, Frozen","70","EXC"],[829,"09041190","Other","70","EXC"]],"om":[["09041100","Neither crushed nor ground","5","A"]]},"170199":{"in":[[1352,"17019910","Sugar Cubes","100","EXC"],[1353,"17019990","Other","100","EXC"]],"om":[["17019911","Fine crystals","0","A"],["17019912","Cubes or moulds","0","A"],["17019913","Powder","0","A"],["17019920","Rock candy (Sugar candy), neither colored nor perfumed","0","A"],["17019930","Chemically pure sucrose","0","A"],["17019990","Other","0","A"]]},"190590":{"in":[[1428,"19059010","Pastries And Cakes","30","TEP over 5 years"],[1429,"19059020","Biscuits Not Elsewhere Specified Or Included","30","TEP over 5 years"],[1430,"19059030","Extruded Or Expanded Products, Savoury Or Salted","30","TEP over 5 years"],[1431,"19059040","Papad","30","TEP over 5 years"],[1432,"19059090","Other","30","EXC"]],"om":[["19059010","Ordinary bread of any kind","5","A"],["19059020","Gluten bread for diabetics","5","A"],["19059030","Pastry, including pizzas","5","A"],["19059040","Eastern sweetmeats (kunafah, baklawah and the like)","5","A"],["19059050","Cake (gateau) and the like","5","A"],["19059060","Empty cachets of a kind suitable for pharmaceutical use","5","A"],["19059070","sealing wafers","5","A"],["19059080","Crispy savoury food products (for example, pop corn, chips & the like), ready","5","A"],["19059091","Unleavened bread","5","A"],["19059092","Pretzels bread","5","A"],["19059093","Ordinary biscuits, whether or not salted","5","A"],["19059099","Other","5","A"]]},"210690":{"in":[[1535,"21069011","Sharbat","50","EXC"],[1536,"21069019","Other","50","EXC"],[1537,"21069020","Pan Masala","50","EXC"],[1538,"21069030","Betel Nut Product Known As \"Supari\"","50","EXC"],[1539,"21069040","Sugar-Syrups Containing Added Flavouring Or Colouring Matter, Not Elsewhere Specified Or Included; Lactose Syrup; Glucose Syrup And Malto Dextrine Syrup","50","TR of 50% over 5 years"],[1540,"21069050","Compound Preparations For Making Non-Alcoholic Beverages","50","TR of 50% over 5 years"],[1541,"21069060","Food Flavouring Material","50","TR of 50% over 5 years"],[1542,"21069070","Churna For Pan","50","EXC"],[1543,"21069080","Custard Powder","50","TR of 50% over 5 years"],[1544,"21069091","Diabetic Foods","50","TR of 50% over 5 years"],[1545,"21069092","Sterilized Or Pasteurized Millstone","50","TR of 50% over 5 years"],[1546,"21069099","Compound alcoholic preparations (other than those based on odoriferous substances) of a kind used for the manufacture of beverages, of an alcoholic strength by volume exceeding 0.5% vol.","150","EXC"],[1547,"21069099","Other [excluding compound alcoholic preparations (other than those based on odoriferous substances) of a kind used for the manufacture of beverages, of an alcoholic strength by volume exceeding 0.5% vol.","50","EXC"]],"om":[["21069010","Powder for making table cream","5","A"],["21069020","Powder for making table jelly","5","A"],["21069030","Powder for making ice cream","5","A"],["21069050","Preparations based on butter or other fats or oils derived from milk used, for","5","A"],["21069060","Pastes based on sugar, containing added fat, milk or nuts, not suitable for","5","A"],["21069070","Sugars, gum tablets and the like, containing synthetic sweetening matter (","0","A"],["21069080","Saccharin, in liquid or tablet forms, for sweetening","5","A"],["21069091","Edible tablets with a basis of natural or artificial perfumes ( e.g. vanillin )","5","A"],["21069092","Preparations for making lemonades or other beverages containing added","5","A"],["21069093","Preparations often referred to as food supplements, based on extracts from","5","A"],["21069094","Natural honey rich with bees queen food ( royal jelly)","5","A"],["21069095","Proteins hydrolysates consisting mainly of a mixture of amino-acids and","5","A"],["21069096","Muscle growing preparations, containing added sugar or other sweetening","5","A"],["21069098","Preparations for making lemonades or other beverages not containing added","5","A"],["21069099","Other","5","A"]]},"300490":{"in":[[3491,"30049011","Of Ayurvedic System","10","TEI"],[3492,"30049012","Of Unani Systems","10","TR of 50% over 10 years"],[3493,"30049013","Of Siddha System","10","TR of 50% over 10 years"],[3494,"30049014","Of Homoeopathic System","10","EXC"],[3495,"30049015","Of Bio-Chemic System","10","TEP over 10 years"],[3496,"30049021","Anthelmintics And Preperations Thereof","10","TEP over 10 years"],[3497,"30049022","Metronidazole","10","TEP over 10 years"],[3498,"30049023","Tinidazole","10","TR of 50% over 10 years"],[3499,"30049024","Secnidazole","10","TR of 50% over 10 years"],[3500,"30049025","Diloxamide Furoate","10","TR of 50% over 10 years"],[3501,"30049026","Sodium Stibogluconate","10","TR of 50% over 10 years"],[3502,"30049027","Pentamidine","10","TR of 50% over 10 years"],[3503,"30049029","Other","10","TEI"],[3504,"30049031","Promethazine, Chlorophenimiramine, Astemizole And Ceteirizine","10","TEP over 10 years"],[3505,"30049032","Sodium Bicarbonate, Magnesium Hydroxide( Milk Of Magnesia), Magnesium Carbonate, Magnesium Trisilicate, Aluminium Hydroxide Gel, Magaldarate And Combinations Thereof","10","TEP over 10 years"],[3506,"30049033","Cimetidine, Rantidine, Nizatidine And Roxatidine","10","TEP over 10 years"],[3507,"30049034","Omeprazole And Lansoprazole","10","TEI"],[3508,"30049035","Dicyclomine, Metoclopramide And Dexamethasone And Ondansetron","10","TEP over 10 years"],[3509,"30049036","Chenodiol And Ursodiol","10","TEP over 10 years"],[3510,"30049039","Other Anticancer Drugs:","10","TEI"],[3511,"30049041","Cyclophosphamide","10","TR of 50% over 10 years"],[3512,"30049042","Methotrexate, 5-Fluorouracil(5-Fu) And Ftorafur","10","TEP over 10 years"],[3513,"30049043","Bincristine And Vinblastine","10","TR of 50% over 10 years"],[3514,"30049044","Paclitaxel And Docetaxel","10","TR of 50% over 10 years"],[3515,"30049045","Etoposide","10","TR of 50% over 10 years"],[3516,"30049046","Actimycin D Dactinomycin And Doxorubicin","10","TEP over 10 years"],[3517,"30049047","L-Asparaginase, Cisplatin And Carboplatin","10","TEP over 10 years"],[3518,"30049048","Tamoxifen","10","TR of 50% over 10 years"],[3519,"30049049","Other","10","TEP over 10 years"],[3520,"30049051","Isoniazid","10","TEP over 10 years"],[3521,"30049052","Rifampin","10","TR of 50% over 10 years"],[3522,"30049053","Pyrazimamide And Ethambutol","10","TR of 50% over 10 years"],[3523,"30049054","Streptomycin","10","TR of 50% over 10 years"],[3524,"30049055","Dapsone(Dds), Acedapsone(Dadds),Solopsone And Clofazimine","10","TR of 50% over 10 years (5 year moratorium)"],[3525,"30049056","Chloroquine, Amodiaquine, Mefloquine, Quinine, Chloroguamamide, Pyrimethamine","10","TEP over 10 years"],[3526,"30049057","Other Antitubercular Drugs","10","TEP over 10 years"],[3527,"30049058","Other Antileprotic Drugs","10","TR of 50% over 10 years"],[3528,"30049059","Other Antimalarial Drugs","10","TEI"],[3529,"30049061","Analgin With Or Without Other Compounds Such As Paracetamol","10","TEP over 10 years"],[3530,"30049062","Acetyl Salicylic Acid(Aspirin) And Formulations Thereof","10","TEP over 10 years"],[3531,"30049063","Ibuprofen With Or Without Paracetamol Or Other Compunds","10","TEI"],[3532,"30049064","Oxyphen Butazone, Phenyl Butazone And Formulations Thereof","10","TR of 50% over 10 years"],[3533,"30049065","Indomethacin","10","TR of 50% over 10 years"],[3534,"30049066","Mephenamic Acid, Dactofenac Sodium, Piroxocam, Tenoxicam And Meloxicam","10","TEP over 10 years"],[3535,"30049067","Ketorolac, Nimesulide, Mabumetone And Nefopam","10","TEP over 10 years"],[3536,"30049069","Other Antihepertensive Drugs:","10","TEI"],[3537,"30049071","Captopril, Enalapril, Lisimopril, Perimdopril And Ramipril","10","TEI"],[3538,"30049072","Verapamil, Nifedipine, Amlodipine And Lacidipine","10","TEI"],[3539,"30049073","Losartam","10","TEI"],[3540,"30049074","Propranolol, Metoprolol, Atenolol And Labetalol","10","TEI"],[3541,"30049075","Prazosin, Terazosin, Phentolamine And Phenoxybenzamime","10","TR of 50% over 10 years"],[3542,"30049076","Clonidine, Methyldopa","10","TR of 50% over 10 years"],[3543,"30049077","Hydralazine, Minoxidil And Diazoxide","10","TR of 50% over 10 years"],[3544,"30049079","Other","10","TEI"],[3545,"30049081","Phenobarbitone, Memphobarbitone, Primidone, Phenytoin, Carbamazepine, Ethosuximide, Valporic Acid( Sodium Valporate), Diazepam, Lamotrigine, Gabapentin, Bigabatrin, Phenacemide, Trimethadione And Acetazolamide","10","TEI"],[3546,"30049082","Other Antiepileptic Drugs","10","TEI"],[3547,"30049083","Sulpha Drugs Not Elsewhere Specified Or Included","10","TR of 50% over 10 years"],[3548,"30049084","Preparations Of Enzymes","10","TEP over 10 years"],[3549,"30049085","Veterinary Medicinal Preparations, Not For Human Use, Not Elsewhere Specified Or Included","10","TEP over 10 years"],[3550,"30049086","Oral Rehydration Salts","10","TR of 50% over 10 years"],[3551,"30049087","Antibacterial Formulations, Not Elsewhere Specified Or Included","10","TEI"],[3552,"30049088","Sedatives","10","TEP over 10 years"],[3553,"30049089","Tranquilizers Other:","10","TEP over 10 years"],[3554,"30049091","Salbutamol, Terbutaline, Ephedrine, Salmeterol And Methyl Xanthimes","10","TEP over 10 years"],[3555,"30049092","Plasma Expanders","10","TR of 50% over 10 years"],[3556,"30049093","Chloropheniramine Maleate, With Or Without Other Compounds (Excluding Steriods And Alkaloids)","10","TEP over 10 years"],[3557,"30049094","Theophylline, Aminophylline And Other Broncho Dilators","10","TEP over 10 years"],[3558,"30049095","Carcino-Chenotherapeutic Drugs Not Elsewhere Specified Or Included","10","TR of 50% over 10 years"],[3559,"30049096","Ketamine","10","TR of 50% over 10 years"],[3560,"30049099","Other","10","TEI"]],"om":[["30049010","Medical solutions","0","A"],["30049090","Other","0","A"]]},"300241":{"in":[[3373,"30024111","Cholera And Typhoid","10","TEI"],[3374,"30024112","Hepatitis","10","TEI"],[3375,"30024113","Tetanus","10","TEI"],[3376,"30024114","Polio","10","TEI"],[3377,"30024115","Tuberculosis","10","TEI"],[3378,"30024116","Rabies","10","TEI"],[3379,"30024117","Japanese Encephalitis","10","TEI"],[3380,"30024118","Whopping Cough (Pertusis)","10","TEI"],[3381,"30024119","Other","10","TEI"],[3382,"30024121","Diphtheria, Pertusis And Tetanus (Dpt)","10","TEI"],[3383,"30024122","Diphtheria And Tetanus (Dt)","10","TEI"],[3384,"30024123","Measles, Mumps And Rubella (Mmr)","10","TEI"],[3385,"30024124","Typhoid-Paratyphoid (Tab)","10","TEI"],[3386,"30024125","Typhoid- Paratyphoid-Cholera (Tabc)","10","TEI"],[3387,"30024129","Other","10","TEI"]],"om":[["30024100","Vaccines for human medicine","0","A"]]},"340111":{"in":[[4077,"34011110","Edicated Toilet Soaps","10","TEP over 5 years"],[4078,"34011120","Shaving Soaps Other Than Shaving Cream","10","TEP over 5 years"],[4079,"34011190","Other","10","TEP over 5 years"]],"om":[["34011130","Shaving Soap in blocks","5","A"],["34011140","Medicated Soap","5","A"],["34011150","Disinfectant Soap","5","A"],["34011170","Paper, wadding, felt and nonwovens, impregnated or covered with soap or detergent,whether or not perfumed","5","A"],["34011180","Toilet soaps, whether or not coloured ,perfumed, abrasive or disinfectant, such as Lux, Camay, etc","5","A"],["34011190","Other","5","A"]]},"392321":{"in":[[4834,"39232100","Of Polymers Of Ethylene","15","EXC"]],"om":[["39232110","Biodegradable","5","A"],["39232190","Other","5","A"]]},"401110":{"in":[[4990,"40111010","Radials","15","EXC"],[4991,"40111090","Other","10","EXC"]],"om":[["40111000","Of a kind used on motor cars (including station wagons and racing cars)","5","A"]]},"520812":{"in":[[6022,"52081210","Dhoti","10","TEI"],[6023,"52081220","Saree","10","TEI"],[6024,"52081230","Shirting Fabrics","10","TEI"],[6025,"52081240","Casement","10","TEI"],[6026,"52081250","Sheeting(Takia, Leopard Fabrics, Other Than Furnishing Fabrics)","10","TEI"],[6027,"52081260","Voils","10","TEI"],[6028,"52081290","Other","10","TEI"]],"om":[["52081200","Plain weave, weighing more than 100 g/m2","5","A"]]},"610910":{"in":[[7276,"61091000","Of Cotton","20.0% or Rs. 45 per piece, whichever is higher","TEI"]],"om":[["61091000","Of cotton","5","A"]]},"630260":{"in":[[7589,"63026010","Handloom","10","TEI"],[7590,"63026090","Other","10","TEI"]],"om":[["63026000","Toilet linen and kitchen linen, of terry towelling or similar terry fabrics, of cotton","5","A"]]},"640399":{"in":[[7724,"64039910","Leather Sandals With Rubber Sole","35","TEP over 7 years"],[7725,"64039920","Leather Sandals With Plastic/Synthetic Sole","35","TEP over 7 years"],[7726,"64039990","Other","35","TEP over 7 years"]],"om":[["64039910","For men and boys","5","A"],["64039920","For women and girls","5","A"],["64039930","For children","5","A"]]},"680293":{"in":[[7795,"68029300","Granite","10","EXC"]],"om":[["68029300","Granite","5","A"]]},"690721":{"in":[[7906,"69072100","Of A Water Absorption Coefficient By Weight Not Exceeding 0.5%","15","TEP over 10 years"]],"om":[["69072100","Unglazed ceramic flags & paving, for hearth or wall tiles Absorpation coefficient <0.5%","5","B"]]},"721049":{"in":[[8346,"72104900","Other","7.5","TEP over 5 years"]],"om":[["72104900","Other","5","A"]]},"730429":{"in":[[8700,"73042910","Other:Of Iron","10","TEI"],[8701,"73042990","Other Other, Of Circular Cross- Section, Of Iron Or Non-Alloy Steel:","10","TEI"]],"om":[["73042900","Other","5","A"]]},"730630":{"in":[[8754,"73063010","Other, Welded, Of Circular Cross- Section, Of Iron Or Non Alloy Steel: Of Iron","10","TEI"],[8755,"73063090","Other","10","TEI"]],"om":[["73063000","Other, welded, of circular cross-section, of iron or non-alloy steel","5","A"]]},"760429":{"in":[[9080,"76042910","Hard Drawn Bare Aluminium Conductors Steel Re-Inforced (A.C.S.R.)","7.5","TEP over 5 years"],[9081,"76042920","Wire Rods","7.5","TEP over 5 years"],[9082,"76042930","Bars And Rods,Other Than Wire Rods","7.5","TEP over 5 years"],[9083,"76042990","Other","7.5","TEP over 5 years"]],"om":[["76042900","Other","5","A"]]},"841370":{"in":[[9573,"84137010","Primarily Designed To Handle Water Other :","7.5","TEP over 5 years"],[9574,"84137091","Single & Multistage Chemical Process Pumps","7.5","TEP over 5 years"],[9575,"84137092","Horizontal Split Casing Pumps","7.5","TEP over 5 years"],[9576,"84137093","Horizontal Self Priming Pumps","7.5","TEP over 5 years"],[9577,"84137094","Vertical Turbine Driven Centrifugal Pumps","7.5","TEP over 5 years"],[9578,"84137095","Boiler Feed Pumps","7.5","EXC"],[9579,"84137096","Slurry Pumps","7.5","TEP over 5 years"],[9580,"84137097","Dredger Pumps","7.5","TEP over 5 years"],[9581,"84137099","Other Other Pumps-Liquid Elevators :","7.5","EXC"]],"om":[["84137000","Other centrifugal pumps","5","A"]]},"848180":{"in":[[10460,"84818010","Taps, Cocks And Similar Appliances Of Iron/Steel","7.5","TEI"],[10461,"84818020","Taps, Cocks And Similar Appliances Of Non-Ferrous Metal","7.5","TEI"],[10462,"84818030","Industrial Valves (Excluding Pressure- Reducing Valves, And Thermostatically Controlled Valves) Inner Tube Valves:","7.5","TEI"],[10463,"84818041","For Bicycles","7.5","TEI"],[10464,"84818049","Other","7.5","TEI"],[10465,"84818050","Expansion Valves And Solenoid Valves For Refrigerating And Air Conditioning Appliances And Machinery","7.5","TEI"],[10466,"84818090","Other","7.5","TEP over 5 years"]],"om":[["84818010","Inner tube valves for tyres","5","A"],["84818020","Radiator discharge valves","5","A"],["84818030","Valves for gas cylinders","5","A"],["84818040","Buoy- operated valves","5","A"],["84818050","Fire hydrants and nozzles","5","A"],["84818060","Nozzles and valves for spraying and irrigation hoses","5","A"],["84818070","Valves for draining the water from bathrooms and bathtubs","5","A"],["84818080","Lids for pressure or spraying cans filled with insecticides ,disinfectants ,etc.","5","A"],["84818090","Other","5","A"]]},"850440":{"in":[[10602,"85044010","Electric Inverter Rectifier :","20","TEP over 5 years"],[10603,"85044021","Dip Bridge Rectifier","20","TEP over 5 years"],[10604,"85044029","Other","20","TEI"],[10605,"85044030","Battery Chargers","20","TEI"],[10606,"85044040","Voltage Regulator And Stabilizers","20","TEP over 5 years"],[10607,"85044090","Other","20","TEI"]],"om":[["85044011","Charger for portable phones and tablets","0","A"],["85044012","Charger for laptop computers","0","A"],["85044013","Charger for dry batteries","0","A"],["85044014","Power supply for desktop computers","0","A"],["85044019","Other","0","A"],["85044090","Other","0","A"]]},"854449":{"in":[[11103,"85444910","Paper Insulated","10","TEP over 5 years"],[11104,"85444920","Plastic Insulated","10","TEP over 5 years"],[11105,"85444930","Rubber Insulated Other","10","TEP over 5 years"],[11106,"85444991","Electric conductors, for a voltage not exceeding 80V, of a kind used for telecommunication","0","TEI"],[11107,"85444991","Other","10","TEI"],[11108,"85444991","USB cable for cellular mobile phone","15","TEI"],[11109,"85444992","Electric conductors, for a voltage not exceeding 80V, of a kind used for telecommunication","0","TEP over 5 years"],[11110,"85444992","Other","10","TEP over 5 years"],[11111,"85444992","USB cable for cellular mobile phone","15","TEP over 5 years"],[11112,"85444993","Electric conductors, for a voltage not exceeding 80V, of a kind used for telecommunication","0","TEP over 5 years"],[11113,"85444993","Other","10","TEP over 5 years"],[11114,"85444993","USB cable for cellular mobile phone","15","TEP over 5 years"],[11115,"85444999","Other","10","TEP over 5 years"]],"om":[["85444910","Electric cable of a cross-section exceeding 10 mm and a voltage exceeding 300 V but not exceeding 1000 V","5","A"],["85444921","For a voltage not exceeding 80 V","0","A"],["85444929","Other","5","A"],["85444931","For a voltage not exceeding 80 V","0","A"],["85444939","Other","5","A"],["85444941","For a voltage not exceeding 80 V","0","A"],["85444949","Other","5","A"],["85444991","For a voltage not exceeding 80 V","0","A"],["85444999","Other","5","A"]]},"870323":{"in":[[11402,"87032310","Vehicles principally designed for the transport of more than seven persons including the driver, second hand vehicles","125","EXC"],[11403,"87032310","Vehicles principally designed for the transport of more than seven persons including the driver, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol-run vehicles and more than 2500 cc for diesel-run vehicles, or with both","100","EXC"],[11404,"87032310","Vehicles principally designed for the transport of more than seven persons including the driver, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc for petrol-run vehicles and less than or equal to 2500 cc for diesel-run vehicles","60","EXC"],[11405,"87032310","Vehicles principally designed for the transport of more than seven persons including the driver, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","30","EXC"],[11406,"87032310","Vehicles principally designed for the transport of more than seven persons","15","EXC"],[11407,"87032320","Three Wheeled vehciles ;  Other, second hand vehicles","125","EXC"],[11408,"87032320","Three Wheeled vehciles ;  Other, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol- run vehicles and more than 2500 cc for diesel-run vehicles, or with both","100","EXC"],[11409,"87032320","Three Wheeled vehciles ;  Other, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc for petrol-run vehicles and less than or equal to 2500 cc for diesel-run vehicles","60","EXC"],[11410,"87032320","Three Wheeled vehciles ;  Other, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","30","EXC"],[11411,"87032320","Three Wheeled vehciles ;  Other, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11412,"87032391","Motor cars, second hand vehicles","125","EXC"],[11413,"87032391","Motor cars, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol-run vehicles","100","EXC"],[11414,"87032391","Motor cars, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc for petrol-run vehicles and less than or equal to 2500 cc for diesel-run vehicles","60","EXC"],[11415,"87032391","Motor cars, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","30","EXC"],[11416,"87032391","Motor cars, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11417,"87032392","Specialized transport vehicles such as ambulances, prison vans and the like, second hand vehicles","125","EXC"],[11418,"87032392","Specialized transport vehicles such as ambulances, prison vans and the like, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol- run vehicles and more than 2500 cc for diesel-run vehicles, or with both","100","EXC"],[11419,"87032392","Specialized transport vehicles such as ambulances, prison vans and the like, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc for petrol-run vehicles and less than or equal to 2500 cc for diesel-run vehicles","60","EXC"],[11420,"87032392","Specialized transport vehicles such as ambulances, prison vans and the like, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","30","EXC"],[11421,"87032392","Specialized transport vehicles such as ambulances, prison vans and the like, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11422,"87032399","Other, second hand vehicles","125","EXC"],[11423,"87032399","Other, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol- run vehicles and more than 2500 cc for diesel-run vehicles, or with both","100","EXC"],[11424,"87032399","Other, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc for petrol-run vehicles and less than or equal to 2500 cc for diesel-run vehicles","60","EXC"],[11425,"87032399","Other, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","30","EXC"],[11426,"87032399","Other, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"]],"om":[["87032311","Model of the clearance year or the year that follows","5","A"],["87032312","Model of the first year preceding clearance year or earlier","5","A"],["87032331","Model of the clearance year or the year that follows","5","A"],["87032332","Model of the first year preceding clearance year or earlier","5","A"],["87032350","Emergency vehilces(e.g. Ambulance, police; prisoners vans and hearses)","5","A"],["87032360","Motor-home vehicles and the like for trips and picnics","5","A"],["87032370","Three-wheel light vehicles of simple construction","5","A"],["87032380","Vehicles specially designed to be driven by crippled or paraplegic people","5","A"],["87032390","Other","5","A"]]},"870421":{"in":[[11645,"87042100","Other ;  Other, with compression- ignition internal combustion piston engine (diesel or semi-diesel) :, CBU (Completely Built Unit)","40","EXC"],[11646,"87042100","Other ;  Other, with compression- ignition internal combustion piston engine (diesel or semi-diesel) :, SKD (Semi Knocked Down)","25","EXC"],[11647,"87042100","Other ;  Other, with compression- ignition internal combustion piston engine (diesel or semi-diesel) :, CKD (Completely Knocked Down)","15","EXC"]],"om":[["87042110","Light trucks (pickup) single or double cabin, assembled","5","A"],["87042120","Trucks for light transport (Diyana,half lorry,and the like) whether or not fitted","5","A"],["87042130","Tankers ,assembled","5","A"],["87042140","Dumpers, whether or not fitted with packing, pressing or dampening","5","A"],["87042150","Chassis, incorporating driver's cabin","5","A"],["87042160","Refrigerated vehicles","5","A"],["87042191","3-tire light vehicles for transport of goods","5","A"],["87042199","Other","5","A"]]},"871120":{"in":[[11738,"87112011","Of cylender capacity not exceeding 75 cc, second hand vehicles","100","EXC"],[11739,"87112011","Of cylender capacity not exceeding 75 cc, CBU (Completely Built Unit), which","50","EXC"],[11740,"87112011","Of cylender capacity not exceeding 75 cc, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","25","EXC"],[11741,"87112011","Of cylender capacity not exceeding 75 cc, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11742,"87112019","Other ;  Motor cycles :, second hand vehicles","100","EXC"],[11743,"87112019","Other ;  Motor cycles :, CBU (Completely Built Unit), which have not been registered anywhere prior to importation","50","EXC"],[11744,"87112019","Other ;  Motor cycles :, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","25","EXC"],[11745,"87112019","Other ;  Motor cycles :, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11746,"87112021","Of cylender capacity not exceeding 75 cc, second hand vehicles","100","EXC"],[11747,"87112021","Of cylender capacity not exceeding 75 cc, CBU (Completely Built Unit), which have not been registered anywhere prior to importation","50","EXC"],[11748,"87112021","Of cylender capacity not exceeding 75 cc, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","25","EXC"],[11749,"87112021","Of cylender capacity not exceeding 75 cc, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11750,"87112029","Other ;  Mopeds :, second hand vehicles","100","EXC"],[11751,"87112029","Other ;  Mopeds :, CBU (Completely Built Unit), which have not been registered anywhere prior to importation","50","EXC"],[11752,"87112029","Other ;  Mopeds :, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","25","EXC"],[11753,"87112029","Other ;  Mopeds :, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11754,"87112031","Of cylender capacity not exceeding 75 cc, second hand vehicles","100","EXC"],[11755,"87112031","Of cylender capacity not exceeding 75 cc, CBU (Completely Built Unit), which have not been registered anywhere prior to importation","50","EXC"],[11756,"87112031","Of cylender capacity not exceeding 75 cc, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","25","EXC"],[11757,"87112031","Of cylender capacity not exceeding 75 cc, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11758,"87112039","Other ;  Other :, second hand vehicles","100","EXC"],[11759,"87112039","Other ;  Other :, CBU (Completely Built Unit), which have not been registered anywhere prior to importation","50","EXC"],[11760,"87112039","Other ;  Other :, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","25","EXC"],[11761,"87112039","Other ;  Other :, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11762,"87112091","Of cylender capacity not exceeding 75 cc, second hand vehicles","100","EXC"],[11763,"87112091","Of cylender capacity not exceeding 75 cc, CBU (Completely Built Unit), which have not been registered anywhere prior to importation","50","EXC"],[11764,"87112091","Of cylender capacity not exceeding 75 cc, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","25","EXC"],[11765,"87112091","Of cylender capacity not exceeding 75 cc, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11766,"87112099","Other, second hand vehicles","100","EXC"],[11767,"87112099","Other, CBU (Completely Built Unit), which have not been registered anywhere prior to importation","50","EXC"],[11768,"87112099","Other, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","25","EXC"],[11769,"87112099","Other, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"]],"om":[["87112000","With internal combustion piston engine of a cylinder capacity exceeding 50 cc but not exceeding 250 cc","5","A"]]},"880730":{"in":[[11880,"88073000","Other Parts Of Airplanes, Helicopters Or Unmanned Aircraft","2.5","TEI"]],"om":[["88073000","Other parts of aeroplanes, helicopters or unmanned aircraft","5","A"]]},"711319":{"in":[[8138,"71131910","Of Gold, Unstudded","20","EXC"],[8139,"71131920","Of Gold, Set With Pearls","20","EXC"],[8140,"71131930","Of Gold Set With Diamonds","20","EXC"],[8141,"71131940","Of Gold, Set With Other Precious And Semi-Precious Stones","20","EXC"],[8142,"71131950","Of Platinum, Unstudded","20","EXC"],[8143,"71131960","Parts","20","EXC"],[8144,"71131990","Other","20","EXC"]],"om":[["71131910","Of gold","5","A"],["71131920","Of platinium and the platinium group","5","A"]]},"940360":{"in":[[12309,"94036000","Other Wooden Furniture","25","TR of 50% over 5 years"]],"om":[["94036010","Tables for laboratories or microscopic testing , fitted with gas or water","5","A"],["94036020","Floor-mounted clothes stands","5","A"],["94036030","Wall cabinets (for first aid kits)","5","A"],["94036040","Cabinets used as mounts for hand-washing sinks","5","A"],["94036090","Other","5","A"]]},"271111":{"in":[[2059,"27111100","Natural Gas","2.5","TEI"]],"om":[["27111100","Natural gas","5","A"]]},"271112":{"in":[[2060,"27111200","Propane","2.5","TEI"]],"om":[["27111200","Propane","5","A"]]},"270900":{"in":[[2007,"27090010","Crude petroleum Oil","Re. 1 per tonne","TEI"],[2008,"27090090","other Petroleum Oils and Oils obtained From Bituminous Minerals","0","TEI"]],"om":[["27090000","Petroleum oils and oils obtained from bituminous minerals,crude.","5","A"]]},"310210":{"in":[[3588,"31021000","Urea, Whether Or Not In Aqueous Solution","0","TEI"]],"om":[["31021000","Urea, whether or not in aqueous solution","5","A"]]},"281410":{"in":[[2163,"28141000","Anhydrous Ammonia","5","TEI"]],"om":[["28141000","Anhydrous ammonia","5","A"]]},"250300":{"in":[[1734,"25030010","Sulphur Recovered As By-Product In Refining Of Crude Oil","2.5","TEI"],[1735,"25030090","Other","5","TEI"]],"om":[["25030000","Sulphur of all kinds, other than sublimed sulphur,precipitated sulphur and","5","A"]]},"260112":{"in":[[1917,"26011210","Iron Ore Pellets","2.5","TEI"],[1918,"26011290","Other","2.5","TEI"]],"om":[["26011200","Agglomerated","5","A"]]},"390110":{"in":[[4474,"39011010","Linear Low Density Polyethylene (Lldpe), In Which Ethylene Monomer Unit Contributes 95 % Or More By Weight Of The Total Polymer Content","7.5","TR of 50% over 5 years (Cumulative TRQ of 150 KTA for 7 TLs phased over 7 years with 75 KT in Year 1)"],[4475,"39011020","Low Density Polyethylene (Ldpe)","7.5","TR of 50% over 5 years (Cumulative TRQ of 150 KTA for 7 TLs phased over 7 years with 75 KT in Year 1)"],[4476,"39011090","Other","7.5","TR of 50% over 5 years (Cumulative TRQ of 150 KTA for 7 TLs phased over 7 years with 75 KT in Year 1)"]],"om":[["39011000","Polyethylene having a specific gravity of less than 0.94","5","A"]]},"390120":{"in":[[4477,"39012000","Polyethylene Having A Specific Gravity Of 0.94 Or More","7.5","TR of 50% over 5 years (Cumulative TRQ of 150 KTA for 7 TLs phased over 7 years with 75 KT in Year 1)"]],"om":[["39012000","Polyethylene having a specific gravity of 0.94 or more","5","A"]]},"390210":{"in":[[4482,"39021000","Polypropylene","7.5","TR of 50% over 5 years (Cumulative TRQ of 75 KTA for 3 TLs phased over 7 years)"]],"om":[["39021000","Polypropylene","5","A"]]},"290511":{"in":[[2550,"29051100","Methanol (Methyl Alcohol)","2.5","TRI of 50%"]],"om":[["29051100","Methanol (Methyl alcohol)","5","A"]]},"290243":{"in":[[2438,"29024300","p-Xylene","0","TEI"]],"om":[["29024300","p-Xylene","0","A"]]},"252010":{"in":[[1823,"25201010","Natural","2.5","TEP over 5 years"],[1824,"25201020","Marine","2.5","TEI"],[1825,"25201090","Other","2.5","TEI"]],"om":[["25201010","Gypsum","5","A"],["25201020","Anhydrite","5","A"]]},"252100":{"in":[[1828,"25210010","Limestone Flux (L.D. Below 1% Sio2)","2.5","TEP over 5 years"],[1829,"25210090","Other (Limestone flux; limestone and other calcareous stones)","2.5","TEP over 5 years"]],"om":[["25210000","Limestone flux; limestone and other calcareous stone, of a kind used for the","5","A"]]},"251512":{"in":[[1797,"25151210","Blocks","40","TR to 25%, MIP of USD 150 per MT and maximum import quota of 100 KTA"],[1798,"25151220","Slabs","40","TR to 25%, MIP of USD 25 per sq mtr and maximum import quota of 1.5 mn sq mtr per annum"],[1799,"25151290","Other","40","TR to 25% over 3 years"]],"om":[["25151200","Merely cut, by sawing or otherwise, into blocks or slabs of a rectangular","5","A"]]},"080410":{"in":[[695,"08041010","Fresh","30","TEI with TRQ of upto 2000 tonnes"],[696,"08041020","Soft","20","TEI"],[697,"08041030","Hard","20","TEI"],[698,"08041090","Other","30","TEI with TRQ of upto 2000 tonnes"]],"om":[["08041010","Fresh","20","20%"],["08041021","Pressed","20","20%"],["08041029","Other","20","20%"]]},"760110":{"in":[[9060,"76011010","Ingots","7.5","TEP over 10 years with TRQ (preceding 3-year moving average imports for Years 1 to 3, 115% of preceding 3 years TRQ utilization from Year 4 onwards)"],[9061,"76011020","Billets","7.5","TEP over 5 years"],[9062,"76011030","Wire-Bars","7.5","TEP over 5 years"],[9063,"76011040","Wire-Rods","7.5","TEP over 5 years"],[9064,"76011090","Other","7.5","TEP over 5 years"]],"om":[["76011000","Aluminium, not alloyed","5","A"]]},"720310":{"in":[[8197,"72031000","Ferrous Products Obtained By Direct Reduction Of Iron Ore","5","TEI"]],"om":[["72031000","Ferrous products obtained by direct reduction of iron ore","5","A"]]},"720241":{"in":[[8177,"72024100","Containing By Weight More Than 4% Of Carbon","5","TEI"]],"om":[["72024100","Containing by weight more than 4% of carbon","5","A"]]},"030389":{"in":[[213,"03038910","Hilsa (Tenualosa Ilisha)","30","TEI"],[214,"03038920","Dara","30","TEI"],[215,"03038930","Ribbon Fish","30","TEI"],[216,"03038940","Seer","30","TEI"],[217,"03038950","Pomfret (White Or Silver Or Black)","30","TEI"],[218,"03038960","Ghol","30","TEI"],[219,"03038970","Threadfin","30","TEI"],[220,"03038980","Croakers, Groupers And Flounders","30","TEI"],[221,"03038990","Other","30","TEI"]],"om":[["03038910","Spotted groupers (blue-spotted grouper, areolated grouper,saddle","5","A"],["03038920","Emperor","5","A"],["03038930","Red snapper (Alesmaudi)","5","A"],["03038940","Sivery grunt fish","5","A"],["03038950","Mullet ( meed and biyah)","5","A"],["03038960","Rabbit fish","5","A"],["03038970","Barracuda","5","A"],["03038980","Croaker (Siganidae)","5","A"],["03038991","Seabream (Sparidae) (finned-black seabream, blache seabream, barred-","5","A"],["03038999","Other","5","A"]]},"271320":{"in":[[2080,"27132000","Petroleum Bitumen","5","TEP over 5 years"]],"om":[["27132000","Petroleum bitumen","5","A"]]},"720449":{"in":[[8207,"72044900","Other","2.5","TEI"]],"om":[["72044900","Other","5","A"]]},"760200":{"in":[[9070,"76020010","Aluminium Scrap, Namely The Following: Clean Aluminium Lithographic Sheets Covered By Isri Code Word Tablet; New, Clean Aluminium Lithographic Sheets Covered By Isri Code Word Tabloid; Mixed Low Copper Aluminium Clippings And Solids Covered","2.5","EXC"],[9071,"76020090","Other Waste And Scrap","2.5","EXC"]],"om":[["76020000","Aluminium waste and scrap.","5","A"]]},"880240":{"in":[[11858,"88024000","Aeroplanes And Other Aircraft, Of An Unladen Weight Exceeding 15000 Kg","3","EXC"]],"om":[["88024000","Aeroplanes and other aircraft, of an unladen weight exceeding 15,000 Kg","0","A"]]},"260111":{"in":[[1903,"26011111","60% Fe Or More But Below 62% Fe","2.5","TEI"],[1904,"26011112","62% Fe Or More But Below 65% Fe","2.5","TEI"],[1905,"26011119","65% Fe And Above","2.5","TEI"],[1906,"26011121","Below 55% Fe","2.5","TEI"],[1907,"26011122","55% Fe Or More But Below 58% Fe","2.5","TEI"],[1908,"26011129","58% Fe Or More But Below 60% Fe","2.5","TEI"],[1909,"26011131","62% Fe Or More But Below 65% Fe","2.5","TEI"],[1910,"26011139","65% Fe And Above","2.5","TEI"],[1911,"26011141","Below 55% Fe","2.5","TEI"],[1912,"26011142","55% Fe Or More But Below 58% Fe","2.5","TEI"],[1913,"26011143","58% Fe Or More But Below 60% Fe","2.5","TEI"],[1914,"26011149","60% Fe Or More But Below 62% Fe","2.5","TEI"],[1915,"26011150","Iron Ore Concentrates","2.5","TEI"],[1916,"26011190","Other","2.5","TEI"]],"om":[["26011100","Non-agglomerated","5","A"]]},"271311":{"in":[[2076,"27131110","Raw Petroleum Coke For Anode Making In Aluminium Industry Conforming To Standard IS 17049","10","EXC"],[2077,"27131190","Other","10","EXC"]],"om":[["27131100","Not calcined","5","A"]]},"271113":{"in":[[2061,"27111300","Butanes","2.5","TEI"]],"om":[["27111300","Butanes","5","A"]]},"890690":{"in":[[11909,"89069000","Other","0","TEI"]],"om":[["89069010","War vessels and war boats of all kinds, including lifeboats","0","A"],["89069090","Other","0","A"]]},"252210":{"in":[[1830,"25221000","Quicklime","5","TEP over 5 years"]],"om":[["25221000","Quicklime","5","A"]]},"290230":{"in":[[2435,"29023000","Toluene","2.5","TEI"]],"om":[["29023000","Toluene","0","A"]]},"251810":{"in":[[1815,"25181000","Dolomite, Not Calcined Sintered","5","TEP over 5 years"]],"om":[["25181010","Unworked, whether or not roughly trimmed","5","A"],["25181020","Merely cut,by sawing or otherwise,into blocks or slabs of a rectangular","5","A"]]},"281512":{"in":[[2167,"28151200","In Aqueous Solution(Soda Lye Or Liquid Soda)","7.5","EXC"]],"om":[["28151200","In aqueous solution (soda lye or liquid soda)","5","A"]]},"680911":{"in":[[7824,"68091100","Faced Or Reinforced With Paper Or Paperboard Only","10","EXC"]],"om":[["68091100","Faced or reinforced with paper or paperboard only","5","A"]]},"711299":{"in":[[8131,"71129910","Of Silver, Including Metal Clad With Silver But Excluding Sweepings Containg Other Precious Metals","10","EXC"],[8132,"71129920","Sweepings Containing Gold Or Silver","10","EXC"],[8133,"71129990","Other","10","EXC"]],"om":[["71129900","Other","5","A"]]},"290110":{"in":[[2421,"29011000","Saturated Unsaturated","2.5","TEI"]],"om":[["29011010","Ethane","0","A"],["29011020","Butanes","0","A"],["29011030","Pentanes","0","A"],["29011040","Hexanes","0","A"],["29011050","Heptanes","0","A"],["29011060","Octanes","0","A"],["29011090","Other","0","A"]]},"271312":{"in":[[2078,"27131210","Calcined Petroleum Coke For Anode Making In Aluminium Industry Conforming To Standard IS 17049","7.5","TR of 50% over 5 years"],[2079,"27131290","Other","7.5","TR of 50% over 5 years"]],"om":[["27131200","Calcined","5","A"]]},"720712":{"in":[[8232,"72071210","Electrical Quality","7.5","TEI"],[8233,"72071220","Forging Quality","7.5","TEI"],[8234,"72071230","Seamless Steel Tube Quality","7.5","TEI"],[8235,"72071290","Other","7.5","TEI"]],"om":[["72071200","Other, of rectangular (other than square) cross-section","5","A"]]},"330499":{"in":[[4045,"33049910","Face Creams","20","TEP over 10 years"],[4046,"33049920","Nail Polish/Lacquers","20","TEP over 5 years"],[4047,"33049930","Moisturising Lotion","20","TEP over 5 years"],[4048,"33049940","Sindur, Bindi, Kum Kum","20","TEP over 5 years"],[4049,"33049950","Turmeric Preparations All Type","20","TEP over 5 years"],[4050,"33049990","Other","20","TEP over 10 years"]],"om":[["33049910","Toilet vinegar","5","A"],["33049920","Sunscreen","5","A"],["33049930","Skin softening preparations","5","A"],["33049940","Preparations for face make-up and make-up removers","5","A"],["33049990","Other","5","A"]]},"270750":{"in":[[2001,"27075000","Other Aromatic Hydrocarbon Mixtures Of Which 65 % Or More Kg. 10% - ”; By Volume (Including Losses) Distils At 250 °C By The Iso 3405 Method (Equivalent To The Astm D 86 Method)","2.5","TEI"]],"om":[["27075000","Other aromatic hydrocarbon mixtures of which 65 % or more by volume","5","A"]]},"730820":{"in":[[8780,"73082011","For Transmission Line","10","TEI"],[8781,"73082019","Other","10","TEI"],[8782,"73082020","Lattice Masts","10","TEI"]],"om":[["73082000","Towers and lattice masts","5","A"]]},"870322":{"in":[[11377,"87032210","Vehicles principally designed for the transport of more than seven persons, including the driver, second hand vehicle","125","EXC"],[11378,"87032210","Vehicles principally designed for the transport of more than seven persons, including the driver, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol-run vehicles and more than 2500 cc for diesel-run vehicles, or with both","100","EXC"],[11379,"87032210","Vehicles principally designed for the transport of more than seven persons, including the driver, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc","60","EXC"],[11380,"87032210","Vehicles principally designed for the transport of more than seven persons, including the driver, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","30","EXC"],[11381,"87032210","Vehicles principally designed for the transport of more than seven persons, including the driver, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11382,"87032220","Specailised transport vehciles such as ambulances, prison vans and the like, second hand vehicle","125","EXC"],[11383,"87032220","Specailised transport vehciles such as ambulances, prison vans and the like, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol- run vehicles and more than 2500 cc for diesel-run vehicles, or with both","100","EXC"],[11384,"87032220","Specailised transport vehciles such as ambulances, prison vans and the like, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc for petrol-run vehicles and less than or equal to 2500 cc for diesel-run vehicles","60","EXC"],[11385,"87032220","Specailised transport vehciles such as ambulances, prison vans and the like,","30","EXC"],[11386,"87032220","Specailised transport vehciles such as ambulances, prison vans and the like, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11387,"87032230","Three Wheeled vehicles ;  Other, second hand vehicle","125","EXC"],[11388,"87032230","Three Wheeled vehicles ;  Other, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol- run vehicles and more than 2500 cc for diesel-run vehicles, or with both","100","EXC"],[11389,"87032230","Three Wheeled vehicles ;  Other, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc for petrol-run vehicles and less than or equal to 2500 cc for diesel-run vehicles","60","EXC"],[11390,"87032230","Three Wheeled vehicles ;  Other, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","30","EXC"],[11391,"87032230","Three Wheeled vehicles ;  Other, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11392,"87032291","Motor cars, second hand vehicles","125","EXC"],[11393,"87032291","Motor cars, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol-run vehicles and more than 2500 cc for diesel-run vehicles, or with both","100","EXC"],[11394,"87032291","Motor cars, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc for petrol-run vehicles and less than or equal to 2500 cc for diesel-run vehicles","60","EXC"],[11395,"87032291","Motor cars, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","30","EXC"],[11396,"87032291","Motor cars, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"],[11397,"87032299","Other, second hand vehicles","125","EXC"],[11398,"87032299","Other, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value more than US $ 40,000 or with engine capacity more than 3000 cc for petrol- run vehicles and more than 2500 cc for diesel-run vehicles, or with both","100","EXC"],[11399,"87032299","Other, which have not been registered anywhere prior to importation, CBU (completely Built Unit) with CIF value less than or equal to US $ 40,000 and with engine capacity less than or equal to 3000 cc for petrol-run vehicles and less than or equal to 2500 cc for diesel-run vehicles","60","EXC"],[11400,"87032299","Other, SKD (Semi Knocked Down), which have not been registered anywhere prior to importation","30","EXC"],[11401,"87032299","Other, CKD (Completely Knocked Down), which have not been registered anywhere prior to importation","15","EXC"]],"om":[["87032211","Model of the clearance year or the year that follows","5","A"],["87032212","Model of the first year preceding clearance year or earlier","5","A"],["87032231","Model of the clearance year or the year that follows","5","A"],["87032232","Model of the first year preceding clearance year or earlier","5","A"],["87032250","Emergency vehilces(e.g. Ambulance, police; prisoners vans, hearses)","5","A"],["87032260","Motor-home vehicles and the like for trips and picnics","5","A"],["87032270","Three-wheel light vehicles of simple construction","5","A"],["87032280","Vehicles specially designed to be driven by crippled or paraplegic people","5","A"],["87032290","Other","5","A"]]},"270119":{"in":[[1980,"27011910","Coking Coal","1","TEI"],[1981,"27011920","Steam Coal","1","TEI"],[1982,"27011990","Other","1","TEI"]],"om":[["27011900","Other coal","5","A"]]},"850490":{"in":[[10610,"85049010","Of Transformers","10","TEI"],[10611,"85049090","All goods other than (a) PCBA of charger or power adapter (b) Moulded plastic of charger or power adapter","10","TEI"],[10612,"85049090","(a) PCBA of charger or power adapter (b) Moulded plastic of charger or power adapter","15","TEI"]],"om":[["85049000","Parts","5","A"]]},"040711":{"in":[[445,"04071100","Of Fowls Of The Species Gallus Domesticus :","30","TR of 50% over 5 years"]],"om":[["04071100","Of fowls of the species Gallus domesticus","0","A"]]},"854411":{"in":[[11077,"85441110","Enamelled","10","TEP over 10 years"],[11078,"85441190","Other","10","TEP over 10 years"]],"om":[["85441100","Of copper","5","A"]]},"040721":{"in":[[448,"04072100","Of Fowls Of The Species Gallus Domesticus :","30","EXC"]],"om":[["04072100","Of fowls of the species Gallus domesticus","5","C"]]},"080390":{"in":[[693,"08039010","Bananas,Fresh","30","EXC"],[694,"08039090","Other","30","EXC"]],"om":[["08039000","Other","25","25%"]]},"710239":{"in":[[8055,"71023910","Diamond, Cut Or Otherwise Worked But Not Mounted Or Set","5","TRI upto 2.5%"],[8056,"71023990","Other","5","TRI upto 2.5%"]],"om":[["71023900","Other","5","A"]]},"720270":{"in":[[8181,"72027000","Ferro-Molybdenum","5","TEI"]],"om":[["72027000","Ferro-molybdenum","5","A"]]},"070190":{"in":[[556,"07019000","Other","30","EXC"]],"om":[["07019000","Other","0","A"]]},"720230":{"in":[[8176,"72023000","Ferro-Silico-Manganese Ferro- Chromium:","5","TEI"]],"om":[["72023000","Ferro-silico-manganese","5","A"]]},"621420":{"in":[[7525,"62142010","Shawls","20.0% or Rs. 180 per piece, whichever is higher","TEI"],[7526,"62142021","Scarves-Khadi","20.0% or Rs. 180 per piece, whichever is higher","TEI"],[7527,"62142029","Scarves-Other","20.0% or Rs. 180 per piece, whichever is higher","TEI"],[7528,"62142031","Mufflers-Khadi","20.0% or Rs. 180 per piece, whichever is higher","TEI"],[7529,"62142039","Mufflers-Other","20.0% or Rs. 180 per piece, whichever is higher","TEI"],[7530,"62142090","Other","20.0% or Rs. 180 per piece, whichever is higher","TEI"]],"om":[["62142010","Shawls","5","A"],["62142020","Mufflers","5","A"],["62142090","Other","5","A"]]},"390761":{"in":[[4536,"39076110","Pet Flake (Chip) Having A Viscosity Number Of 78 Ml/G Or Higher","7.5","TR of 50% over 5 years with TRQ (cumulative 10KT for 39076110, 39076190, 39076930 phased over 5 years)"],[4537,"39076190","Other Primary Form","7.5","TR of 50% over 5 years with TRQ (cumulative 10KT for 39076110, 39076190, 39076930 phased over 5 years)"]],"om":[["39076100","Having a viscosity number of 78 ml/g or higher","5","A"]]},"690723":{"in":[[7908,"69072300","Of A Water Absorption Coefficient By Weight Exceeding 10%","15","TEP over 10 years"]],"om":[["69072300","Other Unglazed mosaic cubes & the like Absorpation coefficient >10%","5","B"]]},"841989":{"in":[[9686,"84198910","Pressure Vessels Reactors, Columns Or Towers Or Chemical Storage Tanks","10","TEI"],[9687,"84198920","Glass Lined Equipment","7.5","TEI"],[9688,"84198930","Auto Claves Other Than For Cooking Or Heating Food, Not Elsewhere Specified Or Included","7.5","TEI"],[9689,"84198940","Cooling Towers And Similar Plants For Direct Cooling (Without A Separating Wall) By Means Of Recirculated Water","7.5","EXC"],[9690,"84198950","Pasteurizers","7.5","TEI"],[9691,"84198960","Plant Growth Chambers And Rooms And Tissue Culture Chambers And Rooms Having Temperature, Humidity Or Light Control","7.5","TEI"],[9692,"84198970","Apparatus For Rapid Heating Of Semiconductor Devices, Apparatus For Chemical Or Physical Vapour Deposition On Semiconductor Waters; Apparatus For Chemical Vapour Deposition On Lcd Substratus","7.5","TEI"],[9693,"84198980","Vaccum-Vapour Plant For Deposition Of Metals","7.5","TEI"],[9694,"84198990","Other","7.5","EXC"]],"om":[["84198900","Other","0","A"]]},"190531":{"in":[[1423,"19053100","Sweet Biscuits","30","TEP over 5 years"]],"om":[["19053100","Sweet biscuits","5","A"]]},"080132":{"in":[[668,"08013210","Cashew Kernel, Broken","70","EXC"],[669,"08013220","Cashew Kernel, Whole","70","EXC"],[670,"08013290","Other","70","EXC"]],"om":[["08013200","Shelled","5","A"]]},"730511":{"in":[[8723,"73051111","Of Iron","10","TEI"],[8724,"73051119","Other Non-Galvanised Pipes:","10","TEI"],[8725,"73051121","Of Iron","10","TEI"],[8726,"73051129","Other","10","TEI"]],"om":[["73051100","Longitudinally submerged arc welded","5","A"]]},"270799":{"in":[[2003,"27079900","Other","2.5","TEI"]],"om":[["27079900","Other","5","A"]]},"271119":{"in":[[2063,"27111910","LPG(For Non-Automotive Purposes) Conforming To Standard IS 4576","5","TEI"],[2064,"27111920","LPG (For Automotive Purposes) Conforming To Standard IS 14861","5","TEP over 5 years"],[2065,"27111990","Other","5","TEI"]],"om":[["27111900","Other","5","A"]]},"390769":{"in":[[4538,"39076930","Pet Flake (Chip)","7.5","TR of 50% over 5 years with TRQ (cumulative 10KT for 39076110, 39076190, 39076930 phased over 5 years)"],[4539,"39076990","Other Primary Form","7.5","EXC"]],"om":[["39076900","Other","5","A"]]},"847490":{"in":[[10392,"84749000","Parts","7.5","EXC"]],"om":[["84749000","Parts","5","A"]]}};
+/* DGCI&S FY trade by HS6: [export US$ m, rank, import US$ m, rank]; ranks among all lines with trade in that year */
+const TRADE={"fy":"2024-25","rows":{"271012":[1351.69,1,26.67,27],"271019":[76.51,7,88.26,16],"281820":[363.35,2,null,null],"100630":[182.36,3,0.07,151],"020230":[67.96,8,null,null],"030617":[2.96,129,null,null],"070310":[6.89,52,null,null],"080450":[4.46,81,null,null],"090240":[0.85,336,null,null],"090411":[0.02,1657,null,null],"170199":[3.43,106,null,null],"190590":[2.22,176,0.06,161],"210690":[3.54,102,0.18,118],"300490":[42.14,10,0.22,110],"300241":[1.05,298,null,null],"340111":[1.64,217,null,null],"392321":[0.44,514,null,null],"401110":[0.67,395,null,null],"520812":[0.27,666,null,null],"610910":[3.36,110,null,null],"630260":[0.44,516,null,null],"640399":[0.42,527,null,null],"680293":[0.21,756,null,null],"690721":[41.78,11,null,null],"721049":[0.66,396,null,null],"730429":[0.69,387,0.15,123],"730630":[0.83,342,0.07,156],"760429":[0.12,959,0.29,101],"841370":[11.54,26,0.03,213],"848180":[36.21,14,0.18,119],"850440":[5.31,70,0.01,294],"854449":[2.95,132,0.01,302],"870323":[0.09,1092,null,null],"870421":[7.92,44,null,null],"871120":[0.7,380,null,null],"880730":[8.61,38,0.43,91],"711319":[9.53,31,0.46,86],"940360":[0.87,334,0.01,314],"271111":[null,null,1049.23,3],"271112":[null,null,201.35,8],"270900":[null,null,1147.61,1],"310210":[null,null,1068.84,2],"281410":[0.05,1318,382.36,5],"250300":[0.11,969,93.81,15],"260112":[null,null,36.91,21],"390110":[4.56,78,34.56,22],"390120":[0.02,1702,135.13,11],"390210":[0.45,504,30.76,26],"290511":[0.06,1232,435.44,4],"290243":[null,null,113.51,13],"252010":[null,null,136.0,10],"252100":[null,null,97.77,14],"251512":[0.01,1891,0.59,77],"080410":[null,null,5.37,41],"760110":[0.03,1591,84.97,17],"720310":[null,null,34.31,23],"720241":[0.53,455,null,null],"030389":[0.24,704,null,null],"271320":[null,null,183.6,9],"720449":[0.06,1272,4.83,42],"760200":[null,null,1.14,66],"880240":[165.55,4,327.34,6],"260111":[null,null,232.29,7],"271311":[null,null,115.05,12],"271113":[null,null,73.06,18],"890690":[null,null,46.19,19],"252210":[null,null,39.77,20],"290230":[null,null,31.36,24],"251810":[0.01,1894,31.26,25],"281512":[0.24,708,21.87,28],"680911":[null,null,18.33,29],"711299":[null,null,17.75,32],"290110":[0.17,829,17.73,33],"271312":[0.01,1899,15.99,34],"720712":[null,null,13.29,35],"330499":[128.31,5,null,null],"270750":[101.89,6,2.14,53],"730820":[46.29,9,null,null],"870322":[41.41,12,null,null],"270119":[36.93,13,0.03,203],"850490":[27.21,15,0.02,242],"040711":[24.23,16,null,null],"854411":[21.89,17,null,null],"040721":[21.06,18,null,null],"080390":[20.06,19,null,null],"710239":[18.36,20,null,null],"720270":[17.82,21,null,null],"070190":[17.78,22,null,null],"720230":[17.5,23,null,null],"621420":[13.81,24,null,null],"390761":[12.75,25,3.33,48],"690723":[10.91,29,null,null],"841989":[10.75,30,null,null],"190531":[8.05,42,0.06,160],"080132":[7.25,49,0.03,201],"730511":[8.14,40,null,null],"270799":[0.07,1165,17.96,30],"271119":[null,null,17.77,31],"390769":[11.48,27,1.02,67],"847490":[11.31,28,0.06,173]},"exp":[4064.68,2258],"imp":[6548.57,315],"top100":69};
+
+/* ---------- product sample: [hs6, description, keywords, main flow, trade note] ---------- */
+const RAW=[
+ ["271012","Light petroleum oils and preparations (naphtha, motor spirit)","petrol gasoline naphtha motor spirit light oil refined petroleum fuel","IO"],
+ ["271019","Medium and heavy petroleum oils (gas oil/diesel, jet fuel, fuel oil, lubricants)","diesel gasoil gas oil atf jet fuel kerosene furnace fuel oil lubricant lube refined petroleum","B"],
+ ["281820","Aluminium oxide (alumina), other than artificial corundum","alumina aluminium aluminum oxide calcined","IO"],
+ ["100630","Semi-milled or wholly milled rice (basmati and non-basmati)","rice basmati non-basmati parboiled sella grain","IO"],
+ ["020230","Frozen boneless meat of bovine animals (incl. buffalo meat)","buffalo meat carabeef beef bovine frozen boneless halal","IO"],
+ ["030617","Frozen shrimps and prawns","shrimp prawn vannamei frozen seafood","IO"],
+ ["070310","Onions and shallots, fresh or chilled","onion shallot fresh vegetable","IO"],
+ ["080450","Guavas, mangoes and mangosteens, fresh or dried","mango alphonso fresh fruit guava","IO"],
+ ["090240","Black tea (fermented) in packings over 3 kg","tea black ctc orthodox assam darjeeling bulk","IO"],
+ ["090411","Pepper of the genus Piper, neither crushed nor ground","black pepper whole spice","IO"],
+ ["170199","Cane or beet sugar, refined, solid (other)","sugar white refined crystal","IO"],
+ ["190590","Bread, biscuits, cakes and other bakers' wares","biscuits cookies bakery rusk cake bread","IO"],
+ ["210690","Food preparations not elsewhere specified","food preparation ready mix snack seasoning namkeen","IO"],
+ ["300490","Medicaments in measured doses or retail packs (other)","medicine medicines pharmaceutical pharma tablets capsules generic drugs formulation","IO"],
+ ["300241","Vaccines for human medicine","vaccine immunization biological","IO"],
+ ["340111","Toilet soap and products in bars, cakes or moulded pieces","soap toilet bath bar","IO"],
+ ["392321","Sacks and bags (incl. cones) of polymers of ethylene","plastic bags sacks polyethylene packaging carry bags","IO"],
+ ["401110","New pneumatic rubber tyres for motor cars","tyre tire car radial","IO"],
+ ["520812","Woven cotton fabrics, unbleached, plain weave, over 100 g/m²","cotton fabric grey greige woven textile","IO"],
+ ["610910","T-shirts, singlets and vests of cotton, knitted or crocheted","t-shirt tshirt vest knitted cotton apparel garment clothing","IO"],
+ ["630260","Toilet and kitchen linen of cotton terry towelling","towel terry kitchen linen home textile","IO"],
+ ["640399","Footwear with outer soles of rubber/plastics/leather and leather uppers (other)","shoes footwear leather","IO"],
+ ["680293","Worked granite (monumental or building stone)","granite slabs tiles stone polished","IO"],
+ ["690721","Ceramic flags and tiles, water absorption ≤ 0.5% by weight","ceramic tiles vitrified porcelain floor wall tiles","IO"],
+ ["721049","Flat-rolled iron or non-alloy steel, ≥ 600 mm, zinc-coated (other)","galvanised galvanized steel gi sheet coil flat rolled zinc coated","IO"],
+ ["730429","Seamless casing, tubing and drill pipe for oil or gas drilling (other)","oil country tubular goods octg casing tubing drill pipe seamless steel","IO"],
+ ["730630","Welded tubes and pipes, circular cross-section, iron or non-alloy steel","steel pipe welded erw tube","IO"],
+ ["760429","Aluminium alloy bars, rods and profiles (other than hollow profiles)","aluminium aluminum extrusion profile section bar rod","IO"],
+ ["841370","Centrifugal pumps (other)","pump centrifugal water pump","IO"],
+ ["848180","Taps, cocks, valves and similar appliances (other)","valve industrial valves tap cock","IO"],
+ ["850440","Static converters (rectifiers, inverters, UPS)","inverter ups rectifier converter power supply","IO"],
+ ["854449","Insulated electric conductors, ≤ 1,000 V (other)","cable cables wire electric insulated power cable","IO"],
+ ["870323","Motor cars, spark-ignition, 1,500–3,000 cc","car cars passenger vehicle sedan suv petrol automobile","IO"],
+ ["870421","Goods vehicles, compression-ignition, GVW ≤ 5 t","truck pickup light commercial vehicle lcv diesel","IO"],
+ ["871120","Motorcycles and scooters, 50–250 cc","motorcycle two wheeler bike scooter","IO"],
+ ["880730","Other parts of aeroplanes and helicopters","aircraft parts aerospace aeroplane airplane components","B"],
+ ["711319","Jewellery of other precious metal (gold etc.)","gold jewellery jewelry ornaments necklace","IO"],
+ ["940360","Wooden furniture (other)","furniture wooden table chair cabinet","IO"],
+ ["271111","Natural gas, liquefied (LNG)","lng liquefied natural gas petroleum gas","OI"],
+ ["271112","Propane, liquefied (LPG)","lpg propane cooking gas petroleum gas","OI"],
+ ["270900","Petroleum oils and oils from bituminous minerals, crude","crude oil petroleum oman blend","OI"],
+ ["310210","Urea, whether or not in aqueous solution","urea fertilizer fertiliser nitrogenous granular prilled","OI"],
+ ["281410","Anhydrous ammonia","ammonia anhydrous nh3","OI"],
+ ["250300","Sulphur of all kinds (other than sublimed, precipitated, colloidal)","sulphur sulfur granular","OI"],
+ ["260112","Iron ores and concentrates, agglomerated (pellets)","iron ore pellets agglomerated","OI"],
+ ["390110","Polyethylene, specific gravity < 0.94 (LDPE, LLDPE)","polyethylene lldpe ldpe plastic granules polymer resin film grade","OI"],
+ ["390120","Polyethylene, specific gravity ≥ 0.94 (HDPE)","hdpe polyethylene plastic granules polymer resin","OI"],
+ ["390210","Polypropylene, in primary forms","polypropylene pp homopolymer plastic granules resin","OI"],
+ ["290511","Methanol (methyl alcohol)","methanol methyl alcohol","OI"],
+ ["290243","p-Xylene","paraxylene px aromatics xylene","OI"],
+ ["252010","Gypsum; anhydrite","gypsum anhydrite","OI"],
+ ["252100","Limestone flux; limestone for lime or cement","limestone flux lime","OI"],
+ ["251512","Marble and travertine, merely cut into blocks or slabs","marble blocks slabs stone travertine","OI"],
+ ["080410","Dates, fresh or dried","dates khalas fard khajur fruit","OI"],
+ ["760110","Aluminium, unwrought, not alloyed","aluminium aluminum ingot primary unwrought","OI"],
+ ["720310","Ferrous products from direct reduction of iron ore (DRI, HBI)","dri hbi sponge iron direct reduced iron hot briquetted","OI"],
+ ["720241","Ferro-chromium, more than 4% carbon","ferrochrome ferro chromium ferroalloy","OI"],
+ ["030389","Other fish, frozen (whole)","frozen fish seafood","OI"],
+ ["271320","Petroleum bitumen","bitumen asphalt","OI"],
+ ["720449","Ferrous waste and scrap (other)","steel scrap iron scrap melting scrap hms","OI"],
+ ["760200","Aluminium waste and scrap","aluminium aluminum scrap","OI"],
+ ["880240","Aeroplanes and other aircraft, unladen weight over 15,000 kg","aircraft aeroplane airplane plane jet airliner aviation","B"],
+ ["330499","Beauty, make-up and skin-care preparations (other)","cosmetics beauty face cream skin care lotion moisturiser moisturizer make-up makeup sunscreen nail polish bindi kumkum sindoor","IO"],
+ ["270750","Aromatic hydrocarbon mixtures, 65% or more distilling at 250 °C","aromatic hydrocarbon mixture solvent naphtha aromatics distillate","IO"],
+ ["730820","Towers and lattice masts of iron or steel","transmission tower lattice mast steel structure telecom tower","IO"],
+ ["870322","Motor cars, spark-ignition, 1,000–1,500 cc","car cars passenger vehicle hatchback compact sedan petrol automobile small car","IO"],
+ ["270119","Other coal (coking or steam coal), not agglomerated","coal steam coal coking coal thermal coal","IO"],
+ ["850490","Parts of transformers, static converters and inductors","transformer parts converter parts inductor parts charger pcba","IO"],
+ ["040711","Fertilised eggs of fowls, for incubation (hatching eggs)","hatching eggs fertilised fertilized eggs poultry chicken incubation","IO"],
+ ["854411","Winding wire of copper","winding wire enamelled enameled copper wire magnet wire","IO"],
+ ["040721","Fresh eggs of fowls, in shell (table eggs)","eggs table eggs fresh eggs chicken poultry","IO"],
+ ["080390","Bananas, fresh or dried (other than plantains)","banana bananas fresh fruit cavendish","IO"],
+ ["710239","Non-industrial diamonds, worked (cut and polished)","diamond diamonds cut polished gem gemstone","IO"],
+ ["720270","Ferro-molybdenum","ferro molybdenum ferromolybdenum ferroalloy femo","IO"],
+ ["070190","Potatoes, fresh or chilled (other than seed)","potato potatoes fresh vegetable","IO"],
+ ["720230","Ferro-silico-manganese","silico manganese silicomanganese ferro silico manganese ferroalloy simn","IO"],
+ ["621420","Shawls, scarves, mufflers and the like, of wool or fine animal hair","shawl shawls scarf scarves muffler stole pashmina wool","IO"],
+ ["390761","Polyethylene terephthalate (PET), viscosity number 78 ml/g or higher","pet resin chips bottle grade polyester polyethylene terephthalate","IO"],
+ ["690723","Ceramic flags and tiles, water absorption over 10% by weight","ceramic tiles wall tiles glazed tiles red body","IO"],
+ ["841989","Other machinery for treating materials by a change of temperature (heading 8419)","pressure vessel reactor column process plant pasteuriser pasteurizer autoclave cooling tower","IO"],
+ ["190531","Sweet biscuits","sweet biscuits cookies cream biscuits","IO"],
+ ["080132","Cashew nuts, shelled (kernels)","cashew kernels cashew nuts dry fruit","IO"],
+ ["730511","Line pipe for oil or gas pipelines, longitudinally submerged-arc welded, over 406.4 mm","line pipe lsaw saw pipe large diameter pipeline steel pipe","IO"],
+ ["260111","Iron ores and concentrates, non-agglomerated","iron ore fines lump concentrate","OI"],
+ ["271311","Petroleum coke, not calcined","pet coke petcoke green coke raw petroleum coke","OI"],
+ ["271113","Butanes, liquefied","butane lpg liquefied petroleum gas","OI"],
+ ["890690","Other vessels, including warships and lifeboats (other than rowing boats)","vessel ship warship lifeboat boat","OI"],
+ ["252210","Quicklime","quicklime lime calcium oxide burnt lime","OI"],
+ ["290230","Toluene","toluene aromatics solvent","OI"],
+ ["251810","Dolomite, not calcined or sintered","dolomite raw dolomite","OI"],
+ ["281512","Sodium hydroxide in aqueous solution (caustic soda lye)","caustic soda lye sodium hydroxide naoh liquid","OI"],
+ ["680911","Plasterboard and other plaster articles faced or reinforced with paper or paperboard only","gypsum board plasterboard drywall plaster board","OI"],
+ ["711299","Waste and scrap of precious metal other than gold (incl. silver, sweepings)","precious metal scrap silver scrap sweepings","OI"],
+ ["290110","Saturated acyclic hydrocarbons","ethane butane pentane hexane heptane octane saturated hydrocarbon paraffin","OI"],
+ ["271312","Petroleum coke, calcined","calcined petroleum coke cpc anode","OI"],
+ ["720712","Semi-finished iron or non-alloy steel (slabs), rectangular cross-section, under 0.25% carbon","steel slab slabs semi finished","OI"],
+ ["390769","Polyethylene terephthalate (PET), other (viscosity number below 78 ml/g)","pet resin chips flake polyester polyethylene terephthalate fibre grade film grade","IO"],
+ ["847490","Parts of machinery for sorting, screening, crushing or mixing minerals (heading 8474)","crusher parts crushing screening mixer parts mining machinery quarry spares","IO"],
+ ["270799","Other oils and products of coal-tar distillation (other than creosote oils)","coal tar oil distillate aromatic oil carbon black feedstock","OI"],
+ ["271119","Other liquefied petroleum gases and gaseous hydrocarbons (incl. LPG mixtures)","lpg liquefied petroleum gas mixture cooking gas autogas","OI"]
+];
+
+/* ---------- Annex 3B product-specific rules (whole table) ---------- */
+/* key: 2-digit chapter, 4-digit heading, "hhhh-hhhh" heading range, or 6-digit subheading. Most specific match wins. */
+const PSR_T=[
+ ["01","WO"],["02","WO"],["03","WO","ex Chapter 3"],["0306-0308","VA35","Crustaceans, molluscs and other aquatic invertebrates, excluding live, fresh or chilled items"],
+ ["04","WO"],["05","WO"],["06","WO"],["07","WO"],["08","WO","ex Chapter 8"],["080132","CTSH","Cashew kernels, shelled"],
+ ["09","CTSH+VA40"],["10","WO"],["11","CTH+VA40"],["12","WO"],["13","WO","ex Chapter 13"],["1302","CTH+VA40"],["14","WO"],
+ ["15","CTSH+VA40"],["16","CTH+VA40"],["17","WO","ex Chapter 17"],["1701","CTSH+VA40"],["1702","CTSH+VA40"],["1704","CTH+VA40"],
+ ["18","WO","ex Chapter 18"],["1803","CTH+VA40"],["1804","CTH+VA40"],["1805","CTH+VA40"],["1806","CTSH+VA40"],
+ ["19","CTH+VA40","ex Chapter 19"],["190110","CC-11|CTH+VA40"],["190120","CC-11|CTH+VA40"],["190190","CC-11|CTH+VA40"],["190211","CC-11|CTH+VA40"],["190219","CC-11|CTH+VA40"],["190410","CC-10,11|CTH+VA40"],["190531","CC-11|CTH+VA40"],["190540","CC-11|CTH+VA40"],["190590","CC-11|CTH+VA40"],
+ ["20","CC+VA40","ex Chapter 20"],["2007-2009","CTH+VA40"],["21","CTH+VA40"],
+ ["22","WO","ex Chapter 22"],["2201","CTH+VA40"],["2202","CTH+VA40"],["2206","CTH+VA40","ex 2206: non-alcoholic beverages only; other goods of the heading are WO"],["2209","CTH+VA40"],["2207","CTH+VA40","ex 2207: undenatured ethyl alcohol for medical use only; other goods of the heading are WO"],["2208","CTH+VA40","ex 2208: undenatured ethyl alcohol for medical use only; other goods of the heading are WO"],
+ ["23","CC+VA40"],["2308","CTH+VA40"],["2309","CTH+VA40"],["24","WO"],
+ ...["25","26","27","28","29","30","31","32","33","34","35","36","37","38","39"].map(c=>[c,"CTSH+VA40"]),
+ ["40","CTSH+VA40","ex Chapter 40"],["400110","WO"],["400121","WO"],["400122","WO"],["400129","WO"],
+ ["41","CTSH+VA40"],["42","CTH+VA40"],["43","CTH+VA40"],["44","CTSH+VA40"],["45","CTH+VA40"],
+ ...["46","47","48","49","50","51"].map(c=>[c,"CTSH+VA40"]),
+ ["52","CTSH+VA40","ex Chapter 52"],["5201","WO"],["5202","WO"],["5203","WO"],["5204","WO"],["53","CTSH+VA40"],
+ ["54","CTSH+VA40","ex Chapter 54"],...["540110","540120","540253","540259","540261","540262","540419","540500","540710","540720","540730","540741","540742","540743","540744","540751","540752","540753","540754","540761","540769"].map(c=>[c,"CTSH+VA35"]),
+ ["55","CTSH+VA40","ex Chapter 55"],["550810","CTSH+VA35"],["550820","CTSH+VA35"],["551511","CTSH+VA35"],["551512","CTSH+VA35"],["5516","CTSH+VA35"],
+ ...["56","57","58","59","60","61","62","63","64","65"].map(c=>[c,"CTH+VA40"]),
+ ...["66","67","68","69"].map(c=>[c,"CTSH+VA40"]),["70","CTSH+VA40","ex Chapter 70"],["7010","CTSH+VA30"],
+ ["71","CTSH+VA40","ex Chapter 71"],["7102","CTSH+VA6"],["7103","CTSH+VA20"],["7106","CTSH+VA3","For silver bars in different denominations certified Oman/India good delivery"],["710812","GDB"],["711011","CTSH+VA3"],["711019","CTSH+VA3"],["711311","JS"],["711319","JG"],["7118","CTH+VA1.5"],
+ ["72","CTSH+VA40","ex Chapter 72"],["7206-7229","MP"],["73","CTSH+VA40"],["74","CTH+VA40"],["75","CTSH+VA40"],["76","CTH+VA45"],
+ ...["78","79","80","81","82","83"].map(c=>[c,"CTSH+VA40"]),["84","CTH+VA40"],["85","CTH+VA40"],["86","CTSH+VA40"],
+ ["87","CTH+VA45","ex Chapter 87"],["8716","CTSH+VA40"],...["88","89","90","91"].map(c=>[c,"CTSH+VA40"]),
+ ...["92","93","94","95"].map(c=>[c,"CTH+VA40"]),["96","CTSH+VA40"],["97","CTSH+VA40"]
+];
+const JEW={
+ JG:{t:"ex 7113.19 (jewellery of gold and other precious metal)",o:[["Jewellery of gold, unset",3.5],["Jewellery of gold set with pearls",6],["Jewellery of gold set with diamonds",7],["Jewellery of gold set with precious and semi-precious stones other than diamonds",6],["Jewellery of platinum, unset",3.5],["Parts of plain gold jewellery",3.5],["Articles of other precious metal",3.5]]},
+ JS:{t:"ex 7113.11 (silver jewellery)",o:[["Silver filigree work (plain)",3.5],["Silver jewellery set with gems (studded)",6],["Other articles of silver jewellery (plain)",6],["Parts of plain silver jewellery",3.5]]}
+};
+function parseAlt(s){
+ let m;
+ if(m=s.match(/^CC-([\d,]+)$/))return {ctc:"CC",ex:m[1].split(",")};
+ if(m=s.match(/^(CC|CTH|CTSH)(?:\+VA([\d.]+))?$/))return {ctc:m[1],va:m[2]==null?null:+m[2]};
+ if(m=s.match(/^VA([\d.]+)$/))return {ctc:null,va:+m[1]};
+ return null;
+}
+function psrFor(h){
+ const ch=h.slice(0,2),hd=h.slice(0,4);
+ let hit=PSR_T.find(r=>r[0]===h)||PSR_T.find(r=>r[0]===hd)||PSR_T.find(r=>r[0].length===9&&hd>=r[0].slice(0,4)&&hd<=r[0].slice(5))||PSR_T.find(r=>r[0]===ch);
+ if(!hit)return null;
+ const [key,code,note]=hit,p={key,code,note:note||"",alts:[],wo:false,mp:false,gdb:false,jew:null};
+ if(code==="WO")p.wo=true;
+ else if(code==="MP")p.mp=true;
+ else if(code==="GDB")p.gdb=true;
+ else if(JEW[code]){p.jew=JEW[code];p.alts=[{ctc:"CTSH",va:null}]}
+ else p.alts=code.split("|").map(parseAlt);
+ p.ref=key.length===2?`Chapter ${+key}`:key.length===9?`headings ${key.replace("-","–")}`:key.length===4?`heading ${key.slice(0,2)}.${key.slice(2)}`:`subheading ${key.slice(0,4)}.${key.slice(4)}`;
+ return p;
+}
+const altCode=a=>a.ctc==="CC"&&a.ex?`CC except chapter ${a.ex.join(" & ")}`:[a.ctc,a.va!=null?`VA ${a.va}%`:null].filter(Boolean).join(" + ");
+function psrCode(p){
+ if(!p)return "Not in Annex 3B";
+ if(p.wo)return "WO";
+ if(p.mp)return "Melt and pour in the Parties";
+ if(p.gdb)return "Certified Oman/India good delivery gold bars";
+ if(p.jew)return `CTSH + VA ${Math.min(...p.jew.o.map(x=>x[1]))}% to ${Math.max(...p.jew.o.map(x=>x[1]))}% (by type)`;
+ return p.alts.length>1?p.alts.map(a=>`(${altCode(a)})`).join(" or "):altCode(p.alts[0]);
+}
+const ctcWords={CTSH:"a different six-digit subheading",CTH:"a different four-digit heading",CC:"a different chapter"};
+function buTxt(va){return va>5?`${va-5}% under the build-up method`:`the build-up method's five-point reduction leaves no clear minimum here: confirm with the issuing authority`}
+function altPlain(a){
+ const parts=[];
+ if(a.ctc)parts.push(`every non-originating material is classified in ${ctcWords[a.ctc]} from the product${a.ex?` and none comes from chapter ${a.ex.join(" or ")}`:""}`);
+ if(a.va!=null)parts.push(`value addition is at least ${a.va}% under the build-down method (${buTxt(a.va)})`);
+ return parts.join(", and ");
+}
+function psrPlain(p){
+ if(!p)return "";
+ if(p.wo)return "The goods must be wholly obtained in the exporting country: grown, born and raised, caught or extracted there. Non-originating materials up to 10% of the FOB or ex-works value are tolerated (Art. 3.5.2).";
+ if(p.mp)return "The steel must have been melted in a furnace and poured into its first solid shape in India or Oman (Annex 3B, Rule 1).";
+ if(p.gdb)return "Only gold bars certified as Oman or India good delivery bars qualify.";
+ if(p.jew)return `Every non-originating material changes subheading, and value addition (on FOB value) reaches the threshold for the type: ${p.jew.o.map(x=>`${x[0].toLowerCase()} ${x[1]}%`).join("; ")}.`;
+ const t=(p.alts.length>1?"Either ":"")+p.alts.map(altPlain).join("; or ")+".";
+ return t[0].toUpperCase()+t.slice(1);
+}
+
+/* ---------- tariff modalities ---------- */
+const num=s=>{const m=String(s).match(/^\s*(\d+(?:\.\d+)?)\s*%?\s*$/);return m?+m[1]:null};
+const r2=v=>Math.round(v*100)/100;
+function treat(side,base,mod){
+ const t={base,mod,b:num(base),btxt:"",k:"?",now:null,ns:"v",fin:null,yrs:0,red:0,mor:0,q:"",cond:""};
+ if(t.b==null){const m=String(base).match(/^(\d+(?:\.\d+)?)%/);if(m)t.b=+m[1];t.btxt=base}
+ const b=t.b;let m;
+ if(side==="om"){
+  if(mod==="A"){t.k="TEI";t.now=0}
+  else if(mod==="B"||mod==="C"){t.k="TEP";t.yrs=mod==="B"?5:10;t.fin=0}
+  else if(/prohibit/i.test(mod)){t.k="PRO"}
+  else{t.k="NC";t.now=b}
+ }else{
+  if(mod==="TEI"){t.k="TEI";t.now=0}
+  else if(m=mod.match(/^TEI with TRQ of upto ([\d,]+) tonnes/i)){t.k="TEI";t.now=0;t.q=`In-quota only: up to ${m[1]} tonnes a year. Imports above the quota pay the MFN rate.`}
+  else if(m=mod.match(/^TEP over (\d+) years\s*(.*)$/i)){t.k="TEP";t.yrs=+m[1];t.fin=0;if(/TRQ/.test(m[2]))t.q=`Within the tariff-rate quota only. Official text: "${m[2].replace(/^with\s+/i,"")}".`}
+  else if(m=mod.match(/^TR of (\d+)% over (\d+) years\s*(.*)$/i)){t.k="TR";t.red=+m[1];t.yrs=+m[2];t.fin=b==null?null:r2(b*(1-t.red/100));const x=m[3]||"";const mm=x.match(/(\d+) year moratorium/i);if(mm)t.mor=+mm[1];if(/TRQ/.test(x))t.q=`Within the tariff-rate quota only. Official text: "${x.replace(/^with\s+/i,"").replace(/^\((.*)\)$/,"$1")}". Above the quota the MFN rate applies.`}
+  else if(m=mod.match(/^TRI of (\d+)%/i)){t.k="TRI";t.red=+m[1];t.now=b==null?null:r2(b*(1-t.red/100))}
+  else if(m=mod.match(/^TRI up\s?to (\d+(?:\.\d+)?)%/i)){t.k="TRI";t.now=t.fin=+m[1]}
+  else if(m=mod.match(/^TR to (\d+(?:\.\d+)?)% over (\d+) years/i)){t.k="TR";t.fin=+m[1];t.yrs=+m[2]}
+  else if(m=mod.match(/^TR to (\d+(?:\.\d+)?)%,?\s*(.*)$/i)){t.k="TRC";t.now=t.fin=+m[1];t.ns="i";t.nophase=true;t.cond=m[2].replace(/^MIP/,"minimum import price (MIP)")}
+  else if(/^EXC/.test(mod)){t.k="EXC";t.now=b}
+ }
+ if(t.now==null&&t.yrs&&b!=null&&t.fin!=null){t.ns="i";t.now=t.mor?b:r2(b-(b-t.fin)/t.yrs)}
+ if(t.now==null&&t.ns==="v"&&t.k!=="PRO")t.ns="p";
+ return t;
+}
+function catText(t){
+ return {TEI:"Duty eliminated from entry into force (1 Jun 2026)",
+  TEP:`Duty phased out to 0% over ${t.yrs} years`,
+  TR:t.red?`Duty reduced by ${t.red}% over ${t.yrs} years, to ${pct(t.fin)}${t.mor?`, after a ${t.mor}-year moratorium`:""}`:`Duty reduced to ${pct(t.fin)} over ${t.yrs} years`,
+  TRI:t.red?`Duty cut by ${t.red}% from entry into force`:`Duty cut to ${pct(t.now)} from entry into force`,
+  TRC:`Duty reduced to ${pct(t.fin)}, with conditions`,
+  EXC:"Excluded: no concession, MFN duty applies",
+  NC:"No concession in Oman's schedule: MFN duty applies",
+  PRO:"Import prohibited"}[t.k]||"See the official modality";
+}
+const shortMod=t=>({TEI:"0% now",TEP:`0% over ${t.yrs} yrs`,TR:`${pct(t.fin)} over ${t.yrs} yrs`,TRI:`${pct(t.now)} now`,TRC:`${pct(t.fin)}, conditions`,EXC:"excluded",NC:"no concession",PRO:"prohibited"}[t.k]||t.mod)+(t.q?" (quota)":"");
+const baseTxt=t=>t.btxt||pct(t.b);
+
+/* ---------- items ---------- */
+const ITEMS=RAW.map(r=>{
+ const s=SCHED[r[0]];
+ const om=s.om.map(x=>Object.assign({sno:null,h8:x[0],d:x[1]},treat("om",x[2],x[3])));
+ const inn=s.in.map(x=>Object.assign({sno:x[0],h8:x[1],d:x[2]},treat("in",x[3],x[4])));
+ return {h:r[0],d:r[1],k:(r[2]+" "+[...inn,...om].map(l=>l.d).join(" ")).toLowerCase(),f:r[3],tr:r[4]||"",ch:+r[0].slice(0,2),om,in:inn,psr:psrFor(r[0])};
+});
+const byH=Object.fromEntries(ITEMS.map(i=>[i.h,i]));
+const FY=TRADE.fy.replace("-","–");
+const usd=v=>"US$"+(v>=1000?(v/1000).toFixed(2)+" bn":(v>=10?v.toFixed(1):v.toFixed(2))+" m");
+function tradeTxt(h){
+ const t=TRADE.rows[h]||[],part=(v,r,lab,n)=>v?`${lab} ${usd(v)} (#${r} of ${n.toLocaleString("en-IN")} lines)`:`${lab}: none above US$0.01 m`;
+ if(!t[0]&&!t[2])return `FY ${FY}: no trade above US$0.01 m recorded in either direction.`;
+ return `FY ${FY}: `+part(t[0],t[1],"India → Oman",TRADE.exp[1])+"; "+part(t[2],t[3],"Oman → India",TRADE.imp[1])+".";
+}
+const COVER=(()=>{let e=0,i=0;for(const it of ITEMS){const t=TRADE.rows[it.h]||[];e+=t[0]||0;i+=t[2]||0}return {e,i,ep:e/TRADE.exp[0]*100,ip:i/TRADE.imp[0]*100,bp:(e+i)/(TRADE.exp[0]+TRADE.imp[0])*100}})();
+const NL_IN=ITEMS.reduce((n,i)=>n+i.in.length,0),NL_OM=ITEMS.reduce((n,i)=>n+i.om.length,0);
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fhs=h=>h.slice(0,4)+"."+h.slice(4,6);
+const fh8=h=>h.slice(0,4)+"."+h.slice(4,6)+"."+h.slice(6,8);
+const pct=v=>v==null?"—":(Math.round(v*100)/100)+"%";
+const badge=s=>`<span class="badge b-${s}" title="${esc(ST[s].d)}">${esc(ST[s].l)}</span>`;
+const srcl=ids=>(ids||[]).map(id=>SRC[id]?`<a href="${esc(SRC[id].u)}" target="_blank" rel="noopener">${esc(SRC[id].t.split(":")[0])}</a>`:"").join(" · ");
+const store={get(k,d){try{const v=localStorage.getItem("cepa."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("cepa."+k,JSON.stringify(v))}catch(e){}}};
+const flowTxt={IO:"Main flow: India → Oman",OI:"Main flow: Oman → India",B:"Traded both ways"};
+const party=d=>d==="IO"?{exp:"India",imp:"Oman",sch:"Oman's schedule, Annex 2B",t:"om",src:"a2b",yr:"Oman's year-by-year schedule"}:{exp:"Oman",imp:"India",sch:"India's schedule, Annex 2A",t:"in",src:"a2a",yr:"Notification 20/2026-Customs"};
+function groups(L){
+ const g=new Map();
+ for(const l of L){const key=baseTxt(l)+" → "+shortMod(l);g.set(key,(g.get(key)||0)+1)}
+ return [...g.entries()];
+}
+const sumTxt=L=>{const g=groups(L);return g.length===1?g[0][0]:g.map(([k,n])=>`${k} ×${n}`).join("; ")};
+
+/* ---------- state ---------- */
+const S={dir:store.get("dir","IO"),q:store.get("q",""),sel:store.get("sel","760429"),nl:store.get("nl",{})};
+if(!byH[S.sel])S.sel="760429";
+const nlKey=(h,t)=>h+":"+t;
+function selLine(it,t){const L=it[t];let i=S.nl[nlKey(it.h,t)]|0;if(i<0||i>=L.length)i=0;return [L[i],i]}
+
+/* ---------- search ---------- */
+function search(q){
+ const raw=q.trim().toLowerCase();
+ if(!raw)return ITEMS.slice().sort((a,b)=>(a.f===S.dir||a.f==="B"?0:1)-(b.f===S.dir||b.f==="B"?0:1));
+ const digits=raw.replace(/[\s.\-]/g,"");
+ if(/^\d{2,8}$/.test(digits)){
+  if(digits.length>=7){
+   const d8=digits.padStart(8,"0");
+   const r=ITEMS.filter(i=>[...i.in,...i.om].some(l=>l.h8===d8));
+   if(r.length)return r;
+  }
+  const d6=digits.slice(0,6);
+  let r=ITEMS.filter(i=>i.h.startsWith(d6));
+  if(!r.length&&d6.length>4)r=ITEMS.filter(i=>i.h.startsWith(d6.slice(0,4)));
+  if(!r.length)r=ITEMS.filter(i=>i.h.startsWith(d6.slice(0,2)));
+  return r;
+ }
+ const toks=raw.split(/[^a-z0-9]+/).filter(t=>t.length>1);
+ return ITEMS.map(i=>{
+  const hay=(i.d+" "+i.k).toLowerCase(),words=hay.split(/[^a-z0-9]+/);
+  let s=0;
+  for(const t of toks){
+   if(words.includes(t))s+=3;
+   else if(words.some(w=>w.startsWith(t)||(t.length>4&&t.startsWith(w)&&w.length>3)))s+=2;
+   else if(hay.includes(t))s+=1;
+  }
+  return [i,s+((i.f===S.dir||i.f==="B")?0.5:0)];
+ }).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+}
+/* when an 8-digit code is typed, select that national line */
+function pickNational(q){
+ const digits=q.replace(/[\s.\-]/g,"");
+ if(!/^\d{7,8}$/.test(digits))return;
+ const d8=digits.padStart(8,"0");
+ for(const it of ITEMS)for(const t of ["in","om"]){const i=it[t].findIndex(l=>l.h8===d8);if(i>=0)S.nl[nlKey(it.h,t)]=i}
+ store.set("nl",S.nl);
+}
+
+/* ---------- lookup ---------- */
+function renderResults(){
+ const r=search(S.q);
+ $("#rcount").textContent=S.q.trim()?`${r.length} match${r.length===1?"":"es"} in the ${ITEMS.length}-line sample`:`All ${ITEMS.length} lines in the sample`;
+ const p=party(S.dir);
+ $("#results").innerHTML=r.length?r.map(i=>`<button data-h="${i.h}" aria-current="${i.h===S.sel}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><br><span class="fl">${esc(p.imp)}: ${esc(sumTxt(i[p.t]).length>48?"varies by national line":sumTxt(i[p.t]))}</span></span></button>`).join(""):`<div class="empty">No line in the sample matches. Try a broader word or the first four digits of the HS code${aiReady?", or use Classify with AI":""}.</div>`;
+ if(r.length&&!r.some(i=>i.h===S.sel)&&S.q.trim()){S.sel=r[0].h;store.set("sel",S.sel)}
+ renderDetail();
+}
+function nlTable(it,p){
+ const L=it[p.t],[,si]=selLine(it,p.t);
+ const rows=L.map((l,i)=>`<tr data-nl="${i}" aria-selected="${i===si}"><td><input type="radio" name="nl" aria-label="Use line ${fh8(l.h8)}${l.sno?`, serial ${l.sno}`:""}" ${i===si?"checked":""}></td><td><span class="hs">${fh8(l.h8)}</span>${l.sno?`<br><span class="meta">S.No ${l.sno}</span>`:""}</td><td>${esc(l.d)}</td><td>${esc(baseTxt(l))}</td><td>${esc(l.mod)}</td><td><b>${l.now==null?"—":pct(l.now)}</b> ${l.ns!=="v"?badge(l.ns):""}</td></tr>`).join("");
+ const long=L.length>8;
+ const tbl=`${long?`<div class="row" style="margin:8px 0"><input id="nlf" type="search" placeholder="Filter ${L.length} lines by code or word" aria-label="Filter national lines" style="flex:1 1 260px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)"><span class="meta" id="nlc"></span></div>`:""}<div class="scroll${long?" nlbox":""}"><table class="stack nl" id="nlt"><thead><tr><th></th><th>National line</th><th>Description (official)</th><th>Base rate</th><th>Modality (official)</th><th>CEPA now</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ if(L.length===1)return "";
+ const uniform=groups(L).length===1;
+ return uniform?`<details class="nld"><summary>${L.length} national lines under ${fhs(it.h)}, all with the same treatment</summary>${tbl}</details>`:`<p style="margin:10px 0 0"><b>${L.length} national lines sit under ${fhs(it.h)} in ${esc(p.sch)}, with different treatment.</b> Pick the line that matches the goods: the cards below follow your choice.</p>${tbl}`;
+}
+function rateBlock(it){
+ const p=party(S.dir),[l]=selLine(it,p.t);
+ const mx=Math.max(l.b||0,l.now||0,5);
+ const notes=[];
+ if(l.nophase)notes.push(`The schedule gives the end rate but no phase-in period for this reduction. Confirm the current rate in ${p.yr}.`);
+ else if(l.ns==="i")notes.push(`The current-year rate is set in ${p.yr}, which is not loaded yet. The figure shown assumes equal annual cuts from 1 June 2026${l.mor?` with no cut during the ${l.mor}-year moratorium`:""}: confirm it before use.`);
+ if(l.q)notes.push(l.q);
+ if(l.cond)notes.push(`Conditions in the schedule: ${l.cond}.`);
+ if(l.btxt&&l.b!=null)notes.push(`The base duty is "${l.btxt}". The calculator uses the ad valorem part only.`);
+ else if(l.btxt)notes.push(`The base duty is specific ("${l.btxt}"), so the calculator cannot express it as a percentage.`);
+ if(l.b===0&&l.k!=="EXC")notes.push("The base rate is already 0%, so the CEPA adds no duty saving on this line today. The CEPA commitment still locks in duty-free entry.");
+ if(l.k==="EXC")notes.push(`This line is excluded from ${p.imp}'s tariff commitments. The MFN duty applies whatever the origin.`);
+ if(l.k==="NC")notes.push("Oman's schedule repeats the MFN rate in the modality column, so no CEPA reduction is committed for this line.");
+ return `<h3>Import duty in ${p.imp}</h3>
+ <p class="meta">${esc(p.sch)} (HS 2022). Goods must be of ${p.exp==="India"?"Indian":"Omani"} origin under Chapter 3.</p>
+ ${nlTable(it,p)}
+ <p class="meta" style="margin:14px 0 0">National line <b class="hs">${fh8(l.h8)}</b>${l.sno?` · S.No ${l.sno}`:""} · ${esc(l.d)}</p>
+ <div class="rates">
+  <div class="rate"><div class="l">Base rate: MFN as on 1 Apr 2022</div><div class="v">${esc(l.btxt&&l.b==null?l.btxt:pct(l.b))}</div>${badge("v")}<div class="src">Today's applied MFN rate may differ.</div></div>
+  <div class="rate"><div class="l">CEPA duty now</div><div class="v ${l.now==null?"pend":"big"}">${l.k==="PRO"?"Prohibited":l.now==null?"Pending":(l.ns==="i"?"≈ ":"")+pct(l.now)}</div>${badge(l.ns)}</div>
+  <div class="rate"><div class="l">Treatment</div><div style="font-weight:600;margin:6px 0">${esc(catText(l))}</div><div class="mod">Official modality: “${esc(l.mod)}”</div><div class="src">Source: ${srcl([p.src])}</div></div>
+ </div>
+ ${l.b!=null?`<div class="bars">
+  <div class="bar"><span>Base (MFN)</span><i style="width:${l.b/mx*100}%"></i><span>${pct(l.b)}</span></div>
+  <div class="bar"><span>CEPA now</span><i class="c" style="width:${l.now==null?0:l.now/mx*100}%"></i><span>${l.now==null?"—":pct(l.now)}</span></div>
+ </div>`:""}
+ ${notes.map(n=>`<div class="callout">${esc(n)}</div>`).join("")}
+ <p class="src">Article 2.4.3: where the applied MFN duty is lower than the CEPA rate, the importer may claim the lower MFN rate. ${srcl(["ch2"])}</p>
+ <h3 style="margin-top:18px">Duty saving on a shipment</h3>
+ <p class="meta">Customs duty only, on the assessable (CIF) value. Leaves out VAT/IGST, cesses, surcharges and any anti-dumping or safeguard duty. Rates are pre-filled from the line above: edit them to test today's applied rate.</p>
+ <div class="calc">
+  <div><label for="cv">Shipment value (CIF)</label><input id="cv" type="number" min="0" step="any" value="${store.get("cv",100000)}"></div>
+  <div><label for="cc">Currency</label><select id="cc">${["USD","OMR","INR"].map(c=>`<option ${store.get("cc","USD")===c?"selected":""}>${c}</option>`).join("")}</select></div>
+  <div><label for="cm">MFN rate %</label><input id="cm" type="number" min="0" step="any" value="${l.b??""}"></div>
+  <div><label for="cp">CEPA rate %</label><input id="cp" type="number" min="0" step="any" value="${l.now??""}" placeholder="enter"></div>
+ </div>
+ <div class="out" id="calcout"></div>`;
+}
+function calc(){
+ const v=+$("#cv").value,m=$("#cm").value,c=$("#cp").value,cur=$("#cc").value;
+ store.set("cv",v);store.set("cc",cur);
+ const f=n=>cur+" "+n.toLocaleString(undefined,{maximumFractionDigits:cur==="OMR"?3:0});
+ if(m===""||c===""){$("#calcout").innerHTML=`<div style="grid-column:1/-1" class="meta">Enter both rates to see the saving.</div>`;return}
+ const dm=v*m/100,dc=v*Math.min(+c,+m)/100;
+ $("#calcout").innerHTML=`<div><span class="meta">Duty at MFN</span><b>${esc(f(dm))}</b></div><div><span class="meta">Duty under CEPA</span><b>${esc(f(dc))}</b></div><div class="save"><span class="meta">Saving</span><b>${esc(f(dm-dc))}</b></div>${+c>+m?`<div style="grid-column:1/-1" class="meta">The MFN rate entered is lower than the CEPA rate, so the lower MFN rate is used (Art. 2.4.3).</div>`:""}`;
+}
+function rooBlock(it){
+ const p=party(S.dir),r=it.psr;
+ const tx=r&&r.alts.some(a=>a.ctc)&&it.ch>=50&&it.ch<=63;
+ return `<h3>Rules of origin</h3>
+ <p class="meta" style="margin:6px 0 0">Product-specific rule for ${fhs(it.h)}, Annex 3B (${esc(r.ref)}${r.note?`: ${esc(r.note)}`:""}) ${badge("v")}</p>
+ <div class="psr">${esc(psrCode(r))}</div>
+ <p style="margin:4px 0 10px">${esc(psrPlain(r))}</p>
+ <ul class="req">
+  <li>Goods <b>wholly obtained</b> in ${p.exp} always qualify, whatever the rule (Art. 3.3, 3.4).</li>
+  ${r.alts.some(a=>a.ctc)?`<li><b>De minimis</b>: non-originating materials that fail the change of classification are allowed up to 10% of the FOB or ex-works value${tx?", or for textiles of chapters 50–63 under 10% of the weight of all materials":""}. Their value still counts in the value addition (Art. 3.5).</li>`:""}
+  ${r.alts.some(a=>a.va!=null)||r.jew?`<li><b>Value addition</b>: build-down = (FOB − non-originating materials) ÷ FOB. Build-up = (originating materials + direct labour + direct overheads) ÷ FOB, with a threshold five points lower${it.ch===71?". In chapter 71 value addition must be on FOB value":""} (Art. 3.3, Annex 3B Rule 1).</li>`:""}
+  <li><b>Cumulation</b>: materials originating in ${p.imp} count as originating, if the last process in ${p.exp} goes beyond minimal operations (Art. 3.7).</li>
+  <li><b>Not enough on their own</b>: packing, labelling, sorting, simple mixing, simple cutting, dilution, simple assembly, slaughter and similar minimal operations (Art. 3.6). The final manufacture must take place in ${p.exp} (Art. 3.3.5).</li>
+  <li><b>Indirect materials</b> (fuel, tools, dies, catalysts, safety gear) count as originating; retail packaging and standard accessories count in the value addition (Art. 3.8–3.10).</li>
+  <li><b>Direct consignment</b>: ship directly, or through a third country only under customs control with no operations beyond unloading, reloading and keeping the goods in good condition (Art. 3.12).</li>
+ </ul>
+ <p class="src">Sources: ${srcl(["a3b","ch3"])}. The PSRs are due for review within two years of entry into force (Annex 3B, Rule 2).</p>
+ <div class="row"><button class="btn" type="button" id="toorigin">Run origin check for ${fhs(it.h)}</button><button class="btn" type="button" id="todocs">Documents for ${p.exp} → ${p.imp}</button></div>`;
+}
+function renderDetail(){
+ const it=byH[S.sel];
+ if(!it){$("#detail").innerHTML=`<div class="empty">Pick a line to see its CEPA treatment.</div>`;return}
+ const p=party(S.dir);
+ const mism=it.f!=="B"&&it.f!==S.dir;
+ $("#detail").innerHTML=`<div class="card">
+  <div class="head"><span class="hs">HS ${fhs(it.h)}</span><span class="meta">Chapter ${String(it.ch).padStart(2,"0")} · HS 2022 six-digit · ${esc(flowTxt[it.f])}</span></div>
+  <h2 style="font-size:clamp(20px,2.2vw,26px);margin-bottom:6px">${esc(it.d)}</h2>
+  <p class="meta" style="margin:0">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""} ${srcl(["ts"])}</p>
+  ${mism?`<p class="callout">Showing ${p.exp} → ${p.imp}. Most trade in this product runs the other way: switch direction above to see that side.</p>`:""}
+  <p class="meta" style="margin:8px 0 0">${it.in.length} line${it.in.length===1?"":"s"} in India's schedule · ${it.om.length} line${it.om.length===1?"":"s"} in Oman's schedule</p>
+ </div>
+ <div class="card">${rateBlock(it)}</div>
+ <div class="card">${rooBlock(it)}</div>
+ <div class="card"><h3>Brief for this line</h3>
+  <p class="meta">Copy a plain-text summary for a file note or an email to a client.${aiReady?" Or let Claude draft a short client note from this line's data only.":""}</p>
+  <div class="row"><button class="btn" type="button" id="copybrief">Copy brief</button>${aiReady?`<button class="btn pri" type="button" id="ainote">Draft client note with AI</button>`:""}<span class="meta" id="briefmsg"></span></div>
+  <div id="noteout"></div>
+ </div>`;
+ for(const id of ["cv","cc","cm","cp"])$("#"+id).addEventListener("input",calc);
+ calc();
+ const t=$("#nlt");
+ const nf=$("#nlf");
+ if(nf)nf.oninput=()=>{const q=nf.value.trim().toLowerCase().replace(/\./g,"");let n=0;for(const tr of document.querySelectorAll("#nlt tr[data-nl]")){const hit=!q||tr.innerText.toLowerCase().replace(/\./g,"").includes(q);tr.hidden=!hit;if(hit)n++}$("#nlc").textContent=q?`${n} shown`:""};
+ if(t)t.onclick=ev=>{const tr=ev.target.closest("tr[data-nl]");if(!tr)return;S.nl[nlKey(it.h,p.t)]=+tr.dataset.nl;store.set("nl",S.nl);const y=window.scrollY;renderDetail();window.scrollTo(0,y)};
+ $("#toorigin").onclick=()=>{O.hs=it.h;O.exp=p.exp;if(it.h!=="760429"){Object.assign(O,{mats:[{n:"",h:"",v:"",o:"N"}],wo:false,ops:false,mp:false,gdb:false,jew:0,fob:10000})}else Object.assign(O,O_EX());saveO();location.hash="origin"};
+ $("#todocs").onclick=()=>{location.hash="documents"};
+ $("#copybrief").onclick=()=>copy(brief(it),"#briefmsg");
+ if(aiReady)$("#ainote").onclick=()=>aiNote(it);
+}
+function lineData(it){
+ const p=party(S.dir),[l]=selLine(it,p.t);
+ return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:catText(l),cepa_rate_now:l.now==null?"pending":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal annual cuts; confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:"Art. 2.4.3: importer may claim the applied MFN rate where it is lower",certificate:"Certificate of origin per Annex 3C, valid 12 months from issue, for one import declaration; issued before shipment or within 5 working days after",claim_route:S.dir==="OI"?"Bill of Entry citing Notification 20/2026-Customs and its serial number; CAROTAR 2020 declaration; certificate of origin from Oman's issuing authority; DGFT TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (reported: DGFT eCoO platform); Omani importer submits it with the import declaration"}};
+}
+function brief(it){
+ const {data:d}=lineData(it);
+ return [`India–Oman CEPA: HS ${d.hs6}, ${d.description}`,
+ `Direction: ${d.direction} (${d.schedule})`,
+ `National line: ${d.national_line}, ${d.national_description}`,
+ `Base rate (MFN as on 1 Apr 2022): ${d.base_rate_mfn_1apr2022} [Verified]`,
+ `Official modality: ${d.official_modality} → ${d.treatment}`,
+ `CEPA duty now: ${d.cepa_rate_now} [${d.cepa_rate_status}]`,
+ d.quota!=="none"?`Quota: ${d.quota}`:null,
+ d.conditions!=="none"?`Conditions: ${d.conditions}`:null,
+ `Lower MFN: ${d.lower_mfn_rule}`,
+ `Rule of origin (Annex 3B): ${d.psr}. ${d.psr_meaning}`,
+ `Certificate: ${d.certificate}`,
+ `Claim: ${d.claim_route}`,
+ `Sources: CEPA Annex 2A/2B, Chapter 3, Annex 3B (Department of Commerce).`,
+ `Prototype output for demonstration only: not legal, tax or customs advice.`].filter(Boolean).join("\n");
+}
+async function copy(txt,msg){
+ try{await navigator.clipboard.writeText(txt);$(msg).textContent="Copied."}catch(e){$(msg).textContent="Copy was blocked by the browser: select the text manually."}
+}
+
+/* ---------- AI (Claude via artifact sample capability; hidden when unavailable) ---------- */
+let aiReady=false,sample=null;
+async function initAI(){
+ try{sample=await window.claude?.use?.("sample")}catch(e){sample=null}
+ if(!sample)return;
+ aiReady=true;$("#aibtn").hidden=false;renderResults();
+}
+const tools=[
+ {name:"search_catalogue",description:"Search the prototype's covered sample of India–Oman traded tariff lines by keywords or digits. Returns up to 8 candidate HS 2022 six-digit lines with descriptions.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},execute:({query})=>search(String(query||"")).slice(0,8).map(i=>({hs6:i.h,description:i.d}))},
+ {name:"list_heading",description:"List every covered line under a 4-digit HS heading or 2-digit chapter.",inputSchema:{type:"object",properties:{prefix:{type:"string"}},required:["prefix"]},execute:({prefix})=>ITEMS.filter(i=>i.h.startsWith(String(prefix).replace(/\D/g,""))).map(i=>({hs6:i.h,description:i.d}))},
+ {name:"national_lines",description:"List the 8-digit national tariff lines under a covered six-digit code, with their official descriptions, from India's schedule (Annex 2A) and Oman's schedule (Annex 2B). Use it to pick the national line that fits the product.",inputSchema:{type:"object",properties:{hs6:{type:"string"}},required:["hs6"]},execute:({hs6})=>{const it=byH[String(hs6).replace(/\D/g,"").slice(0,6)];return it?{india:it.in.map(l=>({hs8:l.h8,sno:l.sno,description:l.d})),oman:it.om.map(l=>({hs8:l.h8,description:l.d}))}:{error:"not in the covered sample"}}}
+];
+async function aiClassify(){
+ const q=$("#q").value.trim();
+ if(!q){$("#q").focus();return}
+ const box=$("#aiout");
+ box.innerHTML=`<div class="ai"><b>Classifying…</b><p class="meta" id="aist">Claude is reading the description and searching the covered sample.</p></div>`;
+ const prompt=`You are an HS classification assistant inside a prototype for the India–Oman CEPA. Classify the product below to an HS 2022 six-digit subheading, applying the General Rules of Interpretation (GRI 1 first, then GRI 3 if needed). Use the tools to find candidate lines in the covered sample; you may call them several times with different keywords. When the six-digit code is in the sample, call national_lines and pick the India and Oman 8-digit lines that fit, if the description settles it. If the right subheading is not in the sample, still give your best HS 2022 six-digit code and set in_sample to false. Never state tariff rates: the app looks those up itself.
+Product description: """${q.slice(0,600)}"""
+Answer with JSON only, no prose, in this shape:
+{"hs6":"######","in_sample":true,"hs8_india":"######## or empty","hs8_oman":"######## or empty","confidence":"high|medium|low","reasoning":"max 60 words, cite the heading text and GRI used","alternatives":[{"hs6":"######","why":"max 20 words"}],"questions":["one short question that would settle classification, if any"]}`;
+ try{
+  const r=await sample(prompt,{tools,modelTier:"default"});
+  const m=(r.text||"").match(/\{[\s\S]*\}/);
+  if(!m)throw {message:"No classification came back."};
+  const j=JSON.parse(m[0]);
+  const hs=String(j.hs6||"").replace(/\D/g,"").slice(0,6);
+  const inS=!!byH[hs];
+  const alts=(j.alternatives||[]).filter(a=>a&&a.hs6).slice(0,3);
+  const ln=[];
+  if(inS)for(const [t,k,lab] of [["in","hs8_india","India"],["om","hs8_oman","Oman"]]){const c=String(j[k]||"").replace(/\D/g,"");const i=byH[hs][t].findIndex(l=>l.h8===c);if(i>=0){S.nl[nlKey(hs,t)]=i;ln.push(`${lab} ${fh8(c)}`)}}
+  store.set("nl",S.nl);
+  const pr=!inS&&/^\d{6}$/.test(hs)?psrFor(hs):null;
+  box.innerHTML=`<div class="ai"><div class="row" style="justify-content:space-between"><b>AI suggestion</b><span class="badge b-i">${esc(j.confidence||"")} confidence</span></div>
+   <p><span class="hs" style="font-size:22px">${hs?esc(fhs(hs)):"—"}</span> ${inS?esc(byH[hs].d):"<span class='meta'>not in the covered sample</span>"}</p>
+   ${ln.length?`<p class="meta">National lines picked: ${esc(ln.join(" · "))}</p>`:""}
+   <p class="meta">${esc(j.reasoning||"")}</p>
+   ${pr?`<p class="meta">Rates for this code are outside the sample. Its product-specific rule in Annex 3B is <b>${esc(psrCode(pr))}</b> (${esc(pr.ref)}).</p>`:""}
+   ${alts.length?`<p class="meta">Also considered: ${alts.map(a=>{const h=String(a.hs6).replace(/\D/g,"").slice(0,6);return byH[h]?`<button class="btn" data-h="${h}" style="min-height:36px;padding:2px 10px">${esc(fhs(h))}</button> ${esc(a.why||"")}`:`${esc(fhs(h.padEnd(6,"0")))} ${esc(a.why||"")}`}).join("; ")}</p>`:""}
+   ${(j.questions||[]).filter(Boolean).length?`<p class="meta">To settle it: ${esc(j.questions.filter(Boolean).join(" "))}</p>`:""}
+   <p class="src">AI classification is a starting point: confirm it before filing. Rates and rules shown come from the official schedules in the dataset, not from the AI.</p></div>`;
+  if(inS){S.sel=hs;store.set("sel",hs);S.q=hs;$("#q").value=fhs(hs);store.set("q",S.q);renderResults()}
+ }catch(e){
+  box.innerHTML=e&&e.code==="not_granted"?"":`<div class="ai"><b>AI classification unavailable</b><p class="meta">${esc(e&&e.code==="rate_limited"?"Too many requests just now: try again in a minute.":(e&&e.message)||"Something went wrong.")} The keyword search below still works.</p></div>`;
+  if(e&&e.code==="not_granted"){aiReady=false;$("#aibtn").hidden=true;renderDetail()}
+ }
+}
+async function aiNote(it){
+ const out=$("#noteout"),{data}=lineData(it);
+ out.innerHTML=`<div class="gen" id="gen">Thinking…</div>`;
+ const prompt=`Write a short advisory note (under 180 words) from a Chartered Accountant to a trading client about the India–Oman CEPA treatment of one product. Use ONLY the data below. The base rate, modality and product-specific rule come from the official CEPA annexes. Where the CEPA rate status is Indicative or Pending, say plainly that the current-year rate must be confirmed in the implementing notification before relying on it. Do not invent rates, rules or deadlines. Plain text, no markdown headings. End with one line: "Prototype output, not formal tax or customs advice."
+DATA: ${JSON.stringify(data)}`;
+ try{
+  await sample(prompt,{modelTier:"quick",onText:({text})=>{const g=$("#gen");if(g)g.textContent=text}});
+ }catch(e){const g=$("#gen");if(g)g.textContent=e&&e.code==="rate_limited"?"Too many requests just now: try again in a minute.":"The AI note could not be drafted. Use Copy brief instead."}
+}
+
+/* ---------- origin check ---------- */
+const O_EX=()=>({hs:"760429",exp:"India",fob:10000,wo:false,ops:false,mp:false,gdb:false,jew:0,meth:"down",lab:900,ovh:700,mats:[
+ {n:"Primary aluminium ingot",h:"760110",v:5600,o:"P"},
+ {n:"Aluminium alloy billet (imported)",h:"760120",v:900,o:"N"},
+ {n:"Bar offcuts bought in (imported)",h:"760429",v:400,o:"N"},
+ {n:"Silicon (alloying)",h:"280469",v:260,o:"N"},
+ {n:"Magnesium (alloying)",h:"810411",v:180,o:"N"}]});
+const O=Object.assign(O_EX(),store.get("o2",{}));
+if(!byH[O.hs])Object.assign(O,O_EX());
+const saveO=()=>store.set("o2",O);
+function evalO(){
+ const it=byH[O.hs],p=it.psr,fob=+O.fob||0,ph=O.hs;
+ const nm=O.mats.filter(m=>m.o==="N"&&(+m.v||m.h));
+ const sum=a=>a.reduce((s,m)=>s+(+m.v||0),0);
+ const vnm=sum(nm),vom=sum(O.mats.filter(m=>m.o!=="N"));
+ const dmv=fob*0.10;
+ const down=fob>0?(fob-vnm)/fob*100:null,up=fob>0?(vom+(+O.lab||0)+(+O.ovh||0))/fob*100:null;
+ const va=O.meth==="up"?up:down;
+ const unknown=nm.filter(m=>!/^\d{6}$/.test(m.h));
+ const entered=O.mats.filter(m=>m.h||+m.v).length;
+ const none={r:"na",t:"List the materials used, originating ones included"};
+ const ctc=a=>{
+  if(!entered)return none;
+  const fails=nm.filter(m=>/^\d{6}$/.test(m.h)&&(a.ctc==="CTSH"?m.h===ph:a.ctc==="CTH"?m.h.slice(0,4)===ph.slice(0,4):(m.h.slice(0,2)===ph.slice(0,2)||(a.ex||[]).includes(m.h.slice(0,2)))));
+  if(unknown.length)return {r:"na",t:"Add six-digit HS codes for every non-originating material"};
+  if(!fails.length)return {r:"ok",t:`Every non-originating material is in ${ctcWords[a.ctc]}${a.ex?` and none is from chapter ${a.ex.join(" or ")}`:""}`};
+  if(sum(fails)<=dmv)return {r:"ok",t:`Met using de minimis: ${fails.map(m=>m.n||m.h).join(", ")} worth ${sum(fails).toLocaleString()} ≤ 10% of FOB (Art. 3.5)`};
+  return {r:"no",t:`${fails.map(m=>m.n||m.h).join(", ")} ${fails.length===1?"does":"do"} not change classification and exceed${fails.length===1?"s":""} the 10% de minimis`};
+ };
+ const vat=x=>{
+  if(!entered)return none;
+  if(va==null)return {r:"na",t:"Enter the FOB value"};
+  const th=O.meth==="up"?x-5:x;
+  if(O.meth==="up"&&x<=5)return {r:"na",t:`Build-up threshold unclear for a ${x}% rule: use build-down`};
+  return va>=th?{r:"ok",t:`${O.meth==="up"?"Build-up":"Build-down"} value addition ${va.toFixed(1)}% ≥ ${th}%`}:{r:"no",t:`${O.meth==="up"?"Build-up":"Build-down"} value addition ${va.toFixed(1)}% < ${th}%`};
+ };
+ const tests=[];
+ if(p.wo)tests.push({n:"Wholly obtained (WO)",res:O.wo?{r:"ok",t:"Declared wholly obtained"}:vnm===0?{r:"na",t:`Tick "Wholly obtained" if the goods were grown, raised, caught or extracted in ${O.exp}, or list the materials used`}:vnm<=dmv&&fob>0?{r:"ok",t:`Wholly obtained apart from non-originating materials of ${vnm.toLocaleString()}, within the 10% de minimis (Art. 3.5.2)`}:{r:"no",t:"Not wholly obtained, and non-originating materials exceed 10% of FOB"}});
+ if(p.mp)tests.push({n:"Melt and pour in the Parties",res:O.mp?{r:"ok",t:"Steel melted and first poured in India or Oman"}:{r:"no",t:"The steel was not melted and poured in India or Oman"}});
+ if(p.gdb)tests.push({n:"Good delivery gold bars",res:O.gdb?{r:"ok",t:"Certified Oman/India good delivery bars"}:{r:"no",t:"Not certified good delivery bars"}});
+ const alts=p.jew?[{ctc:"CTSH",va:p.jew.o[O.jew|0][1]}]:p.alts;
+ for(const a of alts){
+  const parts=[];
+  if(a.ctc)parts.push(["Change of "+(a.ctc==="CC"?"chapter":a.ctc==="CTH"?"heading":"subheading")+` (${a.ctc==="CC"&&a.ex?"CC except ch. "+a.ex.join(" & "):a.ctc})`,ctc(a)]);
+  if(a.va!=null)parts.push([`Value addition ${a.va}%`,vat(a.va)]);
+  const r=parts.some(x=>x[1].r==="no")?"no":parts.some(x=>x[1].r==="na")?"na":"ok";
+  tests.push({n:altCode(a),res:{r,t:""},parts});
+ }
+ return {p,vnm,vom,down,up,tests,any:tests.some(x=>x.res.r==="ok")};
+}
+function renderOrigin(){
+ const it=byH[O.hs],imp=O.exp==="India"?"Oman":"India";
+ const e=evalO(),p=e.p;
+ const lab={ok:"Met",no:"Not met",na:"Incomplete"};
+ let verdict,vcls;
+ if(O.ops){verdict="Not originating: minimal operations alone do not confer origin (Art. 3.6)";vcls="no"}
+ else if(O.wo){verdict=`Originating: wholly obtained in ${O.exp} (Art. 3.3.1(a))`;vcls="ok"}
+ else if(e.any){const t=e.tests.find(x=>x.res.r==="ok");verdict=`Originating under the product-specific rule: ${t.n}`;vcls="ok"}
+ else if(e.tests.some(x=>x.res.r==="na")){verdict="Incomplete: fill in the missing details below";vcls="na"}
+ else{verdict=`Not originating: the rule ${psrCode(p)} is not met`;vcls="no"}
+ const needVA=p.alts.some(a=>a.va!=null)||p.jew;
+ $("#ocard").innerHTML=`
+ <div class="f">
+  <div style="grid-column:span 2"><label for="ohs">Finished product (covered line)</label><select id="ohs">${ITEMS.map(i=>`<option value="${i.h}" ${i.h===it.h?"selected":""}>${fhs(i.h)} · ${esc(i.d.slice(0,60))}</option>`).join("")}</select></div>
+  <div><label for="oexp">Exported from</label><select id="oexp"><option ${O.exp==="India"?"selected":""}>India</option><option ${O.exp==="Oman"?"selected":""}>Oman</option></select></div>
+  <div><label for="ofob">${it.ch===71?"FOB value":"FOB or ex-works value"}</label><input id="ofob" type="number" min="0" step="any" value="${esc(O.fob)}"></div>
+ </div>
+ <div class="callout" style="background:var(--panel)">Rule for ${fhs(it.h)} (Annex 3B, ${esc(p.ref)}): <b>${esc(psrCode(p))}</b> ${badge("v")}<br>${esc(psrPlain(p))}</div>
+ ${p.jew?`<div class="f"><div style="grid-column:span 4"><label for="ojew">Type of article</label><select id="ojew">${p.jew.o.map((x,i)=>`<option value="${i}" ${i===(O.jew|0)?"selected":""}>${esc(x[0])}: CTSH + VA ${x[1]}%</option>`).join("")}</select></div></div>`:""}
+ <div class="checks" style="margin-top:14px">
+  <label><input type="checkbox" id="owo" ${O.wo?"checked":""}> Wholly obtained in ${esc(O.exp)}: grown, born and raised, caught, extracted, or scrap from consumption or manufacture there (Art. 3.4)</label>
+  <label><input type="checkbox" id="oops" ${O.ops?"checked":""}> The only processing in ${esc(O.exp)} is a minimal operation: packing, labelling, sorting, simple mixing, simple cutting, dilution or simple assembly (Art. 3.6)</label>
+  ${p.mp?`<label><input type="checkbox" id="omp" ${O.mp?"checked":""}> The steel was melted and first poured into a solid shape in India or Oman</label>`:""}
+  ${p.gdb?`<label><input type="checkbox" id="ogdb" ${O.gdb?"checked":""}> The bars are certified Oman or India good delivery bars</label>`:""}
+ </div>
+ <h3 style="margin-top:16px">Materials used</h3>
+ <p class="meta">Mark each material's origin. Materials originating in ${imp} count as originating (Art. 3.7). Leave out indirect materials such as fuel, tools, dies and catalysts: they count as originating (Art. 3.10). Value non-originating materials at CIF on import (Art. 3.3.3).</p>
+ <div class="scroll"><table class="stack" id="mt"><thead><tr><th>Material</th><th>HS (6-digit)</th><th>Value</th><th>Origin</th><th></th></tr></thead><tbody>
+ ${O.mats.map((m,i)=>`<tr data-i="${i}"><td><input aria-label="Material name" data-k="n" value="${esc(m.n)}"></td><td><input aria-label="HS code" data-k="h" inputmode="numeric" maxlength="6" value="${esc(m.h)}"></td><td><input aria-label="Value" data-k="v" type="number" min="0" step="any" value="${esc(m.v)}"></td><td><select aria-label="Origin" data-k="o"><option value="N" ${m.o==="N"?"selected":""}>Non-originating</option><option value="P" ${m.o==="P"?"selected":""}>Originating in ${imp}</option><option value="L" ${m.o==="L"?"selected":""}>Originating in ${esc(O.exp)}</option></select></td><td><button class="btn" data-del="${i}" aria-label="Remove material" style="min-height:40px">Remove</button></td></tr>`).join("")}
+ </tbody></table></div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="oadd" type="button">Add material</button><button class="btn" id="oex" type="button">Load worked example (7604.29)</button></div>
+ ${needVA?`<div class="f" style="margin-top:16px">
+  <div><label for="ometh">Value-addition method</label><select id="ometh"><option value="down" ${O.meth!=="up"?"selected":""}>Build-down</option><option value="up" ${O.meth==="up"?"selected":""}>Build-up (threshold 5 points lower)</option></select></div>
+  ${O.meth==="up"?`<div><label for="olab">Direct labour cost</label><input id="olab" type="number" min="0" step="any" value="${esc(O.lab)}"></div><div><label for="oovh">Direct overhead cost</label><input id="oovh" type="number" min="0" step="any" value="${esc(O.ovh)}"></div>`:""}
+  <div class="meta" style="grid-column:span ${O.meth==="up"?1:3}">${O.meth==="up"?"(Originating materials + labour + overheads) ÷ FOB × 100.":"(FOB − value of non-originating materials) ÷ FOB × 100. De minimis is fixed at 10% of FOB (Art. 3.5)."}</div>
+ </div>`:""}
+ <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+ <div class="verdict"><span class="pill ${vcls}">${vcls==="ok"?"Qualifies":vcls==="na"?"Incomplete":"Does not qualify"}</span> ${esc(verdict)}</div>
+ <p class="meta">HS ${fhs(it.h)} · ${esc(it.d)} · exported ${esc(O.exp)} → ${imp} · non-originating materials ${e.vnm.toLocaleString()} of ${(+O.fob||0).toLocaleString()}${e.down!=null?` · build-down value addition ${e.down.toFixed(1)}%`:""}</p>
+ ${O.wo||O.ops?"":`<div class="scroll"><table><thead><tr><th>Test in the rule</th><th>Result</th><th>Why</th></tr></thead><tbody>
+  ${e.tests.map((x,i)=>x.parts?`${e.tests.filter(y=>y.parts).length>1?`<tr><td colspan="3"><b>Option ${i+1-e.tests.filter(y=>!y.parts).length}: ${esc(x.n)}</b> <span class="pill ${x.res.r}">${lab[x.res.r]}</span></td></tr>`:""}${x.parts.map(([n,r])=>`<tr><td>${esc(n)}</td><td><span class="pill ${r.r}">${lab[r.r]}</span></td><td>${esc(r.t)}</td></tr>`).join("")}`:`<tr><td>${esc(x.n)}</td><td><span class="pill ${x.res.r}">${lab[x.res.r]}</span></td><td>${esc(x.res.t)}</td></tr>`).join("")}
+ </tbody></table></div>`}
+ <p class="callout">Keep the cost sheet, bill of materials and supplier declarations behind these figures. They are the minimum required information of Annex 3A, filed with the certificate application and kept for at least 5 years (Art. 3.17, 3.19).</p>
+ <p class="src">Sources: ${srcl(["ch3","a3b","a3a"])}</p>`;
+ const re=()=>{saveO();renderOrigin()};
+ $("#ohs").onchange=ev=>{O.hs=ev.target.value;Object.assign(O,{wo:false,mp:false,gdb:false,jew:0});re()};
+ $("#oexp").onchange=ev=>{O.exp=ev.target.value;re()};
+ $("#owo").onchange=ev=>{O.wo=ev.target.checked;re()};
+ $("#oops").onchange=ev=>{O.ops=ev.target.checked;re()};
+ if($("#omp"))$("#omp").onchange=ev=>{O.mp=ev.target.checked;re()};
+ if($("#ogdb"))$("#ogdb").onchange=ev=>{O.gdb=ev.target.checked;re()};
+ if($("#ojew"))$("#ojew").onchange=ev=>{O.jew=+ev.target.value;re()};
+ if($("#ometh"))$("#ometh").onchange=ev=>{O.meth=ev.target.value;re()};
+ for(const [id,k] of [["ofob","fob"],["olab","lab"],["oovh","ovh"]])if($("#"+id))$("#"+id).onchange=ev=>{O[k]=ev.target.value;re()};
+ $("#mt").onchange=ev=>{const tr=ev.target.closest("tr[data-i]");if(!tr||!ev.target.dataset.k)return;O.mats[+tr.dataset.i][ev.target.dataset.k]=ev.target.value;re()};
+ $("#mt").onclick=ev=>{const d=ev.target.dataset.del;if(d!=null){O.mats.splice(+d,1);if(!O.mats.length)O.mats.push({n:"",h:"",v:"",o:"N"});re()}};
+ $("#oadd").onclick=()=>{O.mats.push({n:"",h:"",v:"",o:"N"});re()};
+ $("#oex").onclick=()=>{Object.assign(O,O_EX());re()};
+}
+
+/* ---------- documents ---------- */
+const DOCS={
+ IO:{t:"India → Oman: Indian exporter, Omani importer",s:[
+  ["Exporter","Confirm the Omani tariff line","Find the 8-digit line in Annex 2B and its staging: A (duty-free from 1 June 2026), B (phased out over 5 years) or C (over 10 years). A few lines carry no concession and some goods are prohibited.","v",["a2b"]],
+  ["Exporter","Check origin and prepare the cost sheet","Test the goods against the product-specific rule in Annex 3B. Prepare the Annex 3A minimum required information: each input's HS code, CIF value, supplier and origin (India, Oman or non-originating), plus labour, overheads, profit and a description of the process.","v",["a3b","a3a"]],
+  ["Exporter","Apply for the certificate of origin in time","Apply to India's issuing authority before shipment or within 5 working days after it. Up to 12 months after shipment the certificate can only be issued marked 'Issued Retrospectively', with the reasons recorded (Art. 3.14.11).","v",["ch3"]],
+  ["Exporter","File through DGFT's eCoO platform","India issues CEPA certificates of origin electronically. Reported basis: DGFT Trade Notice 06/2026-27.","s",["ib"]],
+  ["Exporter","Check the certificate against Annex 3C","In English. Box 8: six-digit HS code. Box 10: 'WO' or 'PSR'. Box 5: cumulation Yes or No. Box 7: invoice number and date, plus the third party's name, address and country if a third party invoices (Art. 3.15). All boxes except 2 and 4 are mandatory. No erasures or overwriting.","v",["a3c","ch3"]],
+  ["Exporter","Ship directly to Oman","Ship direct, or through a third country only under customs control with no operations beyond unloading, reloading or keeping the goods in good condition. Keep the bill of lading or air waybill. A transit customs certificate may be requested (Art. 3.12).","v",["ch3"]],
+  ["Exporter","Send the certificate to the buyer","The certificate is valid for 12 months from issue and for one import declaration, which may cover several products (Art. 3.13.2, 3.14.5). Customs may ask for the original if it was issued on paper.","v",["ch3"]],
+  ["Importer","Claim the CEPA rate in Oman","Submit the certificate with the import declaration. Without the original, customs may refuse the preference or take a guarantee. If the preference was not claimed at import, a refund can be sought within 1 year of importation (Art. 3.20).","v",["ch3"]],
+  ["Both","Keep records and answer verification","Keep the Annex 3A information and cost records for at least 5 years, and do not refuse an agreed verification visit. India's authority must answer Oman within 15 days (authenticity), 30 days (minimum information) or 90 days (origin), extendable by 60 (Art. 3.19, 3.22).","v",["ch3"]]]},
+ OI:{t:"Oman → India: Omani exporter, Indian importer",s:[
+  ["Importer","Find India's concession for the line","Find the 8-digit line and its serial number in Annex 2A: TEI, TEP, TR, TRQ or EXC. Some codes carry several lines with different rates, for example new and second-hand vehicles.","v",["a2a"]],
+  ["Importer","Check this year's rate","For phased lines (TEP, TR) the year-by-year rate is in Notification 20/2026-Customs. If today's applied MFN rate is lower, claim that instead (Art. 2.4.3).","p",["n20","ch2"]],
+  ["Importer","Quota lines: secure the TRQ allocation","Fresh and other dates (up to 2,000 t), polyethylene, polypropylene, aluminium ingots and marble carry quotas or import limits in Annex 2A. DGFT notified an allocation procedure in July 2026.","s",["a2a","adda"]],
+  ["Exporter","Obtain the certificate of origin in Oman","From Oman's issuing authority (the competent authority is the Ministry of Commerce, Industry and Investment Promotion), before shipment or within 5 working days after, with the Annex 3A information.","v",["ch3","a3a"]],
+  ["Exporter","Ship directly to India","Ship direct, or through a third country only under customs control with no operations beyond unloading, reloading or keeping the goods in good condition (Art. 3.12).","v",["ch3"]],
+  ["Importer","File the Bill of Entry claiming the CEPA rate","Cite Notification 20/2026-Customs and the serial number. Make the origin declaration CAROTAR 2020 requires and hold the origin information before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1).","s",["car","n20","ch3"]],
+  ["Importer","Answer verification promptly","If customs suspects the claim it writes to the importer first. Reply within 10 working days. Customs may release the goods against a guarantee meanwhile. Duty paid in excess is refunded if the goods are found to qualify (Art. 3.22, 3.23, 3.26).","v",["ch3"]],
+  ["Importer","Pay the other levies","The concession covers customs duty only. Internal taxes such as IGST, and anti-dumping, countervailing or safeguard duties, fall outside the agreement's definition of customs duty and still apply (Art. 2.2).","v",["ch2"]]]}
+};
+let checks=store.get("docs2",{});
+function renderDocs(){
+ const order=S.dir==="OI"?["OI","IO"]:["IO","OI"];
+ $("#docs").innerHTML=order.map(k=>`<div><h3>${esc(DOCS[k].t)}</h3><ol class="steps">${DOCS[k].s.map((s,i)=>{const id=k+i;return `<li><input type="checkbox" id="c-${id}" data-c="${id}" ${checks[id]?"checked":""} aria-label="${esc(s[1])} done"><div><span class="who">${esc(s[0])}</span><b>${esc(s[1])}</b><span>${esc(s[2])}</span> ${badge(s[3])}${s[4].length?`<div class="src">${srcl(s[4])}</div>`:""}</div></li>`}).join("")}</ol></div>`).join("");
+}
+$("#docs").addEventListener("change",ev=>{const c=ev.target.dataset.c;if(c){checks[c]=ev.target.checked;store.set("docs2",checks)}});
+$("#copydocs").onclick=()=>copy(["IO","OI"].map(k=>DOCS[k].t+"\n"+DOCS[k].s.map((s,i)=>`${checks[k+i]?"[x]":"[ ]"} ${s[1]} (${s[0]}): ${s[2]}`).join("\n")).join("\n\n"),"#copydocsmsg");
+
+/* ---------- data & sources ---------- */
+function renderData(){
+ const cnt={v:0,i:0,s:0,p:0};
+ for(const it of ITEMS){for(const l of [...it.in,...it.om]){cnt.v++;cnt[l.ns]++}cnt.v++}
+ const tot=Object.values(cnt).reduce((a,b)=>a+b,0);
+ const col={v:"var(--teal)",i:"var(--amber)",s:"var(--blue)",p:"var(--red)"};
+ const mix=t=>{const g={};for(const it of ITEMS)for(const l of it[t]){const k=l.q||/quota/i.test(l.cond)?"Quota or import limit":catText(l).replace(/ over \d+ years.*| to [\d.]+%.*|, with conditions/,"").replace(/^Duty reduced by \d+%/,"Duty reduced").replace(/^Duty cut\b.*/,"Duty cut from entry into force");g[k]=(g[k]||0)+1}return Object.entries(g).sort((a,b)=>b[1]-a[1])};
+ const mixHtml=(t,n)=>mix(t).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/n*100}%"></i><span>${v}</span></div>`).join("");
+ const fl=$("#dflow")?$("#dflow").value:"all",fs=$("#dfind")?$("#dfind").value:"";
+ const phased=ITEMS.reduce((n,it)=>n+[...it.in,...it.om].filter(l=>l.ns==="i").length,0);
+ $("#data").innerHTML=`
+ <h2>${ITEMS.length} traded products, ${NL_IN+NL_OM} national tariff lines, checked against the official schedules</h2>
+ <p class="meta" style="max-width:74ch">Every base rate, modality and product-specific rule in the tool comes from the CEPA annexes published by India's Department of Commerce: Annex 2A (India), Annex 2B (Oman) and Annex 3B. What is still open: the current-year rate on lines that phase down, which the implementing notifications set year by year.</p>
+ <div class="kpis">
+  <div class="kpi"><b>US$10.61 bn</b><span>India–Oman trade, FY 2024–25 (PIB)</span></div>
+  <div class="kpi"><b>${COVER.bp.toFixed(1)}%</b><span>of that trade is in the sample's ${ITEMS.length} HS lines (DGCI&amp;S)</span></div>
+  <div class="kpi"><b>${NL_IN} · ${NL_OM}</b><span>national lines in the sample: India · Oman</span></div>
+  <div class="kpi"><b>${cnt.v}</b><span>fields verified against the CEPA text</span></div>
+  <div class="kpi"><b>${phased}</b><span>phased lines with an indicative current-year rate</span></div>
+ </div>
+ <div class="stackbar" role="img" aria-label="Field verification status">${Object.keys(cnt).filter(k=>cnt[k]).map(k=>`<span style="width:${cnt[k]/tot*100}%;background:${col[k]}" title="${ST[k].l}: ${cnt[k]}"></span>`).join("")}</div>
+ <div class="legend">${Object.keys(cnt).filter(k=>cnt[k]).map(k=>`<span>${badge(k)} ${cnt[k]} · ${esc(ST[k].d)}</span>`).join("")}</div>
+ <p class="src">Fields counted: base rate and CEPA rate for each national line, and one product-specific rule per product.</p>
+
+ <h3 style="margin-top:28px">Treatment of the sample's national lines</h3>
+ <div class="two">
+  <div><p class="meta" style="margin:8px 0 0"><b>India's schedule</b>: ${NL_IN} lines (Oman → India trade)</p><div class="mix">${mixHtml("in",NL_IN)}</div></div>
+  <div><p class="meta" style="margin:8px 0 0"><b>Oman's schedule</b>: ${NL_OM} lines (India → Oman trade)</p><div class="mix">${mixHtml("om",NL_OM)}</div></div>
+ </div>
+ <p class="src">Source: ${srcl(["a2a","a2b"])}</p>
+
+ <h3 style="margin-top:28px">What the agreement covers overall</h3>
+ <div class="cov">
+  ${[["Oman: tariff lines at zero duty",98.08],["Oman: share of India's exports covered",99.38],["India: tariff lines liberalised",77.79],["India: share of imports from Oman covered",94.81]].map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${v}%"></i><span>${v}%</span></div>`).join("")}
+ </div>
+ <p class="src">Source: ${srcl(["knn"])}</p>
+
+ <h3 style="margin-top:28px">How a lookup works</h3>
+ <div class="pipe">
+  <div><b>1 · Input</b><span>Product description, six-digit or eight-digit HS code, and the direction of trade.</span></div>
+  <div><b>2 · Classify</b><span>Keyword search over product and national-line descriptions; or Claude applies the GRIs, calls search tools and picks the national lines. The AI never supplies rates.</span></div>
+  <div><b>3 · Look up</b><span>The national line pulls the base rate and official modality; the app derives the CEPA rate, quota and conditions, each with its status.</span></div>
+  <div><b>4 · Test origin</b><span>The line's Annex 3B rule is applied to the bill of materials: change of classification, value addition (build-down or build-up), de minimis, cumulation.</span></div>
+  <div><b>5 · Document</b><span>Direction-specific checklist citing each article, and a brief to copy or an AI-drafted client note built only from the line's data.</span></div>
+ </div>
+
+ <h3 style="margin-top:28px">Key dates</h3>
+ <div class="timeline">
+  ${[["18 Dec 2025","CEPA signed in Muscat. One report gives 24 July 2025 instead; most sources give 18 December."],["15 Feb 2026","Oman ratifies by Royal Decree No. 30/2026"],["29 May 2026","Rules of origin notified in India: Notification 48/2026-Customs (N.T.)"],["31 May 2026","India's tariff concessions notified: Notification 20/2026-Customs"],["1 Jun 2026","Entry into force; concessions and origin rules apply"],["Jul 2026","DGFT notifies the TRQ allocation procedure"],["31 Dec 2026","Hackathon submission deadline"],["By 1 Jun 2028","Review of the product-specific rules due (within 2 years of entry into force, Annex 3B Rule 2)"]].map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join("")}
+ </div>
+
+ <h3 style="margin-top:28px">All products</h3>
+ <div class="filters">
+  <select id="dflow" aria-label="Filter by trade flow"><option value="all">All flows</option><option value="IO" ${fl==="IO"?"selected":""}>India → Oman</option><option value="OI" ${fl==="OI"?"selected":""}>Oman → India</option></select>
+  <input id="dfind" type="search" placeholder="Filter by HS or word" value="${esc(fs)}" aria-label="Filter products">
+ </div>
+ <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>FY ${FY}, US$ m: India → Oman · Oman → India</th><th>Oman: base → CEPA</th><th>India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
+ ${ITEMS.filter(i=>(fl==="all"||i.f===fl||i.f==="B")&&(!fs||(i.h+" "+i.d+" "+i.k).toLowerCase().includes(fs.toLowerCase().replace(/\./g,"")))).map(i=>`<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td>${esc(i.d)}</td><td>${(t=>[t[0],t[2]].map(v=>v?(v>=10?v.toFixed(1):v.toFixed(2)):"–").join(" · "))(TRADE.rows[i.h]||[])}</td><td>${esc(sumTxt(i.om))}</td><td>${esc(sumTxt(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`).join("")}
+ </tbody></table></div>
+
+ <h3 style="margin-top:28px">Sources</h3>
+ <ol class="srcs">${Object.values(SRC).map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("")}</ol>
+
+ <h3 style="margin-top:28px">Limits of this prototype</h3>
+ <ul class="req">
+  <li>Current-year rates on phased lines (TEP, TR) are indicative: they assume equal annual cuts from 1 June 2026. The binding rates are in Notification 20/2026-Customs for India and in Oman's implementing schedule. Both annexes say the ten-year schedules were to be added before publication.</li>
+  <li>Base rates are MFN rates as on 1 April 2022, the schedules' reference date. Today's applied rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).</li>
+  <li>National lines are HS 2022 lines as printed in the annexes. Later tariff transposition can renumber them (Art. 2.5).</li>
+  <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.) gives them legal effect and has not been cross-checked.</li>
+  <li>The sample has ${ITEMS.length} HS six-digit products, chosen from DGCI&amp;S data for FY ${FY}. Together they carry ${COVER.ep.toFixed(1)}% of India's recorded exports to Oman (${usd(COVER.e)} of ${usd(TRADE.exp[0])}) and ${COVER.ip.toFixed(1)}% of its imports from Oman (${usd(COVER.i)} of ${usd(TRADE.imp[0])}). The two totals add up to the US$10.61 bn in the PIB release. ${TRADE.top100} of the ${ITEMS.length} are among the 100 largest lines by two-way value. The rest are smaller lines kept because each shows a particular treatment or drives a worked example: aluminium profiles in the origin check, dates with India's quota, marble with a minimum import price.</li>
+  <li>Duty saving covers customs duty only. VAT, IGST, cesses, surcharges and trade-remedy duties are left out.</li>
+  <li>AI classification is a suggestion. Final classification is the declarant's responsibility.</li>
+  <li>Built only from public sources. No confidential client or employer data was used.</li>
+ </ul>`;
+ $("#dflow").onchange=renderData;
+ $("#dfind").oninput=()=>{const pos=$("#dfind").selectionStart;renderData();const f=$("#dfind");f.focus();try{f.setSelectionRange(pos,pos)}catch(e){}};
+}
+
+/* ---------- routing & events ---------- */
+const VIEWS=["lookup","origin","documents","data"];
+function route(){
+ let h=location.hash.slice(1);
+ if(/^hs-\d{6}$/.test(h)&&byH[h.slice(3)]){S.sel=h.slice(3);store.set("sel",S.sel);S.q="";$("#q").value="";h="lookup"}
+ if(!VIEWS.includes(h))h="lookup";
+ for(const v of VIEWS)$("#v-"+v).hidden=v!==h;
+ for(const a of document.querySelectorAll("nav a"))a.setAttribute("aria-current",a.dataset.t===h?"page":"false");
+ if(h==="lookup")renderResults();
+ if(h==="origin")renderOrigin();
+ if(h==="documents")renderDocs();
+ if(h==="data")renderData();
+}
+function setDir(d){
+ S.dir=d;store.set("dir",d);
+ for(const b of document.querySelectorAll(".dir button"))b.setAttribute("aria-pressed",b.dataset.dir===d);
+ route();
+}
+for(const b of document.querySelectorAll(".dir button"))b.onclick=()=>setDir(b.dataset.dir);
+const runQ=v=>{S.q=v;store.set("q",S.q);pickNational(v);const r=search(v);const d8=v.replace(/[\s.\-]/g,"");if(/^\d{7,8}$/.test(d8)&&r[0]){S.sel=r[0].h;store.set("sel",S.sel)}};
+$("#sform").onsubmit=ev=>{ev.preventDefault();runQ($("#q").value);$("#aiout").innerHTML="";if(location.hash.slice(1)!=="lookup"&&location.hash)location.hash="lookup";else renderResults()};
+$("#q").oninput=()=>{runQ($("#q").value);renderResults()};
+$("#aibtn").onclick=()=>{if(location.hash&&location.hash!=="#lookup")location.hash="lookup";aiClassify()};
+const EX=[["Urea","OI"],["LLDPE film grade","OI"],["0804.10.10","OI"],["Basmati rice","IO"],["Aluminium profiles","IO"],["Ceramic tiles","IO"]];
+$("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button" data-ex="${esc(t)}" data-d="${d}">${esc(t)}</button>`).join(""));
+$("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;runQ(b.dataset.ex);const r=search(S.q);if(r[0]){S.sel=r[0].h;store.set("sel",S.sel)}$("#aiout").innerHTML="";if(location.hash&&location.hash!=="#lookup")location.hash="lookup";setDir(b.dataset.d)};
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-h]");if(b&&(b.closest("#results")||b.closest("#aiout"))){S.sel=b.dataset.h;store.set("sel",S.sel);for(const x of document.querySelectorAll("#results button"))x.setAttribute("aria-current",x.dataset.h===S.sel);renderDetail();if(window.innerWidth<860)$("#detail").scrollIntoView({behavior:"smooth",block:"start"})}});
+window.addEventListener("hashchange",route);
+$("#q").value=S.q;
+setDir(S.dir);
+initAI();
+}
+
+</script>
+</body>
+</html>
