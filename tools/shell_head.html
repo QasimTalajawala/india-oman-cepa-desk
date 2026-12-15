@@ -281,8 +281,13 @@ ol.srcs li{margin:6px 0;font-size:15px}
 .filters select,.filters input{width:auto;flex:0 1 260px}
 #data>h2,#v-origin h2,#v-documents h2{max-width:28ch}
 #data h3{margin-top:clamp(32px,4vw,48px)!important;padding-top:14px;border-top:2px solid var(--rule)}
-footer{border-top:2px solid var(--rule);color:var(--mute);font-size:14px}
-footer .wrap{max-width:1240px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
+footer.band{padding-block:10px}
+footer .lnk{color:var(--mute);font-weight:400;min-height:36px}
+dialog{max-width:min(560px,calc(100vw - 32px));border:1px solid var(--rule);border-radius:4px;padding:24px 26px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:light-dark(#14161a55,#000a)}
+dialog h3{margin-bottom:10px}
+dialog p{margin:0 0 10px;font-size:15px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -374,7 +379,12 @@ footer .wrap{max-width:1240px}
  <path d="M596 154 L590 146" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
 </svg></div>
 
-<footer class="band"><div class="wrap">
-  Prototype for demonstration and evaluation only. Not legal, tax or customs advice. Tariff lines, base rates, modalities and product-specific rules are taken from the official CEPA annexes published by India's Department of Commerce. Each figure carries a status label: confirm phased-down rates in the implementing notifications before relying on them. Built with public schedules only: no confidential client data.
-</div></footer>
+<footer class="band"><div class="wrap"><button type="button" class="lnk" id="discl">Disclaimer</button></div></footer>
+<dialog id="dlg" aria-labelledby="dlgt">
+  <h3 id="dlgt">Disclaimer</h3>
+  <p>Prototype for demonstration and evaluation only. Not legal, tax or customs advice.</p>
+  <p>Tariff lines, base rates, modalities and product-specific rules are taken from the official CEPA annexes published by India's Department of Commerce. Each figure carries a status label: confirm phased-down rates in the implementing notifications before relying on them.</p>
+  <p>Built with public schedules only: no confidential client data.</p>
+  <form method="dialog" style="margin-top:16px"><button class="btn">Close</button></form>
+</dialog>
 

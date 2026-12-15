@@ -863,6 +863,7 @@ $("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button
 $("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
 document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
 window.addEventListener("hashchange",()=>route(true));
+$("#discl").onclick=()=>$("#dlg").showModal();
 
 setDir(S.dir);
 initAI();
