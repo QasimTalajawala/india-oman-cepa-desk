@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement. It opens on a single search box, like a search engine: type a product or HS code to get that product's import duty with and without the CEPA, its year-by-year path, the rule of origin and the claim documents. Tabs hold the full product list, an origin self-check, document checklists and data sources. Set like an official bulletin in the shared green of the Indian and Omani flags, with a quiet line drawing of a dhow crossing the Arabian Sea between an Omani fort and the Gateway of India on the home page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0c1412);--ink:light-dark(#14161a,#e6ece8);--mute:light-dark(#5b6168,#9cada5);
@@ -55,7 +55,11 @@ code{overflow-wrap:anywhere}
 /* masthead: home (search only) and results (compact bar) */
 header{position:relative;z-index:10;border-bottom:2px solid var(--rule)}
 .brand{color:inherit;text-decoration:none}
-.sub{color:var(--mute);max-width:60ch;margin:10px 0 0;font-size:17px}
+.sub{font-family:var(--serif);font-style:italic;color:var(--ink);opacity:.82;max-width:34em;margin:12px 0 0;font-size:clamp(19px,2.1vw,23px);line-height:1.35}
+.tagf{margin:12px 0 0;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;row-gap:2px}
+body.home .tagf{justify-content:center}
+.tagf b{font-weight:400;white-space:nowrap}
+.tagf span{margin:0 .6em;opacity:.6}
 .ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-top:26px;align-items:stretch}
 .dir{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .dir button{flex:1 1 0;min-height:52px;border:0;background:var(--bg);color:var(--ink);padding:6px 18px;font-weight:600;text-align:left;line-height:1.25;white-space:nowrap}
@@ -103,7 +107,7 @@ body.home .chips{justify-content:center;flex-wrap:wrap;white-space:normal;overfl
 body:not(.home) header.band{padding-block:14px}
 body:not(.home) header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:center}
 body:not(.home) h1{font-size:clamp(19px,6.4vw,26px);white-space:nowrap}
-body:not(.home) .sub,body:not(.home) .chips{display:none}
+body:not(.home) .sub,body:not(.home) .tagf,body:not(.home) .chips{display:none}
 body:not(.home) .ask{margin-top:0}
 body:not(.home) .dir button{min-height:46px;padding:4px 14px}
 body:not(.home) .qbox input,body:not(.home) .search .btn{min-height:46px}
@@ -313,7 +317,8 @@ ol.srcs li{margin:6px 0;font-size:15px}
 <header class="band"><div class="wrap">
   <div>
     <a href="#" class="brand" id="brand"><h1><svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 21 C10 29 29 29 37 21 L39 18 C29 23 12 23 1 19Z" fill="currentColor"/><path d="M10 2 L33 16 C27 19 21 20 15 21 C13 14 12 8 10 2Z" fill="currentColor" opacity=".55"/><path d="M8 1 L35 17 M20 22 L19 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>India–Oman CEPA Desk</h1></a>
-    <p class="sub">Import duty, rules of origin and claim documents for 157 traded products, including every item on ICAI's list of India's top 100 exports to Oman. From the official CEPA schedules; in force since 1 June 2026.</p>
+    <p class="sub">Import duty, rules of origin and documents, in one search.</p>
+    <p class="tagf"><b>157 products</b><span>·</span><b>All of ICAI's top 100 exports</b><span>·</span><b>In force since 1 June 2026</b></p>
   </div>
   <div class="ask">
     <div class="dir" role="group" aria-label="Direction of trade">
