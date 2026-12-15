@@ -46,7 +46,7 @@ const RAW=[
  ["170199","Cane or beet sugar, refined, solid (other)","sugar white refined crystal","IO"],
  ["190590","Bread, biscuits, cakes and other bakers' wares","biscuits cookies bakery rusk cake bread","IO"],
  ["210690","Food preparations not elsewhere specified","food preparation ready mix snack seasoning namkeen","IO"],
- ["300490","Medicaments in measured doses or retail packs (other)","medicine medicines pharmaceutical pharma tablets capsules generic drugs formulation","IO"],
+ ["300490","Medicaments (medicines) in measured doses or retail packs (other)","medicine medicines pharmaceutical pharma tablets capsules generic drugs formulation","IO"],
  ["300241","Vaccines for human medicine","vaccine immunization biological","IO"],
  ["340111","Toilet soap and products in bars, cakes or moulded pieces","soap toilet bath bar","IO"],
  ["392321","Sacks and bags (incl. cones) of polymers of ethylene","plastic bags sacks polyethylene packaging carry bags","IO"],
@@ -290,8 +290,8 @@ function groups(L){
 const sumTxt=L=>{const g=groups(L);return g.length===1?g[0][0]:g.map(([k,n])=>`${k} ×${n}`).join("; ")};
 
 /* ---------- state ---------- */
-const S={dir:store.get("dir","IO"),q:store.get("q",""),sel:store.get("sel","760429"),nl:store.get("nl",{})};
-if(!byH[S.sel])S.sel="760429";
+const S={dir:store.get("dir","IO"),q:"",sel:store.get("sel",""),nl:store.get("nl",{}),view:"home",miss:"",pf:null};
+if(!byH[S.sel])S.sel="";
 const nlKey=(h,t)=>h+":"+t;
 function selLine(it,t){const L=it[t];let i=S.nl[nlKey(it.h,t)]|0;if(i<0||i>=L.length)i=0;return [L[i],i]}
 
@@ -313,16 +313,18 @@ function search(q){
   return r;
  }
  const toks=raw.split(/[^a-z0-9]+/).filter(t=>t.length>1);
+ const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
  return ITEMS.map(i=>{
-  const hay=(i.d+" "+i.k).toLowerCase(),words=hay.split(/[^a-z0-9]+/);
+  const hay=(i.d+" "+i.k).toLowerCase(),words=hay.split(/[^a-z0-9]+/),dw=i.d.toLowerCase().split(/[^a-z0-9]+/);
   let s=0;
   for(const t of toks){
-   if(words.includes(t))s+=3;
+   if(dw.includes(t))s+=4;
+   else if(words.includes(t))s+=3;
    else if(words.some(w=>w.startsWith(t)||(t.length>4&&t.startsWith(w)&&w.length>3)))s+=2;
    else if(hay.includes(t))s+=1;
   }
   return [i,s+((i.f===S.dir||i.f==="B")?0.5:0)];
- }).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ }).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]||tv(b[0])-tv(a[0])).map(x=>x[0]);
 }
 /* when an 8-digit code is typed, select that national line */
 function pickNational(q){
@@ -334,15 +336,16 @@ function pickNational(q){
 }
 
 /* ---------- lookup ---------- */
-function renderResults(){
- const q=S.q.trim(),r=q?search(S.q):[],p=party(S.dir);
- $("#res").hidden=!q;
- if(q){
-  $("#rcount").innerHTML=`${r.length} match${r.length===1?"":"es"} in the ${ITEMS.length}-product sample · <button type="button" class="lnk" id="clrq">Clear search</button>`;
-  $("#results").innerHTML=r.length?r.map(i=>`<button data-h="${i.h}" aria-current="${i.h===S.sel}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumTxt(i[p.t]).length>48?"varies by national line":sumTxt(i[p.t]))}</span></span></button>`).join(""):`<div class="empty">No product in the sample matches. Try a broader word or the first four digits of the HS code${aiReady?", or use Classify with AI":""}, or <a href="#products">browse all ${ITEMS.length} products</a>.</div>`;
-  if(r.length&&!r.some(i=>i.h===S.sel)){S.sel=r[0].h;store.set("sel",S.sel)}
-  $("#clrq").onclick=()=>{S.q="";store.set("q","");$("#q").value="";renderResults()};
+const short=(d,n=44)=>d.length>n?d.slice(0,d.lastIndexOf(" ",n)>20?d.lastIndexOf(" ",n):n).replace(/[,;(]+$/,"")+"…":d;
+const sumShort=(i,p)=>{const t=sumTxt(i[p.t]);return t.length>48?"varies by national line":t};
+function renderLookup(){
+ if(S.view==="home"){
+  $("#res").innerHTML=S.miss?`<p class="empty" style="text-align:center">No product in the sample matches “${esc(S.miss)}”. Try a broader word or the first four digits of the HS code${aiReady?", use Classify with AI":""}, or open the Products tab for all ${ITEMS.length}.</p>`:"";
+  $("#detail").innerHTML="";return;
  }
+ const q=S.q.trim(),r=q?search(S.q):[],others=r.filter(i=>i.h!==S.sel);
+ $("#res").innerHTML=others.length?`<p class="also"><span>Other matches for “${esc(q)}”:</span>${others.slice(0,6).map(i=>`<a href="#hs-${i.h}"><span class="hs">${fhs(i.h)}</span>${esc(short(i.d))}</a>`).join("")}${others.length>6?`<a href="#products" id="allm">all ${r.length} matches</a>`:""}</p>`:"";
+ if($("#allm"))$("#allm").onclick=()=>{S.pf=q};
  renderDetail();
 }
 function nlTable(it,p){
@@ -520,7 +523,7 @@ let aiReady=false,sample=null;
 async function initAI(){
  try{sample=await window.claude?.use?.("sample")}catch(e){sample=null}
  if(!sample)return;
- aiReady=true;$("#aibtn").hidden=false;renderResults();
+ aiReady=true;$("#aibtn").hidden=false;if(S.view==="home"||S.view==="lookup")renderLookup();
 }
 const tools=[
  {name:"search_catalogue",description:"Search the prototype's covered sample of India–Oman traded tariff lines by keywords or digits. Returns up to 8 candidate HS 2022 six-digit lines with descriptions.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},execute:({query})=>search(String(query||"")).slice(0,8).map(i=>({hs6:i.h,description:i.d}))},
@@ -556,7 +559,7 @@ Answer with JSON only, no prose, in this shape:
    ${alts.length?`<p class="meta">Also considered: ${alts.map(a=>{const h=String(a.hs6).replace(/\D/g,"").slice(0,6);return byH[h]?`<button class="btn" data-h="${h}" style="min-height:36px;padding:2px 10px">${esc(fhs(h))}</button> ${esc(a.why||"")}`:`${esc(fhs(h.padEnd(6,"0")))} ${esc(a.why||"")}`}).join("; ")}</p>`:""}
    ${(j.questions||[]).filter(Boolean).length?`<p class="meta">To settle it: ${esc(j.questions.filter(Boolean).join(" "))}</p>`:""}
    <p class="src">AI classification is a starting point: confirm it before filing. Rates and rules shown come from the official schedules in the dataset, not from the AI.</p></div>`;
-  if(inS){S.sel=hs;store.set("sel",hs);S.q=hs;$("#q").value=fhs(hs);store.set("q",S.q);renderResults()}
+  if(inS){S.q="";S.keep=true;openH(hs)}
  }catch(e){
   box.innerHTML=e&&e.code==="not_granted"?"":`<div class="ai"><b>AI classification unavailable</b><p class="meta">${esc(e&&e.code==="rate_limited"?"Too many requests just now: try again in a minute.":(e&&e.message)||"Something went wrong.")} The keyword search below still works.</p></div>`;
   if(e&&e.code==="not_granted"){aiReady=false;$("#aibtn").hidden=true;renderDetail()}
@@ -778,9 +781,10 @@ function renderData(){
  </ul>`;
 }
 function renderProducts(){
- const fl=$("#pflow")?$("#pflow").value:"all",fs=$("#pfind")?$("#pfind").value:"";
+ const fl=$("#pflow")?$("#pflow").value:"all",fs=S.pf!=null?S.pf:($("#pfind")?$("#pfind").value:"");S.pf=null;
+ const hits=fs.trim()?new Set(search(fs).map(i=>i.h)):null;
  const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
- const L=ITEMS.filter(i=>(fl==="all"||i.f===fl||i.f==="B")&&(!fs||(i.h+" "+i.d+" "+i.k).toLowerCase().includes(fs.toLowerCase().replace(/\./g,"")))).sort((a,b)=>tv(b)-tv(a));
+ const L=ITEMS.filter(i=>(fl==="all"||i.f===fl||i.f==="B")&&(!hits||hits.has(i.h))).sort((a,b)=>tv(b)-tv(a));
  const num=v=>v?(v>=10?v.toFixed(1):v.toFixed(2)):"–";
  $("#prods").innerHTML=`<h2>The ${ITEMS.length} products in the sample</h2>
  <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Ranked by two-way trade in FY ${FY} (DGCI&amp;S). Select an HS code to open its lookup.</p>
@@ -798,18 +802,27 @@ function renderProducts(){
 }
 
 /* ---------- routing & events ---------- */
-const VIEWS=["lookup","products","origin","documents","data"];
-function route(){
- let h=location.hash.slice(1);
- if(/^hs-\d{6}$/.test(h)&&byH[h.slice(3)]){S.sel=h.slice(3);store.set("sel",S.sel);S.q="";$("#q").value="";h="lookup"}
- if(!VIEWS.includes(h))h="lookup";
- for(const v of VIEWS)$("#v-"+v).hidden=v!==h;
- for(const a of document.querySelectorAll("nav a"))a.setAttribute("aria-current",a.dataset.t===h?"page":"false");
- if(h==="lookup")renderResults();
- if(h==="origin")renderOrigin();
- if(h==="documents")renderDocs();
- if(h==="data")renderData();
- if(h==="products")renderProducts();
+const VIEWS=["products","origin","documents","data"];
+function route(scroll){
+ const h=location.hash.slice(1);
+ let view="home";
+ if(/^hs-\d{6}$/.test(h)&&byH[h.slice(3)]){
+  S.sel=h.slice(3);store.set("sel",S.sel);view="lookup";S.miss="";
+  if(S.q.trim()&&!search(S.q).some(i=>i.h===S.sel))S.q="";
+  if(!S.q.trim()&&!S.keep)$("#q").value="";
+  S.keep=false;
+ }else if(VIEWS.includes(h))view=h;
+ S.view=view;
+ document.body.classList.toggle("home",view==="home");
+ for(const v of ["lookup",...VIEWS])$("#v-"+v).hidden=v!==(view==="home"?"lookup":view);
+ for(const a of document.querySelectorAll("nav a"))a.setAttribute("aria-current",a.dataset.t===view?"page":"false");
+ $('nav a[data-t="lookup"]').href=S.sel?"#hs-"+S.sel:"#";
+ if(view==="home"||view==="lookup")renderLookup();
+ if(view==="products")renderProducts();
+ if(view==="origin")renderOrigin();
+ if(view==="documents")renderDocs();
+ if(view==="data")renderData();
+ if(scroll===true)window.scrollTo(0,0);
 }
 function setDir(d){
  S.dir=d;store.set("dir",d);
@@ -817,16 +830,40 @@ function setDir(d){
  route();
 }
 for(const b of document.querySelectorAll(".dir button"))b.onclick=()=>setDir(b.dataset.dir);
-const runQ=v=>{S.q=v;store.set("q",S.q);pickNational(v);const r=search(v);const d8=v.replace(/[\s.\-]/g,"");if(/^\d{7,8}$/.test(d8)&&r[0]){S.sel=r[0].h;store.set("sel",S.sel)}};
-$("#sform").onsubmit=ev=>{ev.preventDefault();runQ($("#q").value);$("#aiout").innerHTML="";if(location.hash.slice(1)!=="lookup"&&location.hash)location.hash="lookup";else renderResults()};
-$("#q").oninput=()=>{runQ($("#q").value);renderResults()};
-$("#aibtn").onclick=()=>{if(location.hash&&location.hash!=="#lookup")location.hash="lookup";aiClassify()};
+const SG=$("#sugg");
+function openH(h){S.sel=h;store.set("sel",h);S.miss="";SG.hidden=true;if(location.hash==="#hs-"+h)route(true);else location.hash="hs-"+h}
+const runQ=v=>{S.q=v;pickNational(v);const r=search(v);const d8=v.replace(/[\s.\-]/g,"");if(/^\d{7,8}$/.test(d8)&&r[0]){S.sel=r[0].h;store.set("sel",S.sel)}};
+function doSearch(v){
+ v=v.trim();SG.hidden=true;$("#aiout").innerHTML="";
+ if(!v){$("#q").focus();return}
+ runQ(v);
+ const r=search(v);
+ if(!r.length){S.miss=v;S.q="";if(location.hash&&location.hash!=="#")location.hash="";else route();return}
+ openH(/^\d{7,8}$/.test(v.replace(/[\s.\-]/g,""))?S.sel:r[0].h);
+}
+function suggest(){
+ const q=$("#q").value.trim();
+ if(q.length<2){SG.hidden=true;return}
+ const r=search(q).slice(0,7),p=party(S.dir);
+ if(!r.length){SG.hidden=true;return}
+ SG.innerHTML=r.map(i=>`<button type="button" role="option" data-h="${i.h}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumShort(i,p))}</span></span></button>`).join("");
+ SG.hidden=false;
+}
+$("#sform").onsubmit=ev=>{ev.preventDefault();doSearch($("#q").value)};
+$("#q").oninput=suggest;
+$("#q").onfocus=suggest;
+$("#q").onkeydown=ev=>{if(ev.key==="ArrowDown"&&!SG.hidden){ev.preventDefault();SG.querySelector("button").focus()}else if(ev.key==="Escape")SG.hidden=true};
+SG.onkeydown=ev=>{const bs=[...SG.querySelectorAll("button")],i=bs.indexOf(document.activeElement);if(ev.key==="ArrowDown"){ev.preventDefault();(bs[i+1]||bs[i]).focus()}else if(ev.key==="ArrowUp"){ev.preventDefault();i<=0?$("#q").focus():bs[i-1].focus()}else if(ev.key==="Escape"){SG.hidden=true;$("#q").focus()}};
+SG.onclick=ev=>{const b=ev.target.closest("button[data-h]");if(!b)return;S.q=$("#q").value;openH(b.dataset.h)};
+document.addEventListener("click",ev=>{if(!ev.target.closest(".qbox"))SG.hidden=true});
+$("#aibtn").onclick=()=>{SG.hidden=true;if(S.view!=="home"&&S.view!=="lookup"){if(S.sel)location.hash="hs-"+S.sel;else location.hash=""}aiClassify()};
+$("#brand").onclick=ev=>{ev.preventDefault();S.q="";S.miss="";$("#q").value="";$("#aiout").innerHTML="";SG.hidden=true;if(location.hash&&location.hash!=="#")location.hash="";else route(true)};
 const EX=[["Urea","OI"],["LLDPE film grade","OI"],["0804.10.10","OI"],["Basmati rice","IO"],["Aluminium profiles","IO"],["Ceramic tiles","IO"]];
-$("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button" data-ex="${esc(t)}" data-d="${d}">${esc(t)}</button>`).join("")+`<a href="#products">Browse all ${ITEMS.length} products</a>`);
-$("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;runQ(b.dataset.ex);const r=search(S.q);if(r[0]){S.sel=r[0].h;store.set("sel",S.sel)}$("#aiout").innerHTML="";if(location.hash&&location.hash!=="#lookup")location.hash="lookup";setDir(b.dataset.d)};
-document.addEventListener("click",ev=>{const b=ev.target.closest("[data-h]");if(b&&(b.closest("#results")||b.closest("#aiout"))){S.sel=b.dataset.h;store.set("sel",S.sel);for(const x of document.querySelectorAll("#results button"))x.setAttribute("aria-current",x.dataset.h===S.sel);renderDetail();if(window.innerWidth<860)$("#detail").scrollIntoView({behavior:"smooth",block:"start"})}});
-window.addEventListener("hashchange",route);
-$("#q").value=S.q;
+$("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button" data-ex="${esc(t)}" data-d="${d}">${esc(t)}</button>`).join(""));
+$("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
+document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
+window.addEventListener("hashchange",()=>route(true));
+
 setDir(S.dir);
 initAI();
 }

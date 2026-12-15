@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>India–Oman CEPA Desk</title>
-<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement: enter a product description or HS code to see the import duty with and without the CEPA, its year-by-year path, the rule of origin and the documents needed. Includes an origin self-check calculator, step-by-step document checklists and a data-provenance view. Set like an official bulletin: white page, serif figures, ruled columns and one deep teal accent.">
+<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement. It opens on a single search box, like a search engine: type a product or HS code to get that product's import duty with and without the CEPA, its year-by-year path, the rule of origin and the claim documents. Tabs hold the full product list, an origin self-check, document checklists and data sources. Set like an official bulletin: white page, serif figures, ruled columns, one deep teal accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,7 +20,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
 .hs,td,input,.figs dd,.out b,.path,.yrs,.hb,.kpi b,.bar,.timeline b,.hero{font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.005em}
 h1{font-size:clamp(32px,4.2vw,48px)}
@@ -35,33 +36,64 @@ button{cursor:pointer}
 pre,.scroll{overflow-x:auto}
 code{overflow-wrap:anywhere}
 
-/* masthead */
-header{border-bottom:2px solid var(--rule)}
-header.band{padding-bottom:22px}
+/* masthead: home (search only) and results (compact bar) */
+header{position:relative;z-index:10;border-bottom:2px solid var(--rule)}
+.brand{color:inherit;text-decoration:none}
 .sub{color:var(--mute);max-width:60ch;margin:10px 0 0;font-size:17px}
 .ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-top:26px;align-items:stretch}
-@media(max-width:860px){.ask{grid-template-columns:minmax(0,1fr)}}
 .dir{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .dir button{flex:1 1 0;min-height:52px;border:0;background:var(--bg);color:var(--ink);padding:6px 18px;font-weight:600;text-align:left;line-height:1.25;white-space:nowrap}
 .dir button+button{border-left:1px solid var(--rule)}
 .dir button[aria-pressed=true]{background:var(--teal);color:var(--onteal)}
 .dir small{display:block;font-weight:400;font-size:13px;opacity:.8}
 .search{display:flex;gap:8px;flex-wrap:wrap}
-.search input{flex:1 1 200px;min-height:52px;border-radius:4px;border:1px solid var(--rule);padding:0 16px;background:var(--bg);font-size:17px}
+.qbox{position:relative;flex:1 1 200px}
+.qbox input{width:100%;min-height:52px;border-radius:4px;border:1px solid var(--rule);padding:0 16px;background:var(--bg);font-size:17px}
+#sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--bg);border:1px solid var(--rule);border-radius:4px;box-shadow:0 10px 28px light-dark(#14161a26,#0008);max-height:min(60vh,440px);overflow-y:auto;text-align:left}
+#sugg button{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 14px;min-height:44px}
+#sugg button:last-child{border-bottom:0}
+#sugg button:hover,#sugg button:focus-visible{background:var(--tealbg);outline:none}
+#sugg .hs{font-size:14px;padding-top:2px}
+#sugg .d{font-size:15px;line-height:1.35}
+#sugg .fl{display:block;font-size:13px;color:var(--mute)}
 .btn{min-height:44px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);padding:8px 16px;font-weight:600}
 .btn:hover{background:var(--panel)}
 .btn.pri{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
 .search .btn{min-height:52px}
-.chips{display:flex;gap:6px 18px;margin-top:14px;font-size:15px;align-items:baseline;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+.chips{display:flex;gap:6px 18px;margin-top:16px;font-size:15px;align-items:baseline;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
 .chips>*{flex:none}
 .chips span{color:var(--mute)}
-.chips button{flex:none;border:0;background:none;padding:6px 0;color:var(--teal);text-decoration:underline;text-decoration-color:var(--tealsoft);text-underline-offset:3px;min-height:36px}
+.chips button{border:0;background:none;padding:6px 0;color:var(--teal);text-decoration:underline;text-decoration-color:var(--tealsoft);text-underline-offset:3px;min-height:36px}
 .chips button:hover{text-decoration-color:currentColor}
-.chips a{flex:none;color:var(--mute);margin-left:auto}
+body.home header{border-bottom:0;padding-top:clamp(56px,17vh,180px);text-align:center}
+body.home h1{font-size:clamp(40px,6vw,64px)}
+body.home .sub{margin:14px auto 0}
+body.home .ask{grid-template-columns:minmax(0,1fr);max-width:720px;margin:32px auto 0;justify-items:center}
+body.home .dir{width:min(100%,440px)}
+body.home .search{width:100%;justify-content:center;gap:12px}
+body.home .qbox{flex:1 1 100%}
+body.home .search .btn{min-width:9.5em}
+body.home .chips{justify-content:center;flex-wrap:wrap;white-space:normal;overflow:visible}
+body:not(.home) header.band{padding-block:14px}
+body:not(.home) header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:center}
+body:not(.home) h1{font-size:26px;white-space:nowrap}
+body:not(.home) .sub,body:not(.home) .chips{display:none}
+body:not(.home) .ask{margin-top:0}
+body:not(.home) .dir button{min-height:46px;padding:4px 14px}
+body:not(.home) .qbox input,body:not(.home) .search .btn{min-height:46px}
+@media(max-width:1060px){body:not(.home) header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){body:not(.home) .ask{grid-template-columns:minmax(0,1fr)}}
+.also{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 clamp(24px,3vw,36px);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.also a{color:var(--teal)}
+.also .hs{color:var(--ink);margin-right:4px}
 
 /* tabs */
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:28px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:28px;overflow-x:auto}
+body.home nav{position:static;border-bottom:0}
+body.home nav .wrap{justify-content:center;flex-wrap:wrap;gap:0 26px;overflow:visible}
+body.home nav a[data-t=lookup]{display:none}
+body.home #v-lookup{padding-top:8px}
 nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:500;padding:14px 0 12px;border-bottom:2px solid transparent}
 nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--teal)}
@@ -245,15 +277,20 @@ footer .wrap{max-width:1240px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <h1>India–Oman CEPA Desk</h1>
-  <p class="sub">Import duty, rules of origin and claim documents for the 100 most-traded products, taken from the official CEPA schedules. The agreement has been in force since 1 June 2026.</p>
+  <div>
+    <a href="#" class="brand" id="brand"><h1>India–Oman CEPA Desk</h1></a>
+    <p class="sub">Import duty, rules of origin and claim documents for the 100 most-traded products, from the official CEPA schedules. In force since 1 June 2026.</p>
+  </div>
   <div class="ask">
     <div class="dir" role="group" aria-label="Direction of trade">
       <button id="d-IO" data-dir="IO" aria-pressed="true">India → Oman<small>Omani import duty</small></button>
       <button id="d-OI" data-dir="OI" aria-pressed="false">Oman → India<small>Indian import duty</small></button>
     </div>
     <form class="search" id="sform" role="search">
-      <input id="q" type="search" autocomplete="off" placeholder="Product or HS code, e.g. basmati rice, 7604.29, 0804.10.10" aria-label="Product description or HS code">
+      <div class="qbox">
+        <input id="q" type="search" autocomplete="off" placeholder="Product or HS code, e.g. basmati rice, 7604.29, 0804.10.10" aria-label="Product description or HS code" aria-controls="sugg" aria-autocomplete="list">
+        <div id="sugg" role="listbox" aria-label="Matching products" hidden></div>
+      </div>
       <button class="btn pri" type="submit">Search</button>
       <button class="btn" type="button" id="aibtn" hidden>Classify with AI</button>
     </form>
@@ -262,7 +299,7 @@ footer .wrap{max-width:1240px}
 </div></header>
 
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#lookup" data-t="lookup">Lookup</a>
+  <a href="#" data-t="lookup">Lookup</a>
   <a href="#products" data-t="products">Products</a>
   <a href="#origin" data-t="origin">Origin check</a>
   <a href="#documents" data-t="documents">Documents</a>
@@ -272,7 +309,7 @@ footer .wrap{max-width:1240px}
 <main>
   <section id="v-lookup" class="band"><div class="wrap">
     <div id="aiout"></div>
-    <div id="res" hidden><p class="meta" id="rcount"></p><div class="list" id="results"></div></div>
+    <div id="res"></div>
     <div id="detail"></div>
   </div></section>
 

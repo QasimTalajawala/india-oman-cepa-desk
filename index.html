@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>India–Oman CEPA Desk</title>
-<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement: enter a product description or HS code to see the import duty with and without the CEPA, its year-by-year path, the rule of origin and the documents needed. Includes an origin self-check calculator, step-by-step document checklists and a data-provenance view. Set like an official bulletin: white page, serif figures, ruled columns and one deep teal accent.">
+<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement. It opens on a single search box, like a search engine: type a product or HS code to get that product's import duty with and without the CEPA, its year-by-year path, the rule of origin and the claim documents. Tabs hold the full product list, an origin self-check, document checklists and data sources. Set like an official bulletin: white page, serif figures, ruled columns, one deep teal accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,7 +20,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
 .hs,td,input,.figs dd,.out b,.path,.yrs,.hb,.kpi b,.bar,.timeline b,.hero{font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.005em}
 h1{font-size:clamp(32px,4.2vw,48px)}
@@ -35,33 +36,64 @@ button{cursor:pointer}
 pre,.scroll{overflow-x:auto}
 code{overflow-wrap:anywhere}
 
-/* masthead */
-header{border-bottom:2px solid var(--rule)}
-header.band{padding-bottom:22px}
+/* masthead: home (search only) and results (compact bar) */
+header{position:relative;z-index:10;border-bottom:2px solid var(--rule)}
+.brand{color:inherit;text-decoration:none}
 .sub{color:var(--mute);max-width:60ch;margin:10px 0 0;font-size:17px}
 .ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-top:26px;align-items:stretch}
-@media(max-width:860px){.ask{grid-template-columns:minmax(0,1fr)}}
 .dir{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .dir button{flex:1 1 0;min-height:52px;border:0;background:var(--bg);color:var(--ink);padding:6px 18px;font-weight:600;text-align:left;line-height:1.25;white-space:nowrap}
 .dir button+button{border-left:1px solid var(--rule)}
 .dir button[aria-pressed=true]{background:var(--teal);color:var(--onteal)}
 .dir small{display:block;font-weight:400;font-size:13px;opacity:.8}
 .search{display:flex;gap:8px;flex-wrap:wrap}
-.search input{flex:1 1 200px;min-height:52px;border-radius:4px;border:1px solid var(--rule);padding:0 16px;background:var(--bg);font-size:17px}
+.qbox{position:relative;flex:1 1 200px}
+.qbox input{width:100%;min-height:52px;border-radius:4px;border:1px solid var(--rule);padding:0 16px;background:var(--bg);font-size:17px}
+#sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--bg);border:1px solid var(--rule);border-radius:4px;box-shadow:0 10px 28px light-dark(#14161a26,#0008);max-height:min(60vh,440px);overflow-y:auto;text-align:left}
+#sugg button{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 14px;min-height:44px}
+#sugg button:last-child{border-bottom:0}
+#sugg button:hover,#sugg button:focus-visible{background:var(--tealbg);outline:none}
+#sugg .hs{font-size:14px;padding-top:2px}
+#sugg .d{font-size:15px;line-height:1.35}
+#sugg .fl{display:block;font-size:13px;color:var(--mute)}
 .btn{min-height:44px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);padding:8px 16px;font-weight:600}
 .btn:hover{background:var(--panel)}
 .btn.pri{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
 .search .btn{min-height:52px}
-.chips{display:flex;gap:6px 18px;margin-top:14px;font-size:15px;align-items:baseline;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+.chips{display:flex;gap:6px 18px;margin-top:16px;font-size:15px;align-items:baseline;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
 .chips>*{flex:none}
 .chips span{color:var(--mute)}
-.chips button{flex:none;border:0;background:none;padding:6px 0;color:var(--teal);text-decoration:underline;text-decoration-color:var(--tealsoft);text-underline-offset:3px;min-height:36px}
+.chips button{border:0;background:none;padding:6px 0;color:var(--teal);text-decoration:underline;text-decoration-color:var(--tealsoft);text-underline-offset:3px;min-height:36px}
 .chips button:hover{text-decoration-color:currentColor}
-.chips a{flex:none;color:var(--mute);margin-left:auto}
+body.home header{border-bottom:0;padding-top:clamp(56px,17vh,180px);text-align:center}
+body.home h1{font-size:clamp(40px,6vw,64px)}
+body.home .sub{margin:14px auto 0}
+body.home .ask{grid-template-columns:minmax(0,1fr);max-width:720px;margin:32px auto 0;justify-items:center}
+body.home .dir{width:min(100%,440px)}
+body.home .search{width:100%;justify-content:center;gap:12px}
+body.home .qbox{flex:1 1 100%}
+body.home .search .btn{min-width:9.5em}
+body.home .chips{justify-content:center;flex-wrap:wrap;white-space:normal;overflow:visible}
+body:not(.home) header.band{padding-block:14px}
+body:not(.home) header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:center}
+body:not(.home) h1{font-size:26px;white-space:nowrap}
+body:not(.home) .sub,body:not(.home) .chips{display:none}
+body:not(.home) .ask{margin-top:0}
+body:not(.home) .dir button{min-height:46px;padding:4px 14px}
+body:not(.home) .qbox input,body:not(.home) .search .btn{min-height:46px}
+@media(max-width:1060px){body:not(.home) header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){body:not(.home) .ask{grid-template-columns:minmax(0,1fr)}}
+.also{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 clamp(24px,3vw,36px);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.also a{color:var(--teal)}
+.also .hs{color:var(--ink);margin-right:4px}
 
 /* tabs */
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:28px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:28px;overflow-x:auto}
+body.home nav{position:static;border-bottom:0}
+body.home nav .wrap{justify-content:center;flex-wrap:wrap;gap:0 26px;overflow:visible}
+body.home nav a[data-t=lookup]{display:none}
+body.home #v-lookup{padding-top:8px}
 nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:500;padding:14px 0 12px;border-bottom:2px solid transparent}
 nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--teal)}
@@ -245,15 +277,20 @@ footer .wrap{max-width:1240px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <h1>India–Oman CEPA Desk</h1>
-  <p class="sub">Import duty, rules of origin and claim documents for the 100 most-traded products, taken from the official CEPA schedules. The agreement has been in force since 1 June 2026.</p>
+  <div>
+    <a href="#" class="brand" id="brand"><h1>India–Oman CEPA Desk</h1></a>
+    <p class="sub">Import duty, rules of origin and claim documents for the 100 most-traded products, from the official CEPA schedules. In force since 1 June 2026.</p>
+  </div>
   <div class="ask">
     <div class="dir" role="group" aria-label="Direction of trade">
       <button id="d-IO" data-dir="IO" aria-pressed="true">India → Oman<small>Omani import duty</small></button>
       <button id="d-OI" data-dir="OI" aria-pressed="false">Oman → India<small>Indian import duty</small></button>
     </div>
     <form class="search" id="sform" role="search">
-      <input id="q" type="search" autocomplete="off" placeholder="Product or HS code, e.g. basmati rice, 7604.29, 0804.10.10" aria-label="Product description or HS code">
+      <div class="qbox">
+        <input id="q" type="search" autocomplete="off" placeholder="Product or HS code, e.g. basmati rice, 7604.29, 0804.10.10" aria-label="Product description or HS code" aria-controls="sugg" aria-autocomplete="list">
+        <div id="sugg" role="listbox" aria-label="Matching products" hidden></div>
+      </div>
       <button class="btn pri" type="submit">Search</button>
       <button class="btn" type="button" id="aibtn" hidden>Classify with AI</button>
     </form>
@@ -262,7 +299,7 @@ footer .wrap{max-width:1240px}
 </div></header>
 
 <nav aria-label="Sections"><div class="wrap">
-  <a href="#lookup" data-t="lookup">Lookup</a>
+  <a href="#" data-t="lookup">Lookup</a>
   <a href="#products" data-t="products">Products</a>
   <a href="#origin" data-t="origin">Origin check</a>
   <a href="#documents" data-t="documents">Documents</a>
@@ -272,7 +309,7 @@ footer .wrap{max-width:1240px}
 <main>
   <section id="v-lookup" class="band"><div class="wrap">
     <div id="aiout"></div>
-    <div id="res" hidden><p class="meta" id="rcount"></p><div class="list" id="results"></div></div>
+    <div id="res"></div>
     <div id="detail"></div>
   </div></section>
 
@@ -347,7 +384,7 @@ const RAW=[
  ["170199","Cane or beet sugar, refined, solid (other)","sugar white refined crystal","IO"],
  ["190590","Bread, biscuits, cakes and other bakers' wares","biscuits cookies bakery rusk cake bread","IO"],
  ["210690","Food preparations not elsewhere specified","food preparation ready mix snack seasoning namkeen","IO"],
- ["300490","Medicaments in measured doses or retail packs (other)","medicine medicines pharmaceutical pharma tablets capsules generic drugs formulation","IO"],
+ ["300490","Medicaments (medicines) in measured doses or retail packs (other)","medicine medicines pharmaceutical pharma tablets capsules generic drugs formulation","IO"],
  ["300241","Vaccines for human medicine","vaccine immunization biological","IO"],
  ["340111","Toilet soap and products in bars, cakes or moulded pieces","soap toilet bath bar","IO"],
  ["392321","Sacks and bags (incl. cones) of polymers of ethylene","plastic bags sacks polyethylene packaging carry bags","IO"],
@@ -591,8 +628,8 @@ function groups(L){
 const sumTxt=L=>{const g=groups(L);return g.length===1?g[0][0]:g.map(([k,n])=>`${k} ×${n}`).join("; ")};
 
 /* ---------- state ---------- */
-const S={dir:store.get("dir","IO"),q:store.get("q",""),sel:store.get("sel","760429"),nl:store.get("nl",{})};
-if(!byH[S.sel])S.sel="760429";
+const S={dir:store.get("dir","IO"),q:"",sel:store.get("sel",""),nl:store.get("nl",{}),view:"home",miss:"",pf:null};
+if(!byH[S.sel])S.sel="";
 const nlKey=(h,t)=>h+":"+t;
 function selLine(it,t){const L=it[t];let i=S.nl[nlKey(it.h,t)]|0;if(i<0||i>=L.length)i=0;return [L[i],i]}
 
@@ -614,16 +651,18 @@ function search(q){
   return r;
  }
  const toks=raw.split(/[^a-z0-9]+/).filter(t=>t.length>1);
+ const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
  return ITEMS.map(i=>{
-  const hay=(i.d+" "+i.k).toLowerCase(),words=hay.split(/[^a-z0-9]+/);
+  const hay=(i.d+" "+i.k).toLowerCase(),words=hay.split(/[^a-z0-9]+/),dw=i.d.toLowerCase().split(/[^a-z0-9]+/);
   let s=0;
   for(const t of toks){
-   if(words.includes(t))s+=3;
+   if(dw.includes(t))s+=4;
+   else if(words.includes(t))s+=3;
    else if(words.some(w=>w.startsWith(t)||(t.length>4&&t.startsWith(w)&&w.length>3)))s+=2;
    else if(hay.includes(t))s+=1;
   }
   return [i,s+((i.f===S.dir||i.f==="B")?0.5:0)];
- }).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+ }).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]||tv(b[0])-tv(a[0])).map(x=>x[0]);
 }
 /* when an 8-digit code is typed, select that national line */
 function pickNational(q){
@@ -635,15 +674,16 @@ function pickNational(q){
 }
 
 /* ---------- lookup ---------- */
-function renderResults(){
- const q=S.q.trim(),r=q?search(S.q):[],p=party(S.dir);
- $("#res").hidden=!q;
- if(q){
-  $("#rcount").innerHTML=`${r.length} match${r.length===1?"":"es"} in the ${ITEMS.length}-product sample · <button type="button" class="lnk" id="clrq">Clear search</button>`;
-  $("#results").innerHTML=r.length?r.map(i=>`<button data-h="${i.h}" aria-current="${i.h===S.sel}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumTxt(i[p.t]).length>48?"varies by national line":sumTxt(i[p.t]))}</span></span></button>`).join(""):`<div class="empty">No product in the sample matches. Try a broader word or the first four digits of the HS code${aiReady?", or use Classify with AI":""}, or <a href="#products">browse all ${ITEMS.length} products</a>.</div>`;
-  if(r.length&&!r.some(i=>i.h===S.sel)){S.sel=r[0].h;store.set("sel",S.sel)}
-  $("#clrq").onclick=()=>{S.q="";store.set("q","");$("#q").value="";renderResults()};
+const short=(d,n=44)=>d.length>n?d.slice(0,d.lastIndexOf(" ",n)>20?d.lastIndexOf(" ",n):n).replace(/[,;(]+$/,"")+"…":d;
+const sumShort=(i,p)=>{const t=sumTxt(i[p.t]);return t.length>48?"varies by national line":t};
+function renderLookup(){
+ if(S.view==="home"){
+  $("#res").innerHTML=S.miss?`<p class="empty" style="text-align:center">No product in the sample matches “${esc(S.miss)}”. Try a broader word or the first four digits of the HS code${aiReady?", use Classify with AI":""}, or open the Products tab for all ${ITEMS.length}.</p>`:"";
+  $("#detail").innerHTML="";return;
  }
+ const q=S.q.trim(),r=q?search(S.q):[],others=r.filter(i=>i.h!==S.sel);
+ $("#res").innerHTML=others.length?`<p class="also"><span>Other matches for “${esc(q)}”:</span>${others.slice(0,6).map(i=>`<a href="#hs-${i.h}"><span class="hs">${fhs(i.h)}</span>${esc(short(i.d))}</a>`).join("")}${others.length>6?`<a href="#products" id="allm">all ${r.length} matches</a>`:""}</p>`:"";
+ if($("#allm"))$("#allm").onclick=()=>{S.pf=q};
  renderDetail();
 }
 function nlTable(it,p){
@@ -821,7 +861,7 @@ let aiReady=false,sample=null;
 async function initAI(){
  try{sample=await window.claude?.use?.("sample")}catch(e){sample=null}
  if(!sample)return;
- aiReady=true;$("#aibtn").hidden=false;renderResults();
+ aiReady=true;$("#aibtn").hidden=false;if(S.view==="home"||S.view==="lookup")renderLookup();
 }
 const tools=[
  {name:"search_catalogue",description:"Search the prototype's covered sample of India–Oman traded tariff lines by keywords or digits. Returns up to 8 candidate HS 2022 six-digit lines with descriptions.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},execute:({query})=>search(String(query||"")).slice(0,8).map(i=>({hs6:i.h,description:i.d}))},
@@ -857,7 +897,7 @@ Answer with JSON only, no prose, in this shape:
    ${alts.length?`<p class="meta">Also considered: ${alts.map(a=>{const h=String(a.hs6).replace(/\D/g,"").slice(0,6);return byH[h]?`<button class="btn" data-h="${h}" style="min-height:36px;padding:2px 10px">${esc(fhs(h))}</button> ${esc(a.why||"")}`:`${esc(fhs(h.padEnd(6,"0")))} ${esc(a.why||"")}`}).join("; ")}</p>`:""}
    ${(j.questions||[]).filter(Boolean).length?`<p class="meta">To settle it: ${esc(j.questions.filter(Boolean).join(" "))}</p>`:""}
    <p class="src">AI classification is a starting point: confirm it before filing. Rates and rules shown come from the official schedules in the dataset, not from the AI.</p></div>`;
-  if(inS){S.sel=hs;store.set("sel",hs);S.q=hs;$("#q").value=fhs(hs);store.set("q",S.q);renderResults()}
+  if(inS){S.q="";S.keep=true;openH(hs)}
  }catch(e){
   box.innerHTML=e&&e.code==="not_granted"?"":`<div class="ai"><b>AI classification unavailable</b><p class="meta">${esc(e&&e.code==="rate_limited"?"Too many requests just now: try again in a minute.":(e&&e.message)||"Something went wrong.")} The keyword search below still works.</p></div>`;
   if(e&&e.code==="not_granted"){aiReady=false;$("#aibtn").hidden=true;renderDetail()}
@@ -1079,9 +1119,10 @@ function renderData(){
  </ul>`;
 }
 function renderProducts(){
- const fl=$("#pflow")?$("#pflow").value:"all",fs=$("#pfind")?$("#pfind").value:"";
+ const fl=$("#pflow")?$("#pflow").value:"all",fs=S.pf!=null?S.pf:($("#pfind")?$("#pfind").value:"");S.pf=null;
+ const hits=fs.trim()?new Set(search(fs).map(i=>i.h)):null;
  const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
- const L=ITEMS.filter(i=>(fl==="all"||i.f===fl||i.f==="B")&&(!fs||(i.h+" "+i.d+" "+i.k).toLowerCase().includes(fs.toLowerCase().replace(/\./g,"")))).sort((a,b)=>tv(b)-tv(a));
+ const L=ITEMS.filter(i=>(fl==="all"||i.f===fl||i.f==="B")&&(!hits||hits.has(i.h))).sort((a,b)=>tv(b)-tv(a));
  const num=v=>v?(v>=10?v.toFixed(1):v.toFixed(2)):"–";
  $("#prods").innerHTML=`<h2>The ${ITEMS.length} products in the sample</h2>
  <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Ranked by two-way trade in FY ${FY} (DGCI&amp;S). Select an HS code to open its lookup.</p>
@@ -1099,18 +1140,27 @@ function renderProducts(){
 }
 
 /* ---------- routing & events ---------- */
-const VIEWS=["lookup","products","origin","documents","data"];
-function route(){
- let h=location.hash.slice(1);
- if(/^hs-\d{6}$/.test(h)&&byH[h.slice(3)]){S.sel=h.slice(3);store.set("sel",S.sel);S.q="";$("#q").value="";h="lookup"}
- if(!VIEWS.includes(h))h="lookup";
- for(const v of VIEWS)$("#v-"+v).hidden=v!==h;
- for(const a of document.querySelectorAll("nav a"))a.setAttribute("aria-current",a.dataset.t===h?"page":"false");
- if(h==="lookup")renderResults();
- if(h==="origin")renderOrigin();
- if(h==="documents")renderDocs();
- if(h==="data")renderData();
- if(h==="products")renderProducts();
+const VIEWS=["products","origin","documents","data"];
+function route(scroll){
+ const h=location.hash.slice(1);
+ let view="home";
+ if(/^hs-\d{6}$/.test(h)&&byH[h.slice(3)]){
+  S.sel=h.slice(3);store.set("sel",S.sel);view="lookup";S.miss="";
+  if(S.q.trim()&&!search(S.q).some(i=>i.h===S.sel))S.q="";
+  if(!S.q.trim()&&!S.keep)$("#q").value="";
+  S.keep=false;
+ }else if(VIEWS.includes(h))view=h;
+ S.view=view;
+ document.body.classList.toggle("home",view==="home");
+ for(const v of ["lookup",...VIEWS])$("#v-"+v).hidden=v!==(view==="home"?"lookup":view);
+ for(const a of document.querySelectorAll("nav a"))a.setAttribute("aria-current",a.dataset.t===view?"page":"false");
+ $('nav a[data-t="lookup"]').href=S.sel?"#hs-"+S.sel:"#";
+ if(view==="home"||view==="lookup")renderLookup();
+ if(view==="products")renderProducts();
+ if(view==="origin")renderOrigin();
+ if(view==="documents")renderDocs();
+ if(view==="data")renderData();
+ if(scroll===true)window.scrollTo(0,0);
 }
 function setDir(d){
  S.dir=d;store.set("dir",d);
@@ -1118,16 +1168,40 @@ function setDir(d){
  route();
 }
 for(const b of document.querySelectorAll(".dir button"))b.onclick=()=>setDir(b.dataset.dir);
-const runQ=v=>{S.q=v;store.set("q",S.q);pickNational(v);const r=search(v);const d8=v.replace(/[\s.\-]/g,"");if(/^\d{7,8}$/.test(d8)&&r[0]){S.sel=r[0].h;store.set("sel",S.sel)}};
-$("#sform").onsubmit=ev=>{ev.preventDefault();runQ($("#q").value);$("#aiout").innerHTML="";if(location.hash.slice(1)!=="lookup"&&location.hash)location.hash="lookup";else renderResults()};
-$("#q").oninput=()=>{runQ($("#q").value);renderResults()};
-$("#aibtn").onclick=()=>{if(location.hash&&location.hash!=="#lookup")location.hash="lookup";aiClassify()};
+const SG=$("#sugg");
+function openH(h){S.sel=h;store.set("sel",h);S.miss="";SG.hidden=true;if(location.hash==="#hs-"+h)route(true);else location.hash="hs-"+h}
+const runQ=v=>{S.q=v;pickNational(v);const r=search(v);const d8=v.replace(/[\s.\-]/g,"");if(/^\d{7,8}$/.test(d8)&&r[0]){S.sel=r[0].h;store.set("sel",S.sel)}};
+function doSearch(v){
+ v=v.trim();SG.hidden=true;$("#aiout").innerHTML="";
+ if(!v){$("#q").focus();return}
+ runQ(v);
+ const r=search(v);
+ if(!r.length){S.miss=v;S.q="";if(location.hash&&location.hash!=="#")location.hash="";else route();return}
+ openH(/^\d{7,8}$/.test(v.replace(/[\s.\-]/g,""))?S.sel:r[0].h);
+}
+function suggest(){
+ const q=$("#q").value.trim();
+ if(q.length<2){SG.hidden=true;return}
+ const r=search(q).slice(0,7),p=party(S.dir);
+ if(!r.length){SG.hidden=true;return}
+ SG.innerHTML=r.map(i=>`<button type="button" role="option" data-h="${i.h}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumShort(i,p))}</span></span></button>`).join("");
+ SG.hidden=false;
+}
+$("#sform").onsubmit=ev=>{ev.preventDefault();doSearch($("#q").value)};
+$("#q").oninput=suggest;
+$("#q").onfocus=suggest;
+$("#q").onkeydown=ev=>{if(ev.key==="ArrowDown"&&!SG.hidden){ev.preventDefault();SG.querySelector("button").focus()}else if(ev.key==="Escape")SG.hidden=true};
+SG.onkeydown=ev=>{const bs=[...SG.querySelectorAll("button")],i=bs.indexOf(document.activeElement);if(ev.key==="ArrowDown"){ev.preventDefault();(bs[i+1]||bs[i]).focus()}else if(ev.key==="ArrowUp"){ev.preventDefault();i<=0?$("#q").focus():bs[i-1].focus()}else if(ev.key==="Escape"){SG.hidden=true;$("#q").focus()}};
+SG.onclick=ev=>{const b=ev.target.closest("button[data-h]");if(!b)return;S.q=$("#q").value;openH(b.dataset.h)};
+document.addEventListener("click",ev=>{if(!ev.target.closest(".qbox"))SG.hidden=true});
+$("#aibtn").onclick=()=>{SG.hidden=true;if(S.view!=="home"&&S.view!=="lookup"){if(S.sel)location.hash="hs-"+S.sel;else location.hash=""}aiClassify()};
+$("#brand").onclick=ev=>{ev.preventDefault();S.q="";S.miss="";$("#q").value="";$("#aiout").innerHTML="";SG.hidden=true;if(location.hash&&location.hash!=="#")location.hash="";else route(true)};
 const EX=[["Urea","OI"],["LLDPE film grade","OI"],["0804.10.10","OI"],["Basmati rice","IO"],["Aluminium profiles","IO"],["Ceramic tiles","IO"]];
-$("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button" data-ex="${esc(t)}" data-d="${d}">${esc(t)}</button>`).join("")+`<a href="#products">Browse all ${ITEMS.length} products</a>`);
-$("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;runQ(b.dataset.ex);const r=search(S.q);if(r[0]){S.sel=r[0].h;store.set("sel",S.sel)}$("#aiout").innerHTML="";if(location.hash&&location.hash!=="#lookup")location.hash="lookup";setDir(b.dataset.d)};
-document.addEventListener("click",ev=>{const b=ev.target.closest("[data-h]");if(b&&(b.closest("#results")||b.closest("#aiout"))){S.sel=b.dataset.h;store.set("sel",S.sel);for(const x of document.querySelectorAll("#results button"))x.setAttribute("aria-current",x.dataset.h===S.sel);renderDetail();if(window.innerWidth<860)$("#detail").scrollIntoView({behavior:"smooth",block:"start"})}});
-window.addEventListener("hashchange",route);
-$("#q").value=S.q;
+$("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button" data-ex="${esc(t)}" data-d="${d}">${esc(t)}</button>`).join(""));
+$("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
+document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
+window.addEventListener("hashchange",()=>route(true));
+
 setDir(S.dir);
 initAI();
 }
