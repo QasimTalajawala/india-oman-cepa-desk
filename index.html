@@ -29,7 +29,9 @@
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1 0 auto}
-body::before{content:"";display:block;height:4px;flex:none;background:var(--accf);transition:background-color .3s ease}
+/* top bar: the selected exporter's flag. India: saffron, white with the navy chakra, green. Oman: red hoist band, then white, red, green */
+body::before{content:"";display:block;height:12px;flex:none;background:radial-gradient(circle at 50% 50%,#000080 0 2px,transparent 2.5px),linear-gradient(#ff9933 0 33.34%,#ffffff 33.34% 66.67%,#138808 66.67%)}
+:root[data-dir=OI] body::before{background:linear-gradient(90deg,#db161b 0 120px,transparent 120px),linear-gradient(#ffffff 0 33.34%,#db161b 33.34% 66.67%,#008000 66.67%)}
 .mark{width:1.15em;height:.92em;vertical-align:-.06em;margin-right:.3em;color:var(--accf)}
 :root[data-dir=IO] .mark{transform:scaleX(-1)}
 body.home .mark{display:none}
