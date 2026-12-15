@@ -13,7 +13,7 @@
 --bg:light-dark(#ffffff,#0c1412);--ink:light-dark(#14161a,#e6ece8);--mute:light-dark(#5b6168,#9cada5);
 --line:light-dark(#dde0de,#24322c);--rule:light-dark(#14161a,#c8d3cd);--panel:light-dark(#f4f6f4,#121d19);
 --teal:light-dark(#1d5b46,#86c9a6);--tealbg:light-dark(#eaf2ed,#12261d);--tealsoft:light-dark(#a8c9b7,#2f5a46);
---saf:light-dark(#c7812c,#e0a75a);--omr:light-dark(#a63a33,#e08a80);
+--saf:#ff9933;--omr:#db161b;--fgreen:#138808;
 --amber:light-dark(#93601b,#e3b660);--ambg:light-dark(#fbf4e6,#2a2314);
 --red:light-dark(#a63a33,#ff9a90);--redbg:light-dark(#fbeceb,#3a1a1c);--blue:light-dark(#3b5a8c,#a3bce8);
 --base:light-dark(#c6cac7,#3a4842);--onteal:light-dark(#ffffff,#0c1412);
@@ -21,16 +21,16 @@
 --land:light-dark(#d9e7da,#1b2e24);--palm:light-dark(#5a8a6e,#3f6c53);--sea1:light-dark(#e8f1ec,#111d19);--sea2:light-dark(#d3e5dc,#0e1915);
 --wave:light-dark(#ffffff,#22362e);--sun:light-dark(#e9b46c,#7d6236);--hull:light-dark(#6e5236,#6b5a46);--hulll:light-dark(#a98863,#8a765e);
 --sail:light-dark(#fbf6ec,#a9a293);--sailsh:light-dark(#e6dbc6,#8b8475);--refl:light-dark(#bcd6ca,#18281f);
---dirc:light-dark(#a85a17,#e3a35e);
+--dirc:#ff9933;--ondirc:#14161a;
 --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-:root[data-dir=OI]{--dirc:light-dark(#a8322e,#e8908a)}
+:root[data-dir=OI]{--dirc:#db161b;--ondirc:#ffffff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1 0 auto}
-body::before{content:"";display:block;height:4px;flex:none;background:linear-gradient(90deg,var(--omr) 0 20%,var(--teal) 20% 40%,var(--saf) 40%)}
-:root[data-dir=OI] body::before{background:linear-gradient(90deg,var(--omr) 0 60%,var(--teal) 60% 80%,var(--saf) 80%)}
+body::before{content:"";display:block;height:4px;flex:none;background:linear-gradient(90deg,var(--omr) 0 20%,var(--fgreen) 20% 40%,var(--saf) 40%)}
+:root[data-dir=OI] body::before{background:linear-gradient(90deg,var(--omr) 0 60%,var(--fgreen) 60% 80%,var(--saf) 80%)}
 .mark{width:1.15em;height:.92em;vertical-align:-.06em;margin-right:.3em;color:var(--dirc)}
 :root[data-dir=IO] .mark{transform:scaleX(-1)}
 body.home .mark{display:none}
@@ -59,7 +59,7 @@ header{position:relative;z-index:10;border-bottom:2px solid var(--rule)}
 .dir{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .dir button{flex:1 1 0;min-height:52px;border:0;background:var(--bg);color:var(--ink);padding:6px 18px;font-weight:600;text-align:left;line-height:1.25;white-space:nowrap}
 .dir button+button{border-left:1px solid var(--rule)}
-.dir button[aria-pressed=true]{background:var(--dirc);color:var(--onteal)}
+.dir button[aria-pressed=true]{background:var(--dirc);color:var(--ondirc)}
 .dir small{display:block;font-weight:400;font-size:13px;opacity:.8}
 .search{display:flex;gap:8px;flex-wrap:wrap}
 .qbox{position:relative;flex:1 1 200px}
@@ -75,7 +75,7 @@ header{position:relative;z-index:10;border-bottom:2px solid var(--rule)}
 .btn:hover{background:var(--panel)}
 .btn.pri{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
 .search .btn{min-height:52px}
-.search .btn.pri{background:var(--dirc);border-color:var(--dirc)}
+.search .btn.pri{background:var(--dirc);border-color:var(--dirc);color:var(--ondirc)}
 .dir button,.search .btn.pri{transition:background-color .3s ease}
 .dhow{transform-box:fill-box;transform-origin:center;transition:transform .7s ease}
 :root[data-dir=IO] .dhow{transform:scaleX(-1)}
