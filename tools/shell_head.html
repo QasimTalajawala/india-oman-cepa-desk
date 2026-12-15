@@ -29,9 +29,8 @@
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1 0 auto}
-/* top bar: the selected exporter's flag. India: saffron, white with the navy chakra, green. Oman: red hoist band, then white, red, green */
-body::before{content:"";display:block;height:12px;flex:none;background:radial-gradient(circle at 50% 50%,#000080 0 2px,transparent 2.5px),linear-gradient(#ff9933 0 33.34%,#ffffff 33.34% 66.67%,#138808 66.67%)}
-:root[data-dir=OI] body::before{background:linear-gradient(90deg,#db161b 0 120px,transparent 120px),linear-gradient(#ffffff 0 33.34%,#db161b 33.34% 66.67%,#008000 66.67%)}
+.flag{display:inline-block;width:1.1em;height:.74em;border-radius:1.5px;box-shadow:0 0 0 1px var(--line);vertical-align:-.04em;flex:none}
+.flag+.flag,.fl2 .flag{margin-left:.15em}
 .mark{width:1.15em;height:.92em;vertical-align:-.06em;margin-right:.3em;color:var(--accf)}
 :root[data-dir=IO] .mark{transform:scaleX(-1)}
 body.home .mark{display:none}
@@ -78,6 +77,7 @@ header{position:relative;z-index:10;border-bottom:2px solid var(--rule)}
 .search .btn{min-height:52px}
 .search .btn.pri{background:var(--accf);border-color:var(--accf);color:var(--ondirc)}
 .dir button,.search .btn.pri{transition:background-color .3s ease}
+.mf-in{display:none}:root[data-dir=IO] .mf-in{display:inline}:root[data-dir=IO] .mf-om{display:none}
 .dhow{transform-box:fill-box;transform-origin:center;transition:transform .7s ease}
 :root[data-dir=IO] .dhow{transform:scaleX(-1)}
 .chips{display:flex;gap:6px 18px;margin-top:16px;font-size:15px;align-items:baseline;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
@@ -302,8 +302,8 @@ ol.srcs li{margin:6px 0;font-size:15px}
   </div>
   <div class="ask">
     <div class="dir" role="group" aria-label="Direction of trade">
-      <button id="d-IO" data-dir="IO" aria-pressed="true">India → Oman<small>Omani import duty</small></button>
-      <button id="d-OI" data-dir="OI" aria-pressed="false">Oman → India<small>Indian import duty</small></button>
+      <button id="d-IO" data-dir="IO" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="15" cy="10" r=".7" fill="#000080"/></svg> India → <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#db161b"/><rect x="7.5" width="22.5" height="6.67" fill="#fff"/><rect x="7.5" y="13.33" width="22.5" height="6.67" fill="#008000"/></svg> Oman<small>Omani import duty</small></button>
+      <button id="d-OI" data-dir="OI" aria-pressed="false"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#db161b"/><rect x="7.5" width="22.5" height="6.67" fill="#fff"/><rect x="7.5" y="13.33" width="22.5" height="6.67" fill="#008000"/></svg> Oman → <svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="15" cy="10" r=".7" fill="#000080"/></svg> India<small>Indian import duty</small></button>
     </div>
     <form class="search" id="sform" role="search">
       <div class="qbox">
@@ -372,6 +372,9 @@ ol.srcs li{margin:6px 0;font-size:15px}
  <path d="M70 178 h64 M210 200 h44 M330 186 h90 M470 216 h56 M870 206 h60 M1140 182 h74 M1250 212 h90 M560 226 h40" style="stroke:var(--wave);stroke-width:2;stroke-linecap:round;opacity:.8"/>
  <g class="dhow">
  <ellipse cx="712" cy="194" rx="118" ry="7" style="fill:var(--refl)"/>
+ <path d="M698 74 L698 46" style="stroke:var(--hull);stroke-width:2;stroke-linecap:round"/>
+ <g class="mf mf-om"><rect x="676" y="46" width="22" height="13" fill="#db161b"/><rect x="676" y="46" width="16.5" height="4.33" fill="#fff"/><rect x="676" y="54.67" width="16.5" height="4.34" fill="#008000"/></g>
+ <g class="mf mf-in"><rect x="676" y="46" width="22" height="4.33" fill="#ff9933"/><rect x="676" y="50.33" width="22" height="4.34" fill="#fff"/><rect x="676" y="54.67" width="22" height="4.33" fill="#138808"/><circle cx="687" cy="52.5" r="1.4" fill="none" stroke="#000080" stroke-width=".5"/></g>
  <path d="M700 172 L698 72" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
  <path d="M624 40 L774 118 C742 130 702 142 668 150 C652 112 638 76 624 40Z" style="fill:var(--sail)"/>
  <path d="M624 40 C636 78 650 114 668 150 C678 148 686 146 694 144 C672 112 650 78 624 40Z" style="fill:var(--sailsh)"/>

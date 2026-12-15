@@ -280,7 +280,9 @@ const pct=v=>v==null?"—":(Math.round(v*100)/100)+"%";
 const badge=s=>`<span class="badge b-${s}" title="${esc(ST[s].d)}">${esc(ST[s].l)}</span>`;
 const srcl=ids=>(ids||[]).map(id=>SRC[id]?`<a href="${esc(SRC[id].u)}" target="_blank" rel="noopener">${esc(SRC[id].t.split(":")[0])}</a>`:"").join(" · ");
 const store={get(k,d){try{const v=localStorage.getItem("cepa."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("cepa."+k,JSON.stringify(v))}catch(e){}}};
+const FLAG={India:'<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="15" cy="10" r=".7" fill="#000080"/></svg>',Oman:'<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#db161b"/><rect x="7.5" width="22.5" height="6.67" fill="#fff"/><rect x="7.5" y="13.33" width="22.5" height="6.67" fill="#008000"/></svg>'};
 const flowTxt={IO:"Main flow: India → Oman",OI:"Main flow: Oman → India",B:"Traded both ways"};
+const flowHtml={IO:`Main flow: ${FLAG.India} India → ${FLAG.Oman} Oman`,OI:`Main flow: ${FLAG.Oman} Oman → ${FLAG.India} India`,B:`Traded both ways ${FLAG.India}${FLAG.Oman}`};
 const party=d=>d==="IO"?{exp:"India",imp:"Oman",sch:"Oman's schedule, Annex 2B",t:"om",src:"a2b",yr:"Oman's year-by-year schedule"}:{exp:"Oman",imp:"India",sch:"India's schedule, Annex 2A",t:"in",src:"a2a",yr:"Notification 20/2026-Customs"};
 function groups(L){
  const g=new Map();
@@ -408,7 +410,7 @@ function answerHtml(it){
  ].filter(Boolean);
  return `<div class="answer">
   <div>
-   <p class="lab">Import duty in ${p.imp} on goods of ${p.exp==="India"?"Indian":"Omani"} origin</p>
+   <p class="lab">${FLAG[p.imp]} Import duty in ${p.imp} on goods of ${p.exp==="India"?"Indian":"Omani"} origin</p>
    ${heroHtml(l)}
    <p class="treat">${esc(catText(l))}</p>
    ${pathHtml(l,p)}
@@ -468,7 +470,7 @@ function renderDetail(){
  const p=party(S.dir);
  const mism=it.f!=="B"&&it.f!==S.dir;
  $("#detail").innerHTML=`<article>
-  <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · Chapter ${String(it.ch).padStart(2,"0")} · ${esc(flowTxt[it.f])}</p>
+  <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · Chapter ${String(it.ch).padStart(2,"0")} · ${flowHtml[it.f]}</p>
   <h2 class="title">${esc(it.d)}</h2>
   <p class="trade">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""} ${srcl(["ts"])}</p>
   ${mism?`<p class="callout">Showing ${p.exp} → ${p.imp}. Most trade in this product runs the other way: switch direction above to see that side.</p>`:""}
@@ -710,7 +712,7 @@ const DOCS={
 let checks=store.get("docs2",{});
 function renderDocs(){
  const order=S.dir==="OI"?["OI","IO"]:["IO","OI"];
- $("#docs").innerHTML=order.map(k=>`<div><h3>${esc(DOCS[k].t)}</h3><ol class="steps">${DOCS[k].s.map((s,i)=>{const id=k+i;return `<li><input type="checkbox" id="c-${id}" data-c="${id}" ${checks[id]?"checked":""} aria-label="${esc(s[1])} done"><div><span class="who">${esc(s[0])}</span><b>${esc(s[1])}</b><span>${esc(s[2])}</span> ${badge(s[3])}${s[4].length?`<div class="src">${srcl(s[4])}</div>`:""}</div></li>`}).join("")}</ol></div>`).join("");
+ $("#docs").innerHTML=order.map(k=>`<div><h3>${esc(DOCS[k].t).replace(/^(India|Oman) → (India|Oman)/,(m,x,y)=>`${FLAG[x]} ${x} → ${FLAG[y]} ${y}`)}</h3><ol class="steps">${DOCS[k].s.map((s,i)=>{const id=k+i;return `<li><input type="checkbox" id="c-${id}" data-c="${id}" ${checks[id]?"checked":""} aria-label="${esc(s[1])} done"><div><span class="who">${esc(s[0])}</span><b>${esc(s[1])}</b><span>${esc(s[2])}</span> ${badge(s[3])}${s[4].length?`<div class="src">${srcl(s[4])}</div>`:""}</div></li>`}).join("")}</ol></div>`).join("");
 }
 $("#docs").addEventListener("change",ev=>{const c=ev.target.dataset.c;if(c){checks[c]=ev.target.checked;store.set("docs2",checks)}});
 $("#copydocs").onclick=()=>copy(["IO","OI"].map(k=>DOCS[k].t+"\n"+DOCS[k].s.map((s,i)=>`${checks[k+i]?"[x]":"[ ]"} ${s[1]} (${s[0]}): ${s[2]}`).join("\n")).join("\n\n"),"#copydocsmsg");
@@ -798,7 +800,7 @@ function renderProducts(){
   <input id="pfind" type="search" placeholder="Filter by HS or word" value="${esc(fs)}" aria-label="Filter products">
   <span class="meta" style="align-self:center">${L.length} shown</span>
  </div>
- <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>FY ${FY}, US$ m: India → Oman · Oman → India</th><th>Oman: base → CEPA</th><th>India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
+ <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>FY ${FY}, US$ m: India → Oman · Oman → India</th><th>${FLAG.Oman} Oman: base → CEPA</th><th>${FLAG.India} India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
  ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td>${esc(i.d)}</td><td>${num(t[0])} · ${num(t[2])}</td><td>${esc(sumTxt(i.om))}</td><td>${esc(sumTxt(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
  </tbody></table></div>
  <p class="src">Sources: ${srcl(["ts","a2a","a2b","a3b"])}</p>`;
