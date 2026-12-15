@@ -830,7 +830,7 @@ function route(scroll){
  if(scroll===true)window.scrollTo(0,0);
 }
 function setDir(d){
- S.dir=d;store.set("dir",d);
+ S.dir=d;store.set("dir",d);document.documentElement.dataset.dir=d;
  for(const b of document.querySelectorAll(".dir button"))b.setAttribute("aria-pressed",b.dataset.dir===d);
  route();
 }
@@ -865,7 +865,7 @@ $("#aibtn").onclick=()=>{SG.hidden=true;if(S.view!=="home"&&S.view!=="lookup"){i
 $("#brand").onclick=ev=>{ev.preventDefault();S.q="";S.miss="";$("#q").value="";$("#aiout").innerHTML="";SG.hidden=true;if(location.hash&&location.hash!=="#")location.hash="";else route(true)};
 const EX=[["Urea","OI"],["LLDPE film grade","OI"],["0804.10.10","OI"],["Basmati rice","IO"],["Aluminium profiles","IO"],["Ceramic tiles","IO"]];
 $("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button" data-ex="${esc(t)}" data-d="${d}">${esc(t)}</button>`).join(""));
-$("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
+$("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);document.documentElement.dataset.dir=S.dir;for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
 document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
 window.addEventListener("hashchange",()=>route(true));
 

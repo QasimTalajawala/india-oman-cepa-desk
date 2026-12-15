@@ -21,14 +21,18 @@
 --land:light-dark(#d9e7da,#1b2e24);--palm:light-dark(#5a8a6e,#3f6c53);--sea1:light-dark(#e8f1ec,#111d19);--sea2:light-dark(#d3e5dc,#0e1915);
 --wave:light-dark(#ffffff,#22362e);--sun:light-dark(#e9b46c,#7d6236);--hull:light-dark(#6e5236,#6b5a46);--hulll:light-dark(#a98863,#8a765e);
 --sail:light-dark(#fbf6ec,#a9a293);--sailsh:light-dark(#e6dbc6,#8b8475);--refl:light-dark(#bcd6ca,#18281f);
+--dirc:light-dark(#a85a17,#e3a35e);
 --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-dir=OI]{--dirc:light-dark(#a8322e,#e8908a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1 0 auto}
-body::before{content:"";display:block;height:4px;flex:none;background:linear-gradient(90deg,var(--saf) 0 33.33%,var(--teal) 33.33% 66.66%,var(--omr) 66.66%)}
-.mark{width:1.15em;height:.92em;vertical-align:-.06em;margin-right:.3em;color:var(--teal)}
+body::before{content:"";display:block;height:4px;flex:none;background:linear-gradient(90deg,var(--omr) 0 20%,var(--teal) 20% 40%,var(--saf) 40%)}
+:root[data-dir=OI] body::before{background:linear-gradient(90deg,var(--omr) 0 60%,var(--teal) 60% 80%,var(--saf) 80%)}
+.mark{width:1.15em;height:.92em;vertical-align:-.06em;margin-right:.3em;color:var(--dirc)}
+:root[data-dir=IO] .mark{transform:scaleX(-1)}
 body.home .mark{display:none}
 .scene{display:none;flex:none;line-height:0}
 .scene svg{display:block;width:100%;height:clamp(130px,min(19vw,25vh),250px)}
@@ -55,7 +59,7 @@ header{position:relative;z-index:10;border-bottom:2px solid var(--rule)}
 .dir{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .dir button{flex:1 1 0;min-height:52px;border:0;background:var(--bg);color:var(--ink);padding:6px 18px;font-weight:600;text-align:left;line-height:1.25;white-space:nowrap}
 .dir button+button{border-left:1px solid var(--rule)}
-.dir button[aria-pressed=true]{background:var(--teal);color:var(--onteal)}
+.dir button[aria-pressed=true]{background:var(--dirc);color:var(--onteal)}
 .dir small{display:block;font-weight:400;font-size:13px;opacity:.8}
 .search{display:flex;gap:8px;flex-wrap:wrap}
 .qbox{position:relative;flex:1 1 200px}
@@ -71,6 +75,10 @@ header{position:relative;z-index:10;border-bottom:2px solid var(--rule)}
 .btn:hover{background:var(--panel)}
 .btn.pri{background:var(--teal);border-color:var(--teal);color:var(--onteal)}
 .search .btn{min-height:52px}
+.search .btn.pri{background:var(--dirc);border-color:var(--dirc)}
+.dir button,.search .btn.pri{transition:background-color .3s ease}
+.dhow{transform-box:fill-box;transform-origin:center;transition:transform .7s ease}
+:root[data-dir=IO] .dhow{transform:scaleX(-1)}
 .chips{display:flex;gap:6px 18px;margin-top:16px;font-size:15px;align-items:baseline;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
 .chips>*{flex:none}
 .chips span{color:var(--mute)}
@@ -361,6 +369,7 @@ ol.srcs li{margin:6px 0;font-size:15px}
  <rect x="0" y="152" width="1440" height="88" fill="url(#sea)"/>
  <path d="M984 164 h52 M994 174 h32 M1002 184 h16" style="stroke:var(--sun);stroke-width:2.5;stroke-linecap:round;opacity:.55"/>
  <path d="M70 178 h64 M210 200 h44 M330 186 h90 M470 216 h56 M870 206 h60 M1140 182 h74 M1250 212 h90 M560 226 h40" style="stroke:var(--wave);stroke-width:2;stroke-linecap:round;opacity:.8"/>
+ <g class="dhow">
  <ellipse cx="712" cy="194" rx="118" ry="7" style="fill:var(--refl)"/>
  <path d="M700 172 L698 72" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
  <path d="M624 40 L774 118 C742 130 702 142 668 150 C652 112 638 76 624 40Z" style="fill:var(--sail)"/>
@@ -369,6 +378,7 @@ ol.srcs li{margin:6px 0;font-size:15px}
  <path d="M596 154 L604 160 C640 188 744 192 792 178 L822 150 C772 166 662 170 596 154Z" style="fill:var(--hull)"/>
  <path d="M596 154 C662 170 772 166 822 150" style="fill:none;stroke:var(--hulll);stroke-width:2.5;stroke-linecap:round"/>
  <path d="M596 154 L590 146" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
+ </g>
 </svg></div>
 
 
@@ -1205,7 +1215,7 @@ function route(scroll){
  if(scroll===true)window.scrollTo(0,0);
 }
 function setDir(d){
- S.dir=d;store.set("dir",d);
+ S.dir=d;store.set("dir",d);document.documentElement.dataset.dir=d;
  for(const b of document.querySelectorAll(".dir button"))b.setAttribute("aria-pressed",b.dataset.dir===d);
  route();
 }
@@ -1240,7 +1250,7 @@ $("#aibtn").onclick=()=>{SG.hidden=true;if(S.view!=="home"&&S.view!=="lookup"){i
 $("#brand").onclick=ev=>{ev.preventDefault();S.q="";S.miss="";$("#q").value="";$("#aiout").innerHTML="";SG.hidden=true;if(location.hash&&location.hash!=="#")location.hash="";else route(true)};
 const EX=[["Urea","OI"],["LLDPE film grade","OI"],["0804.10.10","OI"],["Basmati rice","IO"],["Aluminium profiles","IO"],["Ceramic tiles","IO"]];
 $("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button" data-ex="${esc(t)}" data-d="${d}">${esc(t)}</button>`).join(""));
-$("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
+$("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);document.documentElement.dataset.dir=S.dir;for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
 document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
 window.addEventListener("hashchange",()=>route(true));
 
