@@ -5,8 +5,9 @@ Data pipeline (re-run when the schedules change):
   2. pdftotext -layout each annex to 2A.txt / 2B.txt (used only to find pages).
   3. python3 -I tools/extract.py <src_dir> data/hs6.txt <rows.json>   (pdfplumber table extraction)
   4. Convert rows.json to data/sched.json (see make_sched below), then run this script.
-  5. Trade figures: python3 -I tools/tradestat.py <dir> 2024, then
-     python3 -I tools/trade.py <dir> 2024 data/hs6.txt data/trade.json
+  5. Trade figures: python3 -I tools/tradestat.py <dir> 2025, then
+     python3 -I tools/trade.py <dir> 2025 data/hs6.txt data/trade.json
+  6. ICAI's top-100 list: python3 -I tools/icai.py <list.xls> data/icai_top100.json
 
 usage: python3 -I tools/build.py   (from the project root)
 """
@@ -52,16 +53,19 @@ if __name__ == '__main__':
     app = (root / 'tools' / 'app.js').read_text()
     sched = (root / 'data' / 'sched.json').read_text()
     trade = (root / 'data' / 'trade.json').read_text()
+    icai = (root / 'data' / 'icai_top100.json').read_text()
     hs = [l.strip() for l in open(root / 'data' / 'hs6.txt') if l.strip()]
     data = json.loads(sched)
     missing = [h for h in hs if h not in data or not data[h]['in'] or not data[h]['om']]
     assert not missing, missing
     tr = json.loads(trade)['rows']
     assert all(h in tr for h in hs), [h for h in hs if h not in tr]
+    lost = [r[1] for r in json.loads(icai)['rows'] if r[1][:6] not in hs]
+    assert not lost, ('ICAI top-100 lines outside the sample', lost)
     # keep </script> out of the embedded JSON
     sched = sched.replace('</', '<\\/')
-    assert app.count('__SCHED__') == 1 and app.count('__TRADE__') == 1
-    app = app.replace('__SCHED__', sched).replace('__TRADE__', trade.replace('</', '<\\/'))
+    assert app.count('__SCHED__') == 1 and app.count('__TRADE__') == 1 and app.count('__ICAI__') == 1
+    app = app.replace('__SCHED__', sched).replace('__TRADE__', trade.replace('</', '<\\/')).replace('__ICAI__', icai.replace('</', '<\\/'))
     page = head + '<script>\n' + app + '\n</script>\n</body>\n</html>\n'
     (root / 'index.html').write_text(page)
     print('index.html', len(page), 'bytes;', len(hs), 'products')

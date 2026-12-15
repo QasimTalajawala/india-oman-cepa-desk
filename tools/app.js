@@ -15,8 +15,8 @@ const SRC={
  knn:{t:"KNN India: CEPA takes effect 1 June; Oman zero duty on 98.08% of lines (99.38% of India's exports); India liberalises 77.79% of lines (94.81% of imports from Oman)",u:"https://knnindia.co.in/news/newsdetails/global/indiaoman-cepa-takes-effect-june-1-nearly-all-exports-get-duty-free-access"},
  adda:{t:"Adda247: India notifies TRQ allocation procedure under India–Oman CEPA (DGFT, July 2026)",u:"https://currentaffairs.adda247.com/india-notifies-trq-allocation-procedure-under-india-oman-cepa/"},
  ib:{t:"India Briefing: India–Oman CEPA goes live (certificates of origin through DGFT's eCoO platform, Trade Notice 06/2026-27)",u:"https://www.india-briefing.com/news/india-oman-cepa-2026-tariff-benefits-trade-opportunities-45308.html"},
- ts:{t:"DGCI&S export-import data bank (tradestat.commerce.gov.in): India's exports to and imports from Oman by HS six-digit line, FY 2024–25, US$ million",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
- pib:{t:"PIB press release: India–Oman bilateral trade US$10.61 bn in FY 2024–25",u:"https://www.pib.gov.in/PressReleasePage.aspx?PRID=2213203"},
+ ts:{t:"DGCI&S export-import data bank (tradestat.commerce.gov.in): India's exports to and imports from Oman by HS six-digit line, FY 2025–26, US$ million",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
+ icai:{t:"ICAI Muscat Chapter: India's Export of Top 100 items to Oman (eight-digit lines, FY 2025–26, from DGCI&S), shared with hackathon participants",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
  moc:{t:"Department of Commerce: India–Oman CEPA page (all chapters and annexes)",u:"https://www.commerce.gov.in/?p=21780"}
 };
 const ST={
@@ -30,6 +30,10 @@ const ST={
 const SCHED=__SCHED__;
 /* DGCI&S FY trade by HS6: [export US$ m, rank, import US$ m, rank]; ranks among all lines with trade in that year */
 const TRADE=__TRADE__;
+/* ICAI Muscat Chapter's list: India's top 100 exports to Oman (eight-digit), FY 2025-26: [rank, hs8, commodity, value 2024-25, value 2025-26] */
+const ICAI=__ICAI__;
+const ICAI_BY={};for(const r of ICAI.rows)(ICAI_BY[r[1].slice(0,6)]=ICAI_BY[r[1].slice(0,6)]||[]).push(r);
+const icaiRanks=h=>(ICAI_BY[h]||[]).map(r=>"#"+r[0]).join(", ");
 
 /* ---------- product sample: [hs6, description, keywords, main flow, trade note] ---------- */
 const RAW=[
@@ -132,7 +136,65 @@ const RAW=[
  ["390769","Polyethylene terephthalate (PET), other (viscosity number below 78 ml/g)","pet resin chips flake polyester polyethylene terephthalate fibre grade film grade","IO"],
  ["847490","Parts of machinery for sorting, screening, crushing or mixing minerals (heading 8474)","crusher parts crushing screening mixer parts mining machinery quarry spares","IO"],
  ["270799","Other oils and products of coal-tar distillation (other than creosote oils)","coal tar oil distillate aromatic oil carbon black feedstock","OI"],
- ["271119","Other liquefied petroleum gases and gaseous hydrocarbons (incl. LPG mixtures)","lpg liquefied petroleum gas mixture cooking gas autogas","OI"]
+ ["271119","Other liquefied petroleum gases and gaseous hydrocarbons (incl. LPG mixtures)","lpg liquefied petroleum gas mixture cooking gas autogas","OI"],
+ /* ICAI Muscat Chapter: India's top 100 exports to Oman, FY 2025-26 (the six-digit codes not already above) */
+ ["890120","Tankers","tanker tankers ship vessel oil tanker chemical tanker","IO"],
+ ["292142","Aniline derivatives and their salts","aniline derivatives chloroaniline nitroaniline amino sulphonic dye intermediate","IO"],
+ ["860290","Rail locomotives other than diesel-electric, and locomotive tenders","locomotive locomotives tender railway engine rail","IO"],
+ ["854620","Electrical insulators of ceramics (porcelain)","insulator insulators porcelain disc string ceramic electrical","IO"],
+ ["890400","Tugs and pusher craft","tug tugs tugboat pusher craft harbour","IO"],
+ ["730300","Tubes, pipes and hollow profiles of cast iron","spun pipe cast iron pipe ductile iron di pipe soil pipe rain water pipe","IO"],
+ ["730890","Other structures and parts of structures of iron or steel","steel structure structures fabricated structural steel girders beams prefabricated","IO"],
+ ["200410","Potatoes, prepared or preserved, frozen (incl. French fries)","frozen potatoes french fries fries potato prepared","IO"],
+ ["890590","Floating docks and other special vessels (heading 8905, other)","floating dock vessel barge fire float light vessel","IO"],
+ ["790111","Unwrought zinc, not alloyed, 99.99% or more zinc","zinc ingot unwrought special high grade shg","IO"],
+ ["392690","Other articles of plastics","plastic articles plastic products moulded","IO"],
+ ["720838","Hot-rolled flat steel in coils, 600 mm or wider, 3 mm to under 4.75 mm","hot rolled coil hr coil steel strip sheet plates","IO"],
+ ["560811","Made-up fishing nets of man-made textile materials","fishing net nets nylon","IO"],
+ ["270810","Pitch obtained from coal tar","pitch coal tar pitch binder","IO"],
+ ["290250","Styrene","styrene monomer","IO"],
+ ["853710","Electrical control and distribution boards, 1,000 V or less","control panel switchboard distribution board electrical panel","IO"],
+ ["842959","Other mechanical shovels, excavators and shovel loaders","excavator backhoe loader shovel earthmoving","IO"],
+ ["210390","Sauces, mixed condiments and mixed seasonings (other)","sauce condiments seasoning masala curry paste chutney mayonnaise","IO"],
+ ["720837","Hot-rolled flat steel in coils, 600 mm or wider, 4.75 mm to 10 mm","hot rolled coil hr coil steel strip sheet plates","IO"],
+ ["850710","Lead-acid batteries for starting piston engines (vehicle batteries)","battery batteries car battery automotive lead acid","IO"],
+ ["630532","Flexible intermediate bulk containers (FIBC, jumbo bags) of man-made textiles","fibc jumbo bag bulk bag big bag woven sack","IO"],
+ ["151219","Sunflower-seed or safflower oil, refined (other than crude)","sunflower oil edible oil cooking oil safflower","IO"],
+ ["842952","Excavators with a 360° revolving superstructure","excavator hydraulic excavator 360 earthmoving","IO"],
+ ["850720","Other lead-acid batteries","battery batteries inverter battery ups industrial lead acid","IO"],
+ ["690722","Ceramic flags and tiles, water absorption over 0.5% but not over 10%","ceramic tiles floor tiles wall tiles","IO"],
+ ["230400","Soya-bean oil-cake and meal","soybean soyabean meal soya meal oilcake deoiled cake animal feed","IO"],
+ ["480524","Testliner (recycled liner board), 150 g/m² or less","testliner kraft liner paper board recycled packaging","IO"],
+ ["842121","Machinery for filtering or purifying water","water filter purifier ion exchange ro plant water treatment","IO"],
+ ["261400","Titanium ores and concentrates (incl. ilmenite)","ilmenite titanium ore rutile","IO"],
+ ["480592","Other uncoated paper and paperboard, over 150 g/m² but under 225 g/m²","paper paperboard kraft uncoated","IO"],
+ ["230990","Animal feed preparations (other than pet food)","animal feed prawn feed shrimp feed poultry feed cattle feed fish feed","IO"],
+ ["080610","Grapes, fresh","grapes fresh fruit table grapes","IO"],
+ ["392329","Sacks and bags (incl. cones) of other plastics","plastic bags sacks woven pp bag pvc","IO"],
+ ["040590","Other fats and oils derived from milk (incl. ghee and butter oil)","ghee butter oil dairy fat","IO"],
+ ["720839","Hot-rolled flat steel in coils, 600 mm or wider, under 3 mm","hot rolled coil hr coil steel strip sheet","IO"],
+ ["853720","Electrical control and distribution boards, over 1,000 V","switchgear panel high voltage control board","IO"],
+ ["851490","Parts of industrial and laboratory furnaces and ovens (heading 8514)","furnace parts induction furnace parts oven","IO"],
+ ["690220","Refractory bricks and shapes, over 50% alumina","refractory bricks high alumina fire bricks","IO"],
+ ["382499","Other chemical products and preparations (heading 3824, other)","chemical preparation foundry binder additive","IO"],
+ ["730711","Cast fittings of non-malleable cast iron","pipe fittings cast iron fittings di fittings sg iron","IO"],
+ ["721012","Tinplate (flat-rolled steel plated with tin), under 0.5 mm","tinplate tin plate etp sheet","IO"],
+ ["381600","Refractory cements, mortars and concretes","refractory castable cement mortar","IO"],
+ ["401120","New pneumatic rubber tyres for buses or lorries","truck tyre truck tyres bus tyre tbr radial","IO"],
+ ["843149","Parts of cranes, excavators and earthmoving machinery (headings 8426, 8429, 8430)","excavator parts crane parts earthmoving spare parts","IO"],
+ ["291739","Other aromatic polycarboxylic acids (incl. isophthalic acid)","isophthalic acid pia phthalate","IO"],
+ ["294190","Other antibiotics","antibiotic antibiotics rifampicin api","IO"],
+ ["282580","Antimony oxides","antimony oxide trioxide","IO"],
+ ["843139","Parts of lifting, handling and loading machinery (heading 8428)","conveyor parts elevator parts lift parts","IO"],
+ ["392069","Plates, sheets and film of other polyesters","polyester film pet film packaging film","IO"],
+ ["100590","Maize (corn), other than seed","maize corn yellow maize","IO"],
+ ["680223","Granite, simply cut or sawn with a flat surface","granite slabs cut granite stone","IO"],
+ ["843143","Parts of boring or sinking machinery","drilling parts boring rig parts","IO"],
+ ["250100","Salt (incl. table salt) and pure sodium chloride","salt table salt iodised industrial salt","IO"],
+ ["390190","Other polymers of ethylene, in primary forms","ethylene polymer eva polyethylene copolymer","IO"],
+ ["480519","Other fluting paper","fluting paper corrugating medium","IO"],
+ ["392590","Other builders' ware of plastics","plastic builders ware fittings door window","IO"],
+ ["391723","Rigid tubes, pipes and hoses of PVC","pvc pipe pipes upvc tube","IO"]
 ];
 
 /* ---------- Annex 3B product-specific rules (whole table) ---------- */
@@ -258,7 +320,7 @@ const ITEMS=RAW.map(r=>{
  const s=SCHED[r[0]];
  const om=s.om.map(x=>Object.assign({sno:null,h8:x[0],d:x[1]},treat("om",x[2],x[3])));
  const inn=s.in.map(x=>Object.assign({sno:x[0],h8:x[1],d:x[2]},treat("in",x[3],x[4])));
- return {h:r[0],d:r[1],k:(r[2]+" "+[...inn,...om].map(l=>l.d).join(" ")).toLowerCase(),f:r[3],tr:r[4]||"",ch:+r[0].slice(0,2),om,in:inn,psr:psrFor(r[0])};
+ return {h:r[0],d:r[1],k:(r[2]+" "+[...inn,...om].map(l=>l.d).join(" ")+" "+(ICAI_BY[r[0]]||[]).map(x=>x[2]).join(" ")).toLowerCase(),f:r[3],tr:r[4]||"",ch:+r[0].slice(0,2),om,in:inn,psr:psrFor(r[0])};
 });
 const byH=Object.fromEntries(ITEMS.map(i=>[i.h,i]));
 const FY=TRADE.fy.replace("-","–");
@@ -430,7 +492,7 @@ function renderDetail(){
   ["National line",`${fh8(l.h8)}${l.sno?` · S.No ${l.sno}`:""}`,esc(l.d)]
  ].filter(Boolean);
  $("#detail").innerHTML=`<article class="prod">
-  <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · ${FLAG[p.exp]} ${p.exp} → ${FLAG[p.imp]} ${p.imp}</p>
+  <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · ${FLAG[p.exp]} ${p.exp} → ${FLAG[p.imp]} ${p.imp}${ICAI_BY[it.h]?` · <span class="icai" title="Rank on the ICAI Muscat Chapter's list of India's top 100 exports to Oman, FY ${FY}">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
   <h2 class="title">${esc(it.d)}</h2>
   ${mism?`<p class="hint">Most trade in this product runs ${FLAG[p.imp]} ${p.imp} → ${FLAG[p.exp]} ${p.exp}. <button type="button" class="lnk" id="swdir">Switch direction</button></p>`:""}
   <div class="answer${chart?"":" solo"}">
@@ -470,7 +532,8 @@ function renderDetail(){
     ${l.ns==="i"?`<p class="meta" style="max-width:72ch">The binding year-by-year rates are set in ${esc(p.yr)}, which is not loaded yet. The chart assumes ${l.mor?`no cut in the first ${l.mor} years, then `:""}equal annual cuts from 1 June 2026: confirm the current rate before relying on it.</p>`:""}
     <p class="src">Where the applied MFN duty is lower than the CEPA rate, the importer may claim the lower rate (Art. 2.4.3); today's applied rate may differ from the 2022 base. ${srcl(["ch2"])}</p>
     ${L.length>1?`<div class="chooser" id="chooser">${nlTable(it,p)}</div>`:""}`)}
-   ${sec("trade","Trade in this product",esc(tsum),`<p style="margin:0">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""}</p><p class="src">${srcl(["ts"])}</p>`)}
+   ${sec("trade","Trade in this product",esc(tsum),`<p style="margin:0">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""}</p><p class="src">${srcl(["ts"])}</p>
+    ${ICAI_BY[it.h]?`<p style="margin:16px 0 6px"><b>On ICAI's list of India's top 100 exports to Oman</b></p><div class="scroll"><table><thead><tr><th>Rank</th><th>Eight-digit line</th><th>Commodity (as listed)</th><th>FY 2024–25, US$ m</th><th>FY ${FY}, US$ m</th></tr></thead><tbody>${ICAI_BY[it.h].map(r=>`<tr><td>#${r[0]}</td><td class="hs">${fh8(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].toFixed(2)}</td><td>${r[4].toFixed(2)}</td></tr>`).join("")}</tbody></table></div><p class="src">${srcl(["icai"])}</p>`:""}`)}
    ${sec("brief","Brief for a client",aiReady?"Copy, or draft with AI":"Copy as plain text",`<p class="meta">A plain-text summary for a file note or an email to a client.${aiReady?" Or let Claude draft a short client note from this line's data only.":""}</p>
     <div class="row" style="margin-top:12px"><button class="btn" type="button" id="copybrief">Copy brief</button>${aiReady?`<button class="btn pri" type="button" id="ainote">Draft client note with AI</button>`:""}<span class="meta" id="briefmsg"></span></div>
     <div id="noteout"></div>`)}
@@ -734,9 +797,9 @@ function renderData(){
  <h2>${ITEMS.length} traded products, ${NL_IN+NL_OM} national tariff lines, checked against the official schedules</h2>
  <p class="meta" style="max-width:74ch">Every base rate, modality and product-specific rule in the tool comes from the CEPA annexes published by India's Department of Commerce: Annex 2A (India), Annex 2B (Oman) and Annex 3B. What is still open: the current-year rate on lines that phase down, which the implementing notifications set year by year.</p>
  <div class="kpis">
-  <div class="kpi"><b>US$10.61 bn</b><span>India–Oman trade, FY 2024–25 (PIB)</span></div>
+  <div class="kpi"><b>${usd(TRADE.exp[0]+TRADE.imp[0])}</b><span>India–Oman trade, FY ${FY} (DGCI&amp;S)</span></div>
   <div class="kpi"><b>${COVER.bp.toFixed(1)}%</b><span>of that trade is in the sample's ${ITEMS.length} HS lines (DGCI&amp;S)</span></div>
-  <div class="kpi"><b>${NL_IN} · ${NL_OM}</b><span>national lines in the sample: India · Oman</span></div>
+  <div class="kpi"><b>${ICAI.rows.filter(r=>byH[r[1].slice(0,6)]).length} of ${ICAI.rows.length}</b><span>lines on ICAI's top-100 export list covered</span></div>
   <div class="kpi"><b>${cnt.v}</b><span>fields verified against the CEPA text</span></div>
   <div class="kpi"><b>${phased}</b><span>phased lines with an indicative current-year rate</span></div>
  </div>
@@ -780,7 +843,7 @@ function renderData(){
   <li>Base rates are MFN rates as on 1 April 2022, the schedules' reference date. Today's applied rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).</li>
   <li>National lines are HS 2022 lines as printed in the annexes. Later tariff transposition can renumber them (Art. 2.5).</li>
   <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.) gives them legal effect and has not been cross-checked.</li>
-  <li>The sample has ${ITEMS.length} HS six-digit products, chosen from DGCI&amp;S data for FY ${FY}. Together they carry ${COVER.ep.toFixed(1)}% of India's recorded exports to Oman (${usd(COVER.e)} of ${usd(TRADE.exp[0])}) and ${COVER.ip.toFixed(1)}% of its imports from Oman (${usd(COVER.i)} of ${usd(TRADE.imp[0])}). The two totals add up to the US$10.61 bn in the PIB release. ${TRADE.top100} of the ${ITEMS.length} are among the 100 largest lines by two-way value. The rest are smaller lines kept because each shows a particular treatment or drives a worked example: aluminium profiles in the origin check, dates with India's quota, marble with a minimum import price.</li>
+  <li>The sample has ${ITEMS.length} HS six-digit products and ${NL_IN+NL_OM} national lines (${NL_IN} in India's schedule, ${NL_OM} in Oman's). ${Object.keys(ICAI_BY).length} of the products hold all ${ICAI.rows.length} lines on the ICAI Muscat Chapter's list of India's top 100 exports to Oman (eight-digit, FY ${FY}, ${usd(ICAI.rows.reduce((a,r)=>a+r[4],0))}). The rest were chosen from DGCI&amp;S data for two-way trade. Together they carry ${COVER.ep.toFixed(1)}% of India's recorded exports to Oman (${usd(COVER.e)} of ${usd(TRADE.exp[0])}) and ${COVER.ip.toFixed(1)}% of its imports from Oman (${usd(COVER.i)} of ${usd(TRADE.imp[0])}). ${TRADE.top100} of them are among the 100 largest six-digit lines by two-way value. A few smaller lines are kept because each shows a particular treatment or drives a worked example: aluminium profiles in the origin check, dates with India's quota, marble with a minimum import price.</li>
   <li>Duty saving covers customs duty only. VAT, IGST, cesses, surcharges and trade-remedy duties are left out.</li>
   <li>AI classification is a suggestion. Final classification is the declarant's responsibility.</li>
   <li>Built only from public sources. No confidential client or employer data was used.</li>
@@ -795,19 +858,20 @@ function renderProducts(){
  const fl=$("#pflow")?$("#pflow").value:"all",fs=S.pf!=null?S.pf:($("#pfind")?$("#pfind").value:"");S.pf=null;
  const hits=fs.trim()?new Set(search(fs).map(i=>i.h)):null;
  const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
- const L=ITEMS.filter(i=>(fl==="all"||i.f===fl||i.f==="B")&&(!hits||hits.has(i.h))).sort((a,b)=>tv(b)-tv(a));
+ const ir=i=>ICAI_BY[i.h]?ICAI_BY[i.h][0][0]:999;
+ const L=ITEMS.filter(i=>(fl==="all"||(fl==="ICAI"?!!ICAI_BY[i.h]:(i.f===fl||i.f==="B")))&&(!hits||hits.has(i.h))).sort((a,b)=>fl==="ICAI"?ir(a)-ir(b):tv(b)-tv(a));
  const num=v=>v?(v>=10?v.toFixed(1):v.toFixed(2)):"–";
  $("#prods").innerHTML=`<h2>The ${ITEMS.length} products in the sample</h2>
- <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Ranked by two-way trade in FY ${FY} (DGCI&amp;S). Select an HS code to open its lookup.</p>
+ <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">${fl==="ICAI"?`The ${Object.keys(ICAI_BY).length} six-digit products holding all 100 lines on ICAI's list of India's top 100 exports to Oman, in the list's order.`:`Ranked by two-way trade in FY ${FY} (DGCI&amp;S).`} Select an HS code to open its lookup.</p>
  <div class="filters" style="margin-top:18px">
-  <select id="pflow" aria-label="Filter by trade flow"><option value="all">All flows</option><option value="IO" ${fl==="IO"?"selected":""}>India → Oman</option><option value="OI" ${fl==="OI"?"selected":""}>Oman → India</option></select>
+  <select id="pflow" aria-label="Filter by trade flow"><option value="all">All flows</option><option value="IO" ${fl==="IO"?"selected":""}>India → Oman</option><option value="OI" ${fl==="OI"?"selected":""}>Oman → India</option><option value="ICAI" ${fl==="ICAI"?"selected":""}>ICAI top 100 exports</option></select>
   <input id="pfind" type="search" placeholder="Filter by HS or word" value="${esc(fs)}" aria-label="Filter products">
   <span class="meta" style="align-self:center">${L.length} shown</span>
  </div>
- <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>FY ${FY}, US$ m: India → Oman · Oman → India</th><th>${FLAG.Oman} Oman: base → CEPA</th><th>${FLAG.India} India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
- ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td>${esc(i.d)}</td><td>${num(t[0])} · ${num(t[2])}</td><td>${esc(sumTxt(i.om))}</td><td>${esc(sumTxt(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
+ <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>ICAI top 100</th><th>FY ${FY}, US$ m: India → Oman · Oman → India</th><th>${FLAG.Oman} Oman: base → CEPA</th><th>${FLAG.India} India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
+ ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td>${esc(i.d)}</td><td>${icaiRanks(i.h)}</td><td>${num(t[0])} · ${num(t[2])}</td><td>${esc(sumTxt(i.om))}</td><td>${esc(sumTxt(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
  </tbody></table></div>
- <p class="src">Sources: ${srcl(["ts","a2a","a2b","a3b"])}</p>`;
+ <p class="src">Sources: ${srcl(["ts","icai","a2a","a2b","a3b"])}</p>`;
  $("#pflow").onchange=renderProducts;
  $("#pfind").oninput=()=>{const pos=$("#pfind").selectionStart;renderProducts();const f=$("#pfind");f.focus();try{f.setSelectionRange(pos,pos)}catch(e){}};
 }

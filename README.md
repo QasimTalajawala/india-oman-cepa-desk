@@ -14,15 +14,15 @@ Type a product or an HS code. The tool returns the import duty with and without 
 - **Product page**: shows the duty headline (base rate → CEPA rate), a year-by-year chart for lines that phase down, and three key facts: rule of origin, proof of origin and tariff line. Collapsible rows hold the duty-saving calculator, the rule of origin in detail, every national line with its official modality and source, trade data, and a client brief.
 - **Origin check**: tests a bill of materials against the product-specific rule. It covers change of classification, value addition by the build-down or build-up method, de minimis, cumulation and minimal operations.
 - **Documents**: a step-by-step checklist for each direction, each step citing the article it comes from.
-- **Products**: all 100 products, ranked by two-way trade, with their treatment on both sides.
+- **Products**: all 157 products, ranked by two-way trade, with their treatment on both sides. An "ICAI top 100 exports" filter lists the products in the order of ICAI's list.
 - **Data & sources**: what was verified and how, coverage, key dates, sources, limits and the disclaimer.
 - **AI** (when opened inside Claude): Claude classifies a free-text description to an HS code under the General Rules of Interpretation, using search tools over the dataset, and drafts a short client note from one line's data. The AI never supplies rates: every rate and rule shown comes from the official schedules in the dataset. Outside Claude the AI buttons are hidden and everything else works.
 
 ## Coverage
 
-- **100 HS six-digit products**: 496 national lines in India's schedule and 248 in Oman's, 744 in total.
-- **Chosen from DGCI&S trade data for FY 2024–25**: together they carry 89.4% of two-way India–Oman trade, made up of 75.1% of India's exports to Oman and 98.3% of its imports from Oman.
-- **Overlap with the top 100**: 69 of the products are among the 100 largest lines by two-way value. The rest are kept because each shows a particular treatment or drives a worked example.
+- **ICAI's top 100:** the tool covers every line on the ICAI Muscat Chapter's list of India's top 100 exports to Oman. That list is eight-digit, FY 2025–26, worth US$3.24 bn, and its 100 lines fall under 90 six-digit products. Each of these products shows its rank on ICAI's list, and ICAI's own wording and eight-digit codes work as search terms. The build stops if any line on the list is missing from the sample.
+- **157 HS six-digit products in all:** 700 national lines in India's schedule and 363 in Oman's, 1,063 in total. The products beyond ICAI's list were chosen from DGCI&S data for two-way trade, so Oman → India imports are covered too.
+- **Share of trade, FY 2025–26 (DGCI&S):** together the products carry 91.3% of two-way India–Oman trade (US$11.19 bn). That is 83.0% of India's exports to Oman and 96.0% of its imports from Oman. 90 of the products are among the 100 largest six-digit lines by two-way value.
 
 ## Data and accuracy
 
@@ -32,12 +32,13 @@ Type a product or an HS code. The tool returns the import duty with and without 
 | Base rates and staging categories, Oman | CEPA Annex 2B | Verified |
 | Product-specific rules of origin | CEPA Annex 3B | Verified |
 | Origin, certification and verification procedures | CEPA Chapter 3, Annexes 3A and 3C | Verified, with article references |
-| Current-year rate on lines that phase down (174 lines) | Derived from the official modality, assuming equal annual cuts | Indicative |
-| Trade values | DGCI&S export–import data bank (tradestat.commerce.gov.in), FY 2024–25 | Official statistics |
+| Current-year rate on lines that phase down (220 lines) | Derived from the official modality, assuming equal annual cuts | Indicative |
+| Trade values | DGCI&S export–import data bank (tradestat.commerce.gov.in), FY 2025–26 | Official statistics |
+| Top-100 export list | ICAI Muscat Chapter, from DGCI&S (eight-digit, FY 2025–26) | As shared with participants |
 
 **How the schedules were checked**
 
-- **Two independent readings:** each national line was extracted from the annex PDFs as a table, with pdfplumber. It was then compared with a second, independent reading of the same pages as plain text, by `tests/check_against_annex.py`. All 744 lines agree.
+- **Two independent readings:** each national line was extracted from the annex PDFs as a table, with pdfplumber. It was then compared with a second, independent reading of the same pages as plain text, by `tests/check_against_annex.py`. All 1,063 lines agree.
 - **Rules of origin:** the product-specific rules were read from Annex 3B and encoded in full, so codes outside the sample also show their rule.
 - **Status labels:** every figure in the tool carries one: Verified, Indicative, Secondary source or Pending.
 
@@ -63,9 +64,11 @@ tools/fetch_sources.sh      downloads the official CEPA texts
 tools/extract.py            extracts national lines from Annex 2A and 2B (pdfplumber tables)
 tools/tradestat.py          fetches India–Oman trade by HS six-digit line from DGCI&S
 tools/trade.py              turns that into data/trade.json for the sample
-data/hs6.txt                the 100 HS codes in the sample
+tools/icai.py               converts ICAI's top-100 list (.xls) into data/icai_top100.json
+data/hs6.txt                the 157 HS codes in the sample
 data/sched.json             national lines for those codes, from the annexes
-data/trade.json             FY 2024–25 trade values and ranks
+data/trade.json             FY 2025–26 trade values and ranks
+data/icai_top100.json       ICAI's list of India's top 100 exports to Oman
 tests/                      browser tests and the annex cross-check
 ```
 
@@ -74,8 +77,9 @@ tests/                      browser tests and the annex cross-check
 ```bash
 tools/fetch_sources.sh sources                                   # official PDFs + text (needs curl, pdftotext)
 python3 -I tools/extract.py sources data/hs6.txt rows.json       # needs pdfplumber
-python3 -I tools/tradestat.py sources 2024                       # needs requests
-python3 -I tools/trade.py sources 2024 data/hs6.txt data/trade.json
+python3 -I tools/tradestat.py sources 2025                       # needs requests
+python3 -I tools/trade.py sources 2025 data/hs6.txt data/trade.json
+python3 -I tools/icai.py <ICAI list.xls> data/icai_top100.json  # needs xlrd
 python3 -I tools/build.py rows.json data/hs6.txt data/sched.json # writes index.html
 ```
 
@@ -91,7 +95,7 @@ node tests/origin_and_search.test.js   # origin-check scenarios and 8-digit sear
 node tests/navigation.test.js          # search, suggestions, tabs and deep links
 node tests/layout.test.js              # 4 widths × 2 themes × every view: overflow, errors, labels
 node tests/ai_mock.test.js             # AI classification and client note with a simulated model
-python3 -I tests/check_against_annex.py sources   # 744 national lines against the annex text
+python3 -I tests/check_against_annex.py sources   # 1,063 national lines against the annex text
 ```
 
 ## Disclaimer
