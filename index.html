@@ -33,7 +33,6 @@ body.home .mark{display:none}
 .scene{display:none;flex:none;line-height:0}
 .scene svg{display:block;width:100%;height:clamp(130px,min(19vw,25vh),250px)}
 body.home .scene{display:block}
-body.home footer{border-top:0;background:var(--sea2);color:var(--mute)}
 .hs,td,input,.figs dd,.out b,.path,.yrs,.hb,.kpi b,.bar,.timeline b,.hero{font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.005em}
 h1{font-size:clamp(32px,4.2vw,48px)}
@@ -281,13 +280,6 @@ ol.srcs li{margin:6px 0;font-size:15px}
 .filters select,.filters input{width:auto;flex:0 1 260px}
 #data>h2,#v-origin h2,#v-documents h2{max-width:28ch}
 #data h3{margin-top:clamp(32px,4vw,48px)!important;padding-top:14px;border-top:2px solid var(--rule)}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;text-align:center}
-footer.band{padding-block:10px}
-footer .lnk{color:var(--mute);font-weight:400;min-height:36px}
-dialog{max-width:min(560px,calc(100vw - 32px));border:1px solid var(--rule);border-radius:4px;padding:24px 26px;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:light-dark(#14161a55,#000a)}
-dialog h3{margin-bottom:10px}
-dialog p{margin:0 0 10px;font-size:15px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -379,14 +371,6 @@ dialog p{margin:0 0 10px;font-size:15px}
  <path d="M596 154 L590 146" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
 </svg></div>
 
-<footer class="band"><div class="wrap"><button type="button" class="lnk" id="discl">Disclaimer</button></div></footer>
-<dialog id="dlg" aria-labelledby="dlgt">
-  <h3 id="dlgt">Disclaimer</h3>
-  <p>Prototype for demonstration and evaluation only. Not legal, tax or customs advice.</p>
-  <p>Tariff lines, base rates, modalities and product-specific rules are taken from the official CEPA annexes published by India's Department of Commerce. Each figure carries a status label: confirm phased-down rates in the implementing notifications before relying on them.</p>
-  <p>Built with public schedules only: no confidential client data.</p>
-  <form method="dialog" style="margin-top:16px"><button class="btn">Close</button></form>
-</dialog>
 
 <script>
 {
@@ -1169,7 +1153,12 @@ function renderData(){
   <li>Duty saving covers customs duty only. VAT, IGST, cesses, surcharges and trade-remedy duties are left out.</li>
   <li>AI classification is a suggestion. Final classification is the declarant's responsibility.</li>
   <li>Built only from public sources. No confidential client or employer data was used.</li>
- </ul>`;
+ </ul>
+
+ <h3 style="margin-top:28px">Disclaimer</h3>
+ <p style="max-width:72ch">Prototype for demonstration and evaluation only. Not legal, tax or customs advice.</p>
+ <p style="max-width:72ch">Tariff lines, base rates, modalities and product-specific rules are taken from the official CEPA annexes published by India's Department of Commerce. Each figure carries a status label: confirm phased-down rates in the implementing notifications before relying on them.</p>
+ <p style="max-width:72ch">Built with public schedules only: no confidential client data.</p>`;
 }
 function renderProducts(){
  const fl=$("#pflow")?$("#pflow").value:"all",fs=S.pf!=null?S.pf:($("#pfind")?$("#pfind").value:"");S.pf=null;
@@ -1254,7 +1243,6 @@ $("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button
 $("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
 document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
 window.addEventListener("hashchange",()=>route(true));
-$("#discl").onclick=()=>$("#dlg").showModal();
 
 setDir(S.dir);
 initAI();

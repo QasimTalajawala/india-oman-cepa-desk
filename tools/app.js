@@ -778,7 +778,12 @@ function renderData(){
   <li>Duty saving covers customs duty only. VAT, IGST, cesses, surcharges and trade-remedy duties are left out.</li>
   <li>AI classification is a suggestion. Final classification is the declarant's responsibility.</li>
   <li>Built only from public sources. No confidential client or employer data was used.</li>
- </ul>`;
+ </ul>
+
+ <h3 style="margin-top:28px">Disclaimer</h3>
+ <p style="max-width:72ch">Prototype for demonstration and evaluation only. Not legal, tax or customs advice.</p>
+ <p style="max-width:72ch">Tariff lines, base rates, modalities and product-specific rules are taken from the official CEPA annexes published by India's Department of Commerce. Each figure carries a status label: confirm phased-down rates in the implementing notifications before relying on them.</p>
+ <p style="max-width:72ch">Built with public schedules only: no confidential client data.</p>`;
 }
 function renderProducts(){
  const fl=$("#pflow")?$("#pflow").value:"all",fs=S.pf!=null?S.pf:($("#pfind")?$("#pfind").value:"");S.pf=null;
@@ -863,7 +868,6 @@ $("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button
 $("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
 document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
 window.addEventListener("hashchange",()=>route(true));
-$("#discl").onclick=()=>$("#dlg").showModal();
 
 setDir(S.dir);
 initAI();
