@@ -346,48 +346,84 @@ function nlTable(it,p){
  const L=it[p.t],[,si]=selLine(it,p.t);
  const rows=L.map((l,i)=>`<tr data-nl="${i}" aria-selected="${i===si}"><td><input type="radio" name="nl" aria-label="Use line ${fh8(l.h8)}${l.sno?`, serial ${l.sno}`:""}" ${i===si?"checked":""}></td><td><span class="hs">${fh8(l.h8)}</span>${l.sno?`<br><span class="meta">S.No ${l.sno}</span>`:""}</td><td>${esc(l.d)}</td><td>${esc(baseTxt(l))}</td><td>${esc(l.mod)}</td><td><b>${l.now==null?"—":pct(l.now)}</b> ${l.ns!=="v"?badge(l.ns):""}</td></tr>`).join("");
  const long=L.length>8;
- const tbl=`${long?`<div class="row" style="margin:8px 0"><input id="nlf" type="search" placeholder="Filter ${L.length} lines by code or word" aria-label="Filter national lines" style="flex:1 1 260px;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)"><span class="meta" id="nlc"></span></div>`:""}<div class="scroll${long?" nlbox":""}"><table class="stack nl" id="nlt"><thead><tr><th></th><th>National line</th><th>Description (official)</th><th>Base rate</th><th>Modality (official)</th><th>CEPA now</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ const tbl=`${long?`<div class="row" style="margin:8px 0"><input id="nlf" type="search" placeholder="Filter ${L.length} lines by code or word" aria-label="Filter national lines" style="flex:1 1 260px"><span class="meta" id="nlc"></span></div>`:""}<div class="scroll${long?" nlbox":""}"><table class="stack nl" id="nlt"><thead><tr><th></th><th>National line</th><th>Description (official)</th><th>Base rate</th><th>Modality (official)</th><th>CEPA now</th></tr></thead><tbody>${rows}</tbody></table></div>`;
  if(L.length===1)return "";
  const uniform=groups(L).length===1;
- return uniform?`<details class="nld"><summary>${L.length} national lines under ${fhs(it.h)}, all with the same treatment</summary>${tbl}</details>`:`<p style="margin:10px 0 0"><b>${L.length} national lines sit under ${fhs(it.h)} in ${esc(p.sch)}, with different treatment.</b> Pick the line that matches the goods: the cards below follow your choice.</p>${tbl}`;
+ return uniform?`<details class="nld"><summary>${L.length} national lines under ${fhs(it.h)}, all with the same treatment</summary>${tbl}</details>`:`<p><b>${L.length} national lines sit under ${fhs(it.h)} in ${esc(p.sch)}, with different treatment.</b> Pick the line that matches the goods: the figures above follow your choice.</p>${tbl}`;
 }
-function rateBlock(it){
- const p=party(S.dir),[l]=selLine(it,p.t);
- const mx=Math.max(l.b||0,l.now||0,5);
- const notes=[];
- if(l.nophase)notes.push(`The schedule gives the end rate but no phase-in period for this reduction. Confirm the current rate in ${p.yr}.`);
- else if(l.ns==="i")notes.push(`The current-year rate is set in ${p.yr}, which is not loaded yet. The figure shown assumes equal annual cuts from 1 June 2026${l.mor?` with no cut during the ${l.mor}-year moratorium`:""}: confirm it before use.`);
- if(l.q)notes.push(l.q);
- if(l.cond)notes.push(`Conditions in the schedule: ${l.cond}.`);
- if(l.btxt&&l.b!=null)notes.push(`The base duty is "${l.btxt}". The calculator uses the ad valorem part only.`);
- else if(l.btxt)notes.push(`The base duty is specific ("${l.btxt}"), so the calculator cannot express it as a percentage.`);
- if(l.b===0&&l.k!=="EXC")notes.push("The base rate is already 0%, so the CEPA adds no duty saving on this line today. The CEPA commitment still locks in duty-free entry.");
- if(l.k==="EXC")notes.push(`This line is excluded from ${p.imp}'s tariff commitments. The MFN duty applies whatever the origin.`);
- if(l.k==="NC")notes.push("Oman's schedule repeats the MFN rate in the modality column, so no CEPA reduction is committed for this line.");
- return `<h3>Import duty in ${p.imp}</h3>
- <p class="meta">${esc(p.sch)} (HS 2022). Goods must be of ${p.exp==="India"?"Indian":"Omani"} origin under Chapter 3.</p>
- ${nlTable(it,p)}
- <p class="meta" style="margin:14px 0 0">National line <b class="hs">${fh8(l.h8)}</b>${l.sno?` · S.No ${l.sno}`:""} · ${esc(l.d)}</p>
- <div class="rates">
-  <div class="rate"><div class="l">Base rate: MFN as on 1 Apr 2022</div><div class="v">${esc(l.btxt&&l.b==null?l.btxt:pct(l.b))}</div>${badge("v")}<div class="src">Today's applied MFN rate may differ.</div></div>
-  <div class="rate"><div class="l">CEPA duty now</div><div class="v ${l.now==null?"pend":"big"}">${l.k==="PRO"?"Prohibited":l.now==null?"Pending":(l.ns==="i"?"≈ ":"")+pct(l.now)}</div>${badge(l.ns)}</div>
-  <div class="rate"><div class="l">Treatment</div><div style="font-weight:600;margin:6px 0">${esc(catText(l))}</div><div class="mod">Official modality: “${esc(l.mod)}”</div><div class="src">Source: ${srcl([p.src])}</div></div>
+function pathPts(l){
+ if(l.b==null||l.k==="PRO")return null;
+ const b=l.b,P=[{y:0,v:b,b:1}];
+ if(l.yrs&&l.fin!=null&&!l.nophase){const m=l.mor||0;for(let k=1;k<=l.yrs;k++)P.push({y:k,v:r2(k<=m?b:b-(b-l.fin)*(k-m)/(l.yrs-m))})}
+ else P.push({y:1,v:l.k==="TRC"?l.fin:l.now});
+ P[1].now=1;return P;
+}
+function pathHtml(l,p){
+ const P=pathPts(l);if(!P||P[1].v==null)return "";
+ const mx=Math.max(...P.map(x=>x.v),0.01);
+ if(P.length<=2)return `<div class="hb"><div><span>MFN base rate, 2022</span><i style="width:${P[0].v/mx*100}%"></i><b>${pct(P[0].v)}</b></div><div class="c"><span>${l.k==="TRC"?"CEPA rate":"CEPA rate, from 1 Jun 2026"}</span><i style="width:${P[1].v/mx*100}%"></i><b>${pct(P[1].v)}</b></div></div>`;
+ const last=P.length-1;
+ return `<div class="path" role="img" aria-label="Duty by CEPA year: ${P.map(x=>(x.b?"base ":"year "+x.y+" ")+pct(x.v)).join(", ")}">${P.map((x,i)=>`<div class="${x.b?"b":x.now?"now":i===last?"end":"mid"}"><span>${pct(x.v)}</span><i style="height:${x.v/mx*80}%"></i></div>`).join("")}</div>
+ <div class="yrs">${P.map(x=>`<span>${x.b?"Base":x.y}</span>`).join("")}</div>
+ <p class="cap">${l.ns==="i"?`Indicative path by CEPA year; year 1 runs from 1 June 2026. ${esc(p.yr)} sets the binding rates and is not loaded yet, so this path assumes ${l.mor?`no cut in the first ${l.mor} years, then `:""}equal annual cuts.`:"CEPA year; year 1 runs from 1 June 2026."}</p>`;
+}
+function heroHtml(l){
+ if(l.k==="PRO")return `<p class="hero">Prohibited</p>`;
+ if(l.b==null)return `<p class="hero" style="font-size:clamp(28px,3vw,36px)">${esc(l.btxt)}</p>`;
+ if(l.k==="EXC"||l.k==="NC")return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">${l.k==="EXC"?"excluded: the MFN duty stays":"no CEPA reduction"}</span></p>`;
+ const end=l.fin??l.now;
+ if(end==null)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">CEPA rate pending</span></p>`;
+ if(l.b===end)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">already duty-free, now bound at 0%</span></p>`;
+ return `<p class="hero"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(end)}</span></p>`;
+}
+const STG={A:"Duty-free from entry into force",B:"Phased out over 5 years",C:"Phased out over 10 years"};
+function notesFor(l,p){
+ const n=[];
+ if(l.nophase)n.push(`The schedule gives the end rate but no phase-in period for this reduction. Confirm the current rate in ${p.yr}.`);
+ if(l.q)n.push(l.q);
+ if(l.cond)n.push(`Conditions in the schedule: ${l.cond}.`);
+ if(l.btxt&&l.b!=null)n.push(`The base duty is "${l.btxt}". The figures use the ad valorem part only.`);
+ else if(l.btxt)n.push(`The base duty is specific ("${l.btxt}"), so it cannot be shown as a percentage.`);
+ if(l.k==="EXC")n.push(`This line is excluded from ${p.imp}'s tariff commitments. The MFN duty applies whatever the origin.`);
+ if(l.k==="NC")n.push("Oman's schedule repeats the MFN rate in the modality column, so no CEPA reduction is committed for this line.");
+ return n;
+}
+function answerHtml(it){
+ const p=party(S.dir),[l,si]=selLine(it,p.t),L=it[p.t];
+ const multi=L.length>1&&groups(L).length>1;
+ const nowTxt=l.k==="PRO"?"Prohibited":l.now==null?"Pending":(l.ns==="i"?"≈ ":"")+pct(l.now);
+ const figs=[
+  ["Base rate · MFN as on 1 Apr 2022",esc(baseTxt(l)),`${badge("v")} · ${srcl([p.src])}`,baseTxt(l).length>8],
+  ["CEPA duty now",esc(nowTxt),badge(l.ns)],
+  (l.k==="TEP"||l.k==="TR")&&l.fin!=null?["End rate",`${pct(l.fin)}`,`in CEPA year ${l.yrs}${l.mor?`, after a ${l.mor}-year moratorium`:""}`]:null,
+  ["Official modality",esc(l.mod),p.t==="om"&&STG[l.mod]?esc("Staging "+l.mod+": "+STG[l.mod]):"",true],
+  ["National line",`${fh8(l.h8)}${l.sno?` <span class="meta">S.No ${l.sno}</span>`:""}`,esc(l.d)+(multi?` · <button type="button" class="lnk" id="gochoose">${L.length} lines, choose yours</button>`:""),true],
+  ["Rule of origin",esc(psrCode(it.psr)),`${badge("v")} · Annex 3B`]
+ ].filter(Boolean);
+ return `<div class="answer">
+  <div>
+   <p class="lab">Import duty in ${p.imp} on goods of ${p.exp==="India"?"Indian":"Omani"} origin</p>
+   ${heroHtml(l)}
+   <p class="treat">${esc(catText(l))}</p>
+   ${pathHtml(l,p)}
+   <p class="src" style="margin-top:14px">Where the applied MFN duty is lower than the CEPA rate, the importer may claim the lower rate (Art. 2.4.3); today's applied rate may differ from the 2022 base. ${srcl(["ch2"])}</p>
+  </div>
+  <dl class="figs">${figs.map(([t,v,s,sm])=>`<div><dt>${t}</dt><dd${sm?' class="sm"':""}>${v}</dd>${s?`<small>${s}</small>`:""}</div>`).join("")}</dl>
  </div>
- ${l.b!=null?`<div class="bars">
-  <div class="bar"><span>Base (MFN)</span><i style="width:${l.b/mx*100}%"></i><span>${pct(l.b)}</span></div>
-  <div class="bar"><span>CEPA now</span><i class="c" style="width:${l.now==null?0:l.now/mx*100}%"></i><span>${l.now==null?"—":pct(l.now)}</span></div>
- </div>`:""}
- ${notes.map(n=>`<div class="callout">${esc(n)}</div>`).join("")}
- <p class="src">Article 2.4.3: where the applied MFN duty is lower than the CEPA rate, the importer may claim the lower MFN rate. ${srcl(["ch2"])}</p>
- <h3 style="margin-top:18px">Duty saving on a shipment</h3>
- <p class="meta">Customs duty only, on the assessable (CIF) value. Leaves out VAT/IGST, cesses, surcharges and any anti-dumping or safeguard duty. Rates are pre-filled from the line above: edit them to test today's applied rate.</p>
+ <div class="notes">${notesFor(l,p).map(n=>`<div class="callout">${esc(n)}</div>`).join("")}</div>
+ ${L.length>1?`<div class="chooser" id="chooser">${nlTable(it,p)}</div>`:""}`;
+}
+function calcHtml(it){
+ const p=party(S.dir),[l]=selLine(it,p.t);
+ return `<section class="sec"><h3>Duty saving on a shipment</h3>
+ <p class="meta">Customs duty only, on the assessable (CIF) value. Leaves out VAT/IGST, cesses, surcharges and any anti-dumping or safeguard duty. Rates are filled in from the line above: edit them to test today's applied rate.</p>
  <div class="calc">
   <div><label for="cv">Shipment value (CIF)</label><input id="cv" type="number" min="0" step="any" value="${store.get("cv",100000)}"></div>
   <div><label for="cc">Currency</label><select id="cc">${["USD","OMR","INR"].map(c=>`<option ${store.get("cc","USD")===c?"selected":""}>${c}</option>`).join("")}</select></div>
   <div><label for="cm">MFN rate %</label><input id="cm" type="number" min="0" step="any" value="${l.b??""}"></div>
   <div><label for="cp">CEPA rate %</label><input id="cp" type="number" min="0" step="any" value="${l.now??""}" placeholder="enter"></div>
  </div>
- <div class="out" id="calcout"></div>`;
+ <div class="out" id="calcout"></div></section>`;
 }
 function calc(){
  const v=+$("#cv").value,m=$("#cm").value,c=$("#cp").value,cur=$("#cc").value;
@@ -400,47 +436,52 @@ function calc(){
 function rooBlock(it){
  const p=party(S.dir),r=it.psr;
  const tx=r&&r.alts.some(a=>a.ctc)&&it.ch>=50&&it.ch<=63;
- return `<h3>Rules of origin</h3>
- <p class="meta" style="margin:6px 0 0">Product-specific rule for ${fhs(it.h)}, Annex 3B (${esc(r.ref)}${r.note?`: ${esc(r.note)}`:""}) ${badge("v")}</p>
- <div class="psr">${esc(psrCode(r))}</div>
- <p style="margin:4px 0 10px">${esc(psrPlain(r))}</p>
- <ul class="req">
-  <li>Goods <b>wholly obtained</b> in ${p.exp} always qualify, whatever the rule (Art. 3.3, 3.4).</li>
-  ${r.alts.some(a=>a.ctc)?`<li><b>De minimis</b>: non-originating materials that fail the change of classification are allowed up to 10% of the FOB or ex-works value${tx?", or for textiles of chapters 50–63 under 10% of the weight of all materials":""}. Their value still counts in the value addition (Art. 3.5).</li>`:""}
-  ${r.alts.some(a=>a.va!=null)||r.jew?`<li><b>Value addition</b>: build-down = (FOB − non-originating materials) ÷ FOB. Build-up = (originating materials + direct labour + direct overheads) ÷ FOB, with a threshold five points lower${it.ch===71?". In chapter 71 value addition must be on FOB value":""} (Art. 3.3, Annex 3B Rule 1).</li>`:""}
-  <li><b>Cumulation</b>: materials originating in ${p.imp} count as originating, if the last process in ${p.exp} goes beyond minimal operations (Art. 3.7).</li>
-  <li><b>Not enough on their own</b>: packing, labelling, sorting, simple mixing, simple cutting, dilution, simple assembly, slaughter and similar minimal operations (Art. 3.6). The final manufacture must take place in ${p.exp} (Art. 3.3.5).</li>
-  <li><b>Indirect materials</b> (fuel, tools, dies, catalysts, safety gear) count as originating; retail packaging and standard accessories count in the value addition (Art. 3.8–3.10).</li>
-  <li><b>Direct consignment</b>: ship directly, or through a third country only under customs control with no operations beyond unloading, reloading and keeping the goods in good condition (Art. 3.12).</li>
- </ul>
- <p class="src">Sources: ${srcl(["a3b","ch3"])}. The PSRs are due for review within two years of entry into force (Annex 3B, Rule 2).</p>
- <div class="row"><button class="btn" type="button" id="toorigin">Run origin check for ${fhs(it.h)}</button><button class="btn" type="button" id="todocs">Documents for ${p.exp} → ${p.imp}</button></div>`;
+ const C=[
+  ["Wholly obtained",`Goods wholly obtained in ${p.exp} always qualify, whatever the rule.`,"Art. 3.3, 3.4"],
+  r.alts.some(a=>a.ctc)?["De minimis",`Non-originating materials that fail the change of classification are allowed up to 10% of the FOB or ex-works value${tx?", or for textiles of chapters 50–63 under 10% of the weight of all materials":""}. Their value still counts in the value addition.`,"Art. 3.5"]:null,
+  r.alts.some(a=>a.va!=null)||r.jew?["Value addition",`Build-down: (FOB − non-originating materials) ÷ FOB. Build-up: (originating materials + direct labour + direct overheads) ÷ FOB, with a threshold five points lower${it.ch===71?". In chapter 71 value addition is on FOB value":""}.`,"Art. 3.3, Annex 3B Rule 1"]:null,
+  ["Cumulation",`Materials originating in ${p.imp} count as originating, if the last process in ${p.exp} goes beyond minimal operations.`,"Art. 3.7"],
+  ["Not enough alone",`Packing, labelling, sorting, simple mixing, simple cutting, dilution, simple assembly, slaughter and similar minimal operations. The final manufacture must take place in ${p.exp}.`,"Art. 3.6, 3.3.5"],
+  ["Indirect materials","Fuel, tools, dies, catalysts and safety gear count as originating; retail packaging and standard accessories count in the value addition.","Art. 3.8–3.10"],
+  ["Direct consignment","Ship directly, or through a third country only under customs control with no operations beyond unloading, reloading and keeping the goods in good condition.","Art. 3.12"]
+ ].filter(Boolean);
+ return `<section class="sec"><h3>Rule of origin</h3>
+ <div class="roo">
+  <div>
+   <p class="psr">${esc(psrCode(r))}</p>
+   <p style="margin:0 0 10px">${esc(psrPlain(r))}</p>
+   <p class="src">Annex 3B, ${esc(r.ref)}${r.note?`: ${esc(r.note)}`:""} · ${badge("v")} · ${srcl(["a3b","ch3"])}. The rules are due for review within two years of entry into force (Annex 3B, Rule 2).</p>
+   <div class="row" style="margin-top:14px"><button class="btn" type="button" id="toorigin">Run origin check for ${fhs(it.h)}</button><button class="btn" type="button" id="todocs">Documents for ${p.exp} → ${p.imp}</button></div>
+  </div>
+  <dl class="cond">${C.map(([t,d,a])=>`<div><dt>${t}</dt><dd>${esc(d)} <em>${a}</em></dd></div>`).join("")}</dl>
+ </div></section>`;
 }
 function renderDetail(){
  const it=byH[S.sel];
  if(!it){$("#detail").innerHTML=`<div class="empty">Pick a line to see its CEPA treatment.</div>`;return}
  const p=party(S.dir);
  const mism=it.f!=="B"&&it.f!==S.dir;
- $("#detail").innerHTML=`<div class="card">
-  <div class="head"><span class="hs">HS ${fhs(it.h)}</span><span class="meta">Chapter ${String(it.ch).padStart(2,"0")} · HS 2022 six-digit · ${esc(flowTxt[it.f])}</span></div>
-  <h2 style="font-size:clamp(20px,2.2vw,26px);margin-bottom:6px">${esc(it.d)}</h2>
-  <p class="meta" style="margin:0">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""} ${srcl(["ts"])}</p>
+ $("#detail").innerHTML=`<article>
+  <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · Chapter ${String(it.ch).padStart(2,"0")} · ${esc(flowTxt[it.f])}</p>
+  <h2 class="title">${esc(it.d)}</h2>
+  <p class="trade">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""} ${srcl(["ts"])}</p>
   ${mism?`<p class="callout">Showing ${p.exp} → ${p.imp}. Most trade in this product runs the other way: switch direction above to see that side.</p>`:""}
-  <p class="meta" style="margin:8px 0 0">${it.in.length} line${it.in.length===1?"":"s"} in India's schedule · ${it.om.length} line${it.om.length===1?"":"s"} in Oman's schedule</p>
- </div>
- <div class="card">${rateBlock(it)}</div>
- <div class="card">${rooBlock(it)}</div>
- <div class="card"><h3>Brief for this line</h3>
-  <p class="meta">Copy a plain-text summary for a file note or an email to a client.${aiReady?" Or let Claude draft a short client note from this line's data only.":""}</p>
-  <div class="row"><button class="btn" type="button" id="copybrief">Copy brief</button>${aiReady?`<button class="btn pri" type="button" id="ainote">Draft client note with AI</button>`:""}<span class="meta" id="briefmsg"></span></div>
-  <div id="noteout"></div>
- </div>`;
+  ${answerHtml(it)}
+  ${calcHtml(it)}
+  ${rooBlock(it)}
+  <section class="sec"><h3>Brief for this line</h3>
+   <p class="meta">Copy a plain-text summary for a file note or an email to a client.${aiReady?" Or let Claude draft a short client note from this line's data only.":""}</p>
+   <div class="row" style="margin-top:12px"><button class="btn" type="button" id="copybrief">Copy brief</button>${aiReady?`<button class="btn pri" type="button" id="ainote">Draft client note with AI</button>`:""}<span class="meta" id="briefmsg"></span></div>
+   <div id="noteout"></div>
+  </section>
+ </article>`;
  for(const id of ["cv","cc","cm","cp"])$("#"+id).addEventListener("input",calc);
  calc();
  const t=$("#nlt");
  const nf=$("#nlf");
  if(nf)nf.oninput=()=>{const q=nf.value.trim().toLowerCase().replace(/\./g,"");let n=0;for(const tr of document.querySelectorAll("#nlt tr[data-nl]")){const hit=!q||tr.innerText.toLowerCase().replace(/\./g,"").includes(q);tr.hidden=!hit;if(hit)n++}$("#nlc").textContent=q?`${n} shown`:""};
  if(t)t.onclick=ev=>{const tr=ev.target.closest("tr[data-nl]");if(!tr)return;S.nl[nlKey(it.h,p.t)]=+tr.dataset.nl;store.set("nl",S.nl);const y=window.scrollY;renderDetail();window.scrollTo(0,y)};
+ if($("#gochoose"))$("#gochoose").onclick=()=>$("#chooser").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
  $("#toorigin").onclick=()=>{O.hs=it.h;O.exp=p.exp;if(it.h!=="760429"){Object.assign(O,{mats:[{n:"",h:"",v:"",o:"N"}],wo:false,ops:false,mp:false,gdb:false,jew:0,fob:10000})}else Object.assign(O,O_EX());saveO();location.hash="origin"};
  $("#todocs").onclick=()=>{location.hash="documents"};
  $("#copybrief").onclick=()=>copy(brief(it),"#briefmsg");
