@@ -386,6 +386,7 @@ function search(q){
   for(const t of toks){
    const ts=sg(t);
    if(dw.includes(ts))s+=4;
+   else if(ts.length>2&&dw.some(w=>w.startsWith(ts)))s+=3.5;
    else if(ws.includes(ts))s+=3;
    else if(words.some(w=>w.startsWith(t)||(t.length>4&&t.startsWith(w)&&w.length>3)))s+=2;
    else if(hay.includes(t))s+=1;

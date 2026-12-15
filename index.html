@@ -102,13 +102,15 @@ body.home .search .btn{min-width:9.5em}
 body.home .chips{justify-content:center;flex-wrap:wrap;white-space:normal;overflow:visible}
 body:not(.home) header.band{padding-block:14px}
 body:not(.home) header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:center}
-body:not(.home) h1{font-size:26px;white-space:nowrap}
+body:not(.home) h1{font-size:clamp(19px,6.4vw,26px);white-space:nowrap}
 body:not(.home) .sub,body:not(.home) .chips{display:none}
 body:not(.home) .ask{margin-top:0}
 body:not(.home) .dir button{min-height:46px;padding:4px 14px}
 body:not(.home) .qbox input,body:not(.home) .search .btn{min-height:46px}
 @media(max-width:1060px){body:not(.home) header .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){body:not(.home) .ask{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.dir button{padding:6px 10px;font-size:14px}.dir small{font-size:12px}}
+@media(max-width:359px){.dir{flex-direction:column}.dir button+button{border-left:0;border-top:1px solid var(--rule)}}
 .also{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 clamp(24px,3vw,36px);padding-bottom:14px;border-bottom:1px solid var(--line)}
 .also a{color:var(--acc)}
 .also .hs{color:var(--ink);margin-right:4px}
@@ -807,6 +809,7 @@ function search(q){
   for(const t of toks){
    const ts=sg(t);
    if(dw.includes(ts))s+=4;
+   else if(ts.length>2&&dw.some(w=>w.startsWith(ts)))s+=3.5;
    else if(ws.includes(ts))s+=3;
    else if(words.some(w=>w.startsWith(t)||(t.length>4&&t.startsWith(w)&&w.length>3)))s+=2;
    else if(hay.includes(t))s+=1;
