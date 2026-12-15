@@ -57,6 +57,7 @@ header.band{padding-bottom:22px}
 .chips span{color:var(--mute)}
 .chips button{flex:none;border:0;background:none;padding:6px 0;color:var(--teal);text-decoration:underline;text-decoration-color:var(--tealsoft);text-underline-offset:3px;min-height:36px}
 .chips button:hover{text-decoration-color:currentColor}
+.chips a{flex:none;color:var(--mute);margin-left:auto}
 
 /* tabs */
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -66,14 +67,11 @@ nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--teal)}
 main section[hidden]{display:none}
 
-/* lookup: index + answer */
-.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.list{max-height:42vh;overflow-y:auto;border-bottom:1px solid var(--rule)}}
-@media(min-width:901px){.grid>div:first-child{position:sticky;top:64px;max-height:calc(100vh - 84px);overflow-y:auto}}
+/* lookup: search results + answer */
+#res{margin-bottom:clamp(24px,3vw,36px)}
 #rcount{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:14px}
-.list{display:flex;flex-direction:column}
-.list button{flex:none;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 8px;min-height:44px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:32px;max-height:320px;overflow-y:auto;border-bottom:1px solid var(--rule)}
+.list button{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 8px;min-height:44px}
 .list button:hover{background:var(--panel)}
 .list button[aria-current=true]{background:var(--tealbg)}
 .list button[aria-current=true] .hs{color:var(--teal)}
@@ -265,20 +263,20 @@ footer .wrap{max-width:1240px}
 
 <nav aria-label="Sections"><div class="wrap">
   <a href="#lookup" data-t="lookup">Lookup</a>
+  <a href="#products" data-t="products">Products</a>
   <a href="#origin" data-t="origin">Origin check</a>
   <a href="#documents" data-t="documents">Documents</a>
   <a href="#data" data-t="data">Data &amp; sources</a>
 </div></nav>
 
 <main>
-  <section id="v-lookup" class="band"><div class="wrap grid">
-    <div>
-      <div id="aiout"></div>
-      <p class="meta" id="rcount"></p>
-      <div class="list" id="results"></div>
-    </div>
+  <section id="v-lookup" class="band"><div class="wrap">
+    <div id="aiout"></div>
+    <div id="res" hidden><p class="meta" id="rcount"></p><div class="list" id="results"></div></div>
     <div id="detail"></div>
   </div></section>
+
+  <section id="v-products" class="band" hidden><div class="wrap" id="prods"></div></section>
 
   <section id="v-origin" class="band" hidden><div class="wrap">
     <h2>Does the product qualify as originating?</h2>

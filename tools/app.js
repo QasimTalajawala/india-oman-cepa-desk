@@ -335,11 +335,14 @@ function pickNational(q){
 
 /* ---------- lookup ---------- */
 function renderResults(){
- const r=search(S.q);
- $("#rcount").textContent=S.q.trim()?`${r.length} match${r.length===1?"":"es"} in the ${ITEMS.length}-line sample`:`All ${ITEMS.length} lines in the sample`;
- const p=party(S.dir);
- $("#results").innerHTML=r.length?r.map(i=>`<button data-h="${i.h}" aria-current="${i.h===S.sel}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><br><span class="fl">${esc(p.imp)}: ${esc(sumTxt(i[p.t]).length>48?"varies by national line":sumTxt(i[p.t]))}</span></span></button>`).join(""):`<div class="empty">No line in the sample matches. Try a broader word or the first four digits of the HS code${aiReady?", or use Classify with AI":""}.</div>`;
- if(r.length&&!r.some(i=>i.h===S.sel)&&S.q.trim()){S.sel=r[0].h;store.set("sel",S.sel)}
+ const q=S.q.trim(),r=q?search(S.q):[],p=party(S.dir);
+ $("#res").hidden=!q;
+ if(q){
+  $("#rcount").innerHTML=`${r.length} match${r.length===1?"":"es"} in the ${ITEMS.length}-product sample · <button type="button" class="lnk" id="clrq">Clear search</button>`;
+  $("#results").innerHTML=r.length?r.map(i=>`<button data-h="${i.h}" aria-current="${i.h===S.sel}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumTxt(i[p.t]).length>48?"varies by national line":sumTxt(i[p.t]))}</span></span></button>`).join(""):`<div class="empty">No product in the sample matches. Try a broader word or the first four digits of the HS code${aiReady?", or use Classify with AI":""}, or <a href="#products">browse all ${ITEMS.length} products</a>.</div>`;
+  if(r.length&&!r.some(i=>i.h===S.sel)){S.sel=r[0].h;store.set("sel",S.sel)}
+  $("#clrq").onclick=()=>{S.q="";store.set("q","");$("#q").value="";renderResults()};
+ }
  renderDetail();
 }
 function nlTable(it,p){
@@ -717,7 +720,6 @@ function renderData(){
  const col={v:"var(--teal)",i:"var(--amber)",s:"var(--blue)",p:"var(--red)"};
  const mix=t=>{const g={};for(const it of ITEMS)for(const l of it[t]){const k=l.q||/quota/i.test(l.cond)?"Quota or import limit":catText(l).replace(/ over \d+ years.*| to [\d.]+%.*|, with conditions/,"").replace(/^Duty reduced by \d+%/,"Duty reduced").replace(/^Duty cut\b.*/,"Duty cut from entry into force");g[k]=(g[k]||0)+1}return Object.entries(g).sort((a,b)=>b[1]-a[1])};
  const mixHtml=(t,n)=>mix(t).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/n*100}%"></i><span>${v}</span></div>`).join("");
- const fl=$("#dflow")?$("#dflow").value:"all",fs=$("#dfind")?$("#dfind").value:"";
  const phased=ITEMS.reduce((n,it)=>n+[...it.in,...it.om].filter(l=>l.ns==="i").length,0);
  $("#data").innerHTML=`
  <h2>${ITEMS.length} traded products, ${NL_IN+NL_OM} national tariff lines, checked against the official schedules</h2>
@@ -760,15 +762,6 @@ function renderData(){
   ${[["18 Dec 2025","CEPA signed in Muscat. One report gives 24 July 2025 instead; most sources give 18 December."],["15 Feb 2026","Oman ratifies by Royal Decree No. 30/2026"],["29 May 2026","Rules of origin notified in India: Notification 48/2026-Customs (N.T.)"],["31 May 2026","India's tariff concessions notified: Notification 20/2026-Customs"],["1 Jun 2026","Entry into force; concessions and origin rules apply"],["Jul 2026","DGFT notifies the TRQ allocation procedure"],["31 Dec 2026","Hackathon submission deadline"],["By 1 Jun 2028","Review of the product-specific rules due (within 2 years of entry into force, Annex 3B Rule 2)"]].map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join("")}
  </div>
 
- <h3 style="margin-top:28px">All products</h3>
- <div class="filters">
-  <select id="dflow" aria-label="Filter by trade flow"><option value="all">All flows</option><option value="IO" ${fl==="IO"?"selected":""}>India → Oman</option><option value="OI" ${fl==="OI"?"selected":""}>Oman → India</option></select>
-  <input id="dfind" type="search" placeholder="Filter by HS or word" value="${esc(fs)}" aria-label="Filter products">
- </div>
- <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>FY ${FY}, US$ m: India → Oman · Oman → India</th><th>Oman: base → CEPA</th><th>India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
- ${ITEMS.filter(i=>(fl==="all"||i.f===fl||i.f==="B")&&(!fs||(i.h+" "+i.d+" "+i.k).toLowerCase().includes(fs.toLowerCase().replace(/\./g,"")))).map(i=>`<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td>${esc(i.d)}</td><td>${(t=>[t[0],t[2]].map(v=>v?(v>=10?v.toFixed(1):v.toFixed(2)):"–").join(" · "))(TRADE.rows[i.h]||[])}</td><td>${esc(sumTxt(i.om))}</td><td>${esc(sumTxt(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`).join("")}
- </tbody></table></div>
-
  <h3 style="margin-top:28px">Sources</h3>
  <ol class="srcs">${Object.values(SRC).map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("")}</ol>
 
@@ -783,12 +776,29 @@ function renderData(){
   <li>AI classification is a suggestion. Final classification is the declarant's responsibility.</li>
   <li>Built only from public sources. No confidential client or employer data was used.</li>
  </ul>`;
- $("#dflow").onchange=renderData;
- $("#dfind").oninput=()=>{const pos=$("#dfind").selectionStart;renderData();const f=$("#dfind");f.focus();try{f.setSelectionRange(pos,pos)}catch(e){}};
+}
+function renderProducts(){
+ const fl=$("#pflow")?$("#pflow").value:"all",fs=$("#pfind")?$("#pfind").value:"";
+ const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
+ const L=ITEMS.filter(i=>(fl==="all"||i.f===fl||i.f==="B")&&(!fs||(i.h+" "+i.d+" "+i.k).toLowerCase().includes(fs.toLowerCase().replace(/\./g,"")))).sort((a,b)=>tv(b)-tv(a));
+ const num=v=>v?(v>=10?v.toFixed(1):v.toFixed(2)):"–";
+ $("#prods").innerHTML=`<h2>The ${ITEMS.length} products in the sample</h2>
+ <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Ranked by two-way trade in FY ${FY} (DGCI&amp;S). Select an HS code to open its lookup.</p>
+ <div class="filters" style="margin-top:18px">
+  <select id="pflow" aria-label="Filter by trade flow"><option value="all">All flows</option><option value="IO" ${fl==="IO"?"selected":""}>India → Oman</option><option value="OI" ${fl==="OI"?"selected":""}>Oman → India</option></select>
+  <input id="pfind" type="search" placeholder="Filter by HS or word" value="${esc(fs)}" aria-label="Filter products">
+  <span class="meta" style="align-self:center">${L.length} shown</span>
+ </div>
+ <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>FY ${FY}, US$ m: India → Oman · Oman → India</th><th>Oman: base → CEPA</th><th>India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
+ ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td>${esc(i.d)}</td><td>${num(t[0])} · ${num(t[2])}</td><td>${esc(sumTxt(i.om))}</td><td>${esc(sumTxt(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
+ </tbody></table></div>
+ <p class="src">Sources: ${srcl(["ts","a2a","a2b","a3b"])}</p>`;
+ $("#pflow").onchange=renderProducts;
+ $("#pfind").oninput=()=>{const pos=$("#pfind").selectionStart;renderProducts();const f=$("#pfind");f.focus();try{f.setSelectionRange(pos,pos)}catch(e){}};
 }
 
 /* ---------- routing & events ---------- */
-const VIEWS=["lookup","origin","documents","data"];
+const VIEWS=["lookup","products","origin","documents","data"];
 function route(){
  let h=location.hash.slice(1);
  if(/^hs-\d{6}$/.test(h)&&byH[h.slice(3)]){S.sel=h.slice(3);store.set("sel",S.sel);S.q="";$("#q").value="";h="lookup"}
@@ -799,6 +809,7 @@ function route(){
  if(h==="origin")renderOrigin();
  if(h==="documents")renderDocs();
  if(h==="data")renderData();
+ if(h==="products")renderProducts();
 }
 function setDir(d){
  S.dir=d;store.set("dir",d);
@@ -811,7 +822,7 @@ $("#sform").onsubmit=ev=>{ev.preventDefault();runQ($("#q").value);$("#aiout").in
 $("#q").oninput=()=>{runQ($("#q").value);renderResults()};
 $("#aibtn").onclick=()=>{if(location.hash&&location.hash!=="#lookup")location.hash="lookup";aiClassify()};
 const EX=[["Urea","OI"],["LLDPE film grade","OI"],["0804.10.10","OI"],["Basmati rice","IO"],["Aluminium profiles","IO"],["Ceramic tiles","IO"]];
-$("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button" data-ex="${esc(t)}" data-d="${d}">${esc(t)}</button>`).join(""));
+$("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button" data-ex="${esc(t)}" data-d="${d}">${esc(t)}</button>`).join("")+`<a href="#products">Browse all ${ITEMS.length} products</a>`);
 $("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;runQ(b.dataset.ex);const r=search(S.q);if(r[0]){S.sel=r[0].h;store.set("sel",S.sel)}$("#aiout").innerHTML="";if(location.hash&&location.hash!=="#lookup")location.hash="lookup";setDir(b.dataset.d)};
 document.addEventListener("click",ev=>{const b=ev.target.closest("[data-h]");if(b&&(b.closest("#results")||b.closest("#aiout"))){S.sel=b.dataset.h;store.set("sel",S.sel);for(const x of document.querySelectorAll("#results button"))x.setAttribute("aria-current",x.dataset.h===S.sel);renderDetail();if(window.innerWidth<860)$("#detail").scrollIntoView({behavior:"smooth",block:"start"})}});
 window.addEventListener("hashchange",route);
