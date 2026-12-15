@@ -29,8 +29,7 @@
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1 0 auto}
-body::before{content:"";display:block;height:4px;flex:none;background:linear-gradient(90deg,var(--omr) 0 20%,var(--fgreen) 20% 40%,var(--saf) 40%)}
-:root[data-dir=OI] body::before{background:linear-gradient(90deg,var(--omr) 0 60%,var(--fgreen) 60% 80%,var(--saf) 80%)}
+body::before{content:"";display:block;height:4px;flex:none;background:var(--accf);transition:background-color .3s ease}
 .mark{width:1.15em;height:.92em;vertical-align:-.06em;margin-right:.3em;color:var(--accf)}
 :root[data-dir=IO] .mark{transform:scaleX(-1)}
 body.home .mark{display:none}
