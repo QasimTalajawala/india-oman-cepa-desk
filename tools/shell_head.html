@@ -17,9 +17,9 @@
 --amber:light-dark(#93601b,#e3b660);--ambg:light-dark(#fbf4e6,#2a2314);
 --red:light-dark(#a63a33,#ff9a90);--redbg:light-dark(#fbeceb,#3a1a1c);--blue:light-dark(#3b5a8c,#a3bce8);
 --base:light-dark(#c6cac7,#3a4842);--onteal:light-dark(#ffffff,#0c1412);
---far:light-dark(#efe7d8,#18221e);--near:light-dark(#e2d4b8,#202c26);--fort:light-dark(#d3c09c,#2c3a33);--fortsh:light-dark(#bea886,#25312b);
+--far:light-dark(#efe7d8,#18221e);--near:light-dark(#e2d4b8,#202c26);
 --land:light-dark(#d9e7da,#1b2e24);--palm:light-dark(#5a8a6e,#3f6c53);--sea1:light-dark(#e8f1ec,#111d19);--sea2:light-dark(#d3e5dc,#0e1915);
---wave:light-dark(#ffffff,#22362e);--gate:light-dark(#e8d7b0,#2f3c35);--gatesh:light-dark(#d4bf93,#28342e);--gatedk:light-dark(#b9a173,#1e2823);--sun:light-dark(#e9b46c,#7d6236);--hull:light-dark(#6e5236,#6b5a46);--hulll:light-dark(#a98863,#8a765e);
+--wave:light-dark(#ffffff,#22362e);--gate:light-dark(#e8d7b0,#2f3c35);--gatesh:light-dark(#d4bf93,#28342e);--gatedk:light-dark(#b9a173,#1e2823);--fort:light-dark(#e3cfa5,#2f3c35);--fortsh:light-dark(#ceb68a,#28342e);--fortdk:light-dark(#b39a6c,#1e2823);--sun:light-dark(#e9b46c,#7d6236);--hull:light-dark(#6e5236,#6b5a46);--hulll:light-dark(#a98863,#8a765e);
 --sail:light-dark(#fbf6ec,#a9a293);--sailsh:light-dark(#e6dbc6,#8b8475);--refl:light-dark(#bcd6ca,#18281f);
 --accf:#ff9933;--ondirc:#14161a;--acc:light-dark(#b35900,#ffb366);--accd:light-dark(#d97400,#ffad5c);--accbg:light-dark(#fff4e8,#2b2012);--accsoft:light-dark(#ffcf9e,#6b4a22);
 --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -36,6 +36,7 @@ main{flex:1 0 auto}
 body.home .mark{display:none}
 .scene{display:none;flex:none;line-height:0}
 .scene svg{display:block;width:100%;height:clamp(130px,min(19vw,25vh),250px)}
+@media(max-width:820px){.scene svg{height:auto}}
 body.home .scene{display:block}
 .hs,td,input,.figs dd,.out b,.path,.yrs,.hb,.kpi b,.bar,.timeline b,.hero{font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.005em}
@@ -351,17 +352,25 @@ ol.srcs li{margin:6px 0;font-size:15px}
 </main>
 <div class="scene" aria-hidden="true"><svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
  <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient></defs>
- <circle cx="1010" cy="152" r="48" style="fill:var(--sun)"/>
- <path d="M0 152 L0 96 L58 74 L112 90 L172 56 L236 88 L292 70 L362 100 L432 92 L520 132 L566 152Z" style="fill:var(--far)"/>
- <path d="M172 56 L150 152 L112 90Z M292 70 L270 152 L236 88Z" style="fill:var(--near);opacity:.35"/>
- <path d="M0 152 L0 120 C60 106 120 114 172 102 C222 92 272 98 332 114 C382 124 424 140 474 152Z" style="fill:var(--near)"/>
- <path d="M300 102 L298 76 L326 76 L328 106Z" style="fill:var(--fort)"/>
- <path d="M300 102 L298 76 L310 76 L310 104Z" style="fill:var(--fortsh)"/>
- <path d="M296 76 h34 v-5 h-5 v3 h-5 v-3 h-5 v3 h-5 v-3 h-5 v3 h-4 v-3 h-5Z" style="fill:var(--fort)"/>
- <path d="M310 106 v-8 a3 3 0 0 1 6 0 v8Z" style="fill:var(--fortsh)"/>
- <path d="M328 106 L328 92 L370 92 L372 116Z" style="fill:var(--fort)"/>
- <path d="M328 92 h44 v-4 h-5 v2 h-6 v-2 h-6 v2 h-6 v-2 h-6 v2 h-6 v-2 h-9Z" style="fill:var(--fort)"/>
- <path d="M880 152 C960 146 1040 143 1120 139 C1220 134 1330 138 1440 132 L1440 152Z" style="fill:var(--land)"/>
+ <circle cx="720" cy="140" r="62" style="fill:var(--sun)"/>
+ <path d="M0 152 L0 100 L58 84 L118 98 L176 72 L236 96 L298 82 L366 104 L436 100 L520 136 L556 152Z" style="fill:var(--far)"/>
+ <path d="M176 72 L156 152 L118 98Z M298 82 L278 152 L236 96Z" style="fill:var(--near);opacity:.35"/>
+ <path d="M884 152 C930 130 984 112 1044 106 C1104 100 1146 86 1206 90 C1266 94 1322 82 1382 86 C1410 88 1430 92 1440 94 L1440 152Z" style="fill:var(--far)"/>
+ <path d="M0 152 L0 126 C70 116 140 122 200 118 C262 114 330 118 390 128 C432 136 460 144 480 152Z" style="fill:var(--near)"/>
+ <path d="M960 152 C980 144 1010 136 1050 130 C1110 122 1180 124 1240 122 C1310 120 1380 126 1440 122 L1440 152Z" style="fill:var(--land)"/>
+ <g class="fort">
+  <rect x="104" y="118" width="196" height="7" style="fill:var(--fortsh)"/>
+  <rect x="166" y="92" width="102" height="27" style="fill:var(--fort)"/>
+  <path d="M166 92 h102 v-5 h-6 v3 h-7 v-3 h-7 v3 h-7 v-3 h-7 v3 h-7 v-3 h-7 v3 h-7 v-3 h-7 v3 h-7 v-3 h-7 v3 h-7 v-3 h-7 v3 h-7 v-3 h-6Z" style="fill:var(--fort)"/>
+  <path d="M116 119 L121 62 L168 62 L172 119Z" style="fill:var(--fort)"/>
+  <path d="M116 119 L121 62 L137 62 L135 119Z" style="fill:var(--fortsh)"/>
+  <path d="M119 62 h52 v-7 h-6 v4 h-6 v-4 h-6 v4 h-6 v-4 h-6 v4 h-6 v-4 h-6 v4 h-5 v-4 h-5Z" style="fill:var(--fort)"/>
+  <rect x="262" y="76" width="30" height="43" style="fill:var(--fort)"/>
+  <rect x="262" y="76" width="9" height="43" style="fill:var(--fortsh)"/>
+  <path d="M260 76 h34 v-6 h-5 v3 h-6 v-3 h-6 v3 h-6 v-3 h-6 v3 h-5Z" style="fill:var(--fort)"/>
+  <path d="M206 119 V104 A9 9 0 0 1 224 104 V119Z" style="fill:var(--fortdk)"/>
+  <path d="M146 76 v9 M146 96 v9 M277 88 v8 M188 100 v6 M246 100 v6" style="stroke:var(--fortdk);stroke-width:3;stroke-linecap:round"/>
+ </g>
  <g class="gate">
   <rect x="1150" y="133" width="180" height="7" style="fill:var(--gatesh)"/>
   <rect x="1166" y="104" width="24" height="31" style="fill:var(--gate)"/><rect x="1290" y="104" width="24" height="31" style="fill:var(--gatesh)"/>
@@ -379,8 +388,8 @@ ol.srcs li{margin:6px 0;font-size:15px}
   <path d="M1198 95 h6 M1276 95 h6 M1232 92 h16" style="stroke:var(--gatedk);stroke-width:2;stroke-linecap:round;opacity:.6"/>
  </g>
  <rect x="0" y="152" width="1440" height="88" fill="url(#sea)"/>
- <path d="M984 164 h52 M994 174 h32 M1002 184 h16" style="stroke:var(--sun);stroke-width:2.5;stroke-linecap:round;opacity:.55"/>
- <path d="M70 178 h64 M210 200 h44 M330 186 h90 M470 216 h56 M870 206 h60 M1140 182 h74 M1250 212 h90 M560 226 h40" style="stroke:var(--wave);stroke-width:2;stroke-linecap:round;opacity:.8"/>
+ <path d="M690 166 h60 M700 176 h40 M710 186 h20" style="stroke:var(--sun);stroke-width:2.5;stroke-linecap:round;opacity:.5"/>
+ <path d="M70 178 h64 M210 200 h44 M330 186 h90 M470 216 h56 M870 206 h60 M1020 182 h74 M1250 212 h90 M1150 196 h50" style="stroke:var(--wave);stroke-width:2;stroke-linecap:round;opacity:.8"/>
  <g class="dhow">
  <ellipse cx="712" cy="194" rx="118" ry="7" style="fill:var(--refl)"/>
  <path d="M698 74 L698 46" style="stroke:var(--hull);stroke-width:2;stroke-linecap:round"/>
