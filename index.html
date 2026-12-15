@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#ffffff,#0c1412);--ink:light-dark(#14161a,#e6ece8);--mute:light-dark(#5b6168,#9cada5);
 --line:light-dark(#dde0de,#24322c);--rule:light-dark(#14161a,#c8d3cd);--panel:light-dark(#f4f6f4,#121d19);
 --teal:light-dark(#1d5b46,#86c9a6);--tealbg:light-dark(#eaf2ed,#12261d);
@@ -24,7 +24,8 @@
 --accf:#ff9933;--ondirc:#14161a;--acc:light-dark(#b35900,#ffb366);--accd:light-dark(#d97400,#ffad5c);--accbg:light-dark(#fff4e8,#2b2012);--accsoft:light-dark(#ffcf9e,#6b4a22);
 --serif:"Libre Caslon Text",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-dir=OI]{--accf:#db161b;--ondirc:#ffffff;--acc:light-dark(#c8151b,#ff8f91);--accd:light-dark(#db161b,#ff7b7e);--accbg:light-dark(#fdeeee,#2e1517);--accsoft:light-dark(#f3b3b4,#6e2b2d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* light by default; dark only when the visitor picks it (the choice is kept in this browser) */
+:root[data-mode=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
@@ -122,7 +123,7 @@ body:not(.home) .qbox input,body:not(.home) .search .btn{min-height:46px}
 /* tabs */
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
 nav .wrap{display:flex;gap:28px;overflow-x:auto}
-body.home nav{position:static;border-bottom:0}
+body.home nav{position:static;border-bottom:0;z-index:auto}
 body.home nav .wrap{justify-content:center;flex-wrap:wrap;gap:0 26px;overflow:visible}
 body.home nav a[data-t=lookup]{display:none}
 body.home #v-lookup{padding-block:0 12px}
@@ -130,6 +131,10 @@ nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:500;padding:1
 nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--accf)}
 main section[hidden]{display:none}
+.themebtn{flex:none;margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mute);font-size:14px;font-weight:500;padding:8px 0;min-height:44px}
+.themebtn:hover{color:var(--ink)}
+.themebtn svg{width:15px;height:15px}
+body.home .themebtn{position:absolute;top:10px;right:max(5vw,16px);z-index:11}
 
 /* lookup: search results + answer */
 #rcount{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:14px}
@@ -312,13 +317,14 @@ ol.srcs li{margin:6px 0;font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>try{if(JSON.parse(localStorage.getItem("cepa.mode"))==="dark")document.documentElement.dataset.mode="dark"}catch(e){}</script>
 </head>
 <body>
 <header class="band"><div class="wrap">
   <div>
     <a href="#" class="brand" id="brand"><h1><svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 21 C10 29 29 29 37 21 L39 18 C29 23 12 23 1 19Z" fill="currentColor"/><path d="M10 2 L33 16 C27 19 21 20 15 21 C13 14 12 8 10 2Z" fill="currentColor" opacity=".55"/><path d="M8 1 L35 17 M20 22 L19 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>India–Oman CEPA Desk</h1></a>
     <p class="sub">Import duty, rules of origin and documents, in one search.</p>
-    <p class="tagf"><b>157 products</b><span>·</span><b>All of ICAI's top 100 exports</b><span>·</span><b>In force since 1 June 2026</b></p>
+    <p class="tagf"><b>157 products</b><span>·</span><b>Official CEPA schedules</b><span>·</span><b>In force since 1 June 2026</b></p>
   </div>
   <div class="ask">
     <div class="dir" role="group" aria-label="Direction of trade">
@@ -343,6 +349,7 @@ ol.srcs li{margin:6px 0;font-size:15px}
   <a href="#origin" data-t="origin">Origin check</a>
   <a href="#documents" data-t="documents">Documents</a>
   <a href="#data" data-t="data">Data &amp; sources</a>
+  <button type="button" id="themebtn" class="themebtn" aria-pressed="false">Dark mode</button>
 </div></nav>
 
 <main>
@@ -1368,6 +1375,10 @@ $("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button
 $("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);document.documentElement.dataset.dir=S.dir;for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
 document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
 window.addEventListener("hashchange",()=>route(true));
+const MOON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="currentColor"/></svg>',SUN='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+function setMode(m){document.documentElement.dataset.mode=m;store.set("mode",m);const b=$("#themebtn");b.innerHTML=m==="dark"?SUN+" Light mode":MOON+" Dark mode";b.setAttribute("aria-pressed",String(m==="dark"))}
+setMode(store.get("mode","light")==="dark"?"dark":"light");
+$("#themebtn").onclick=()=>setMode(document.documentElement.dataset.mode==="dark"?"light":"dark");
 
 setDir(S.dir);
 initAI();

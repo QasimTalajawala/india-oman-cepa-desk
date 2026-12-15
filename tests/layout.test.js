@@ -6,7 +6,7 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
  for(const cs of ['light','dark'])for(const w of [360,768,1024,1440]){
   const pg=await b.newPage({viewport:{width:w,height:900},colorScheme:cs});
   pg.on('pageerror',e=>issues.push(`${cs} ${w} pageerror ${e.message}`));pg.on('console',m=>{if(m.type()==='error')issues.push(`${cs} ${w} console ${m.text()}`)});
-  await pg.goto(URL);await pg.waitForTimeout(300);
+  await pg.goto(URL);await pg.waitForTimeout(300);if(cs==='dark')await pg.click('#themebtn');
   for(const dir of ['IO','OI']){await pg.click('#d-'+dir);
    for(const v of views){await pg.evaluate(v=>{location.hash=v},v);await pg.waitForTimeout(60);
     // open every collapsible so hidden content is checked too

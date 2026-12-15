@@ -940,6 +940,10 @@ $("#chips").insertAdjacentHTML("beforeend",EX.map(([t,d])=>`<button type="button
 $("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)return;$("#q").value=b.dataset.ex;S.dir=b.dataset.d;store.set("dir",S.dir);document.documentElement.dataset.dir=S.dir;for(const x of document.querySelectorAll(".dir button"))x.setAttribute("aria-pressed",x.dataset.dir===S.dir);doSearch(b.dataset.ex)};
 document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
 window.addEventListener("hashchange",()=>route(true));
+const MOON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="currentColor"/></svg>',SUN='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+function setMode(m){document.documentElement.dataset.mode=m;store.set("mode",m);const b=$("#themebtn");b.innerHTML=m==="dark"?SUN+" Light mode":MOON+" Dark mode";b.setAttribute("aria-pressed",String(m==="dark"))}
+setMode(store.get("mode","light")==="dark"?"dark":"light");
+$("#themebtn").onclick=()=>setMode(document.documentElement.dataset.mode==="dark"?"light":"dark");
 
 setDir(S.dir);
 initAI();

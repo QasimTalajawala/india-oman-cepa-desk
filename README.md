@@ -16,6 +16,7 @@ Type a product or an HS code. The tool returns the import duty with and without 
 - **Documents**: a step-by-step checklist for each direction, each step citing the article it comes from.
 - **Products**: all 157 products, ranked by two-way trade, with their treatment on both sides. An "ICAI top 100 exports" filter lists the products in the order of ICAI's list.
 - **Data & sources**: what was verified and how, coverage, key dates, sources, limits and the disclaimer.
+- **Light by default**, with a Dark mode switch beside the tabs. The choice is kept in the visitor's browser.
 - **AI** (when opened inside Claude): Claude classifies a free-text description to an HS code under the General Rules of Interpretation, using search tools over the dataset, and drafts a short client note from one line's data. The AI never supplies rates: every rate and rule shown comes from the official schedules in the dataset. Outside Claude the AI buttons are hidden and everything else works.
 
 ## Coverage
