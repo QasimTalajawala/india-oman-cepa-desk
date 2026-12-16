@@ -1255,8 +1255,7 @@ function renderOrigin(){
  if(p.mp)qs.push(yn("mp","Was the steel melted and first poured into shape in India or Oman?",""));
  if(p.gdb)qs.push(yn("gdb","Are these certified Oman or India good delivery gold bars?",""));
  if(p.jew)qs.push(`<div class="oqn"><p class="oq"><label for="ojew" style="font-size:inherit;color:inherit">What kind of article is it?</label></p><select id="ojew" class="osel">${p.jew.o.map((x,i)=>`<option value="${i}" ${i===(O.jew|0)?"selected":""}>${esc(x[0])}</option>`).join("")}</select></div>`);
- if(!(p.wo&&O.wo!=="n")&&!p.mp&&!p.gdb)qs.push(yn("imp","Does it contain imported materials?",`Count only materials from outside India and Oman: those from ${imp} count as local. Leave out fuel, tools and catalysts.`));
- if(p.wo&&O.wo==="n")qs.push(yn("imp","Does it contain imported materials?",`Count only materials from outside India and Oman: those from ${imp} count as local.`));
+ if(p.wo?O.wo==="n":!p.mp&&!p.gdb)qs.push(yn("imp","Does it contain imported materials?",`Count only materials from outside India and Oman: those from ${imp} count as local.${p.wo?"":" Leave out fuel, tools and catalysts."}`));
  const showMats=O.imp==="y"&&!p.mp&&!p.gdb;
  const {head,bar,res}=oResult(e,imp);
  $("#ocard").innerHTML=`

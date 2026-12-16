@@ -22,11 +22,15 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
  console.log('bad',bad.length,bad.slice(0,15));
  // origin for each
  await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(100);
- const ob=[];
+ const ob=[],dup=[];
  const verdicts={};
  for(const h of codes){await pg.evaluate(h=>{location.hash='hs-'+h},h);await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(10);
   // answer every question this product asks, list one imported material, and read the answer with the legal detail open
-  for(const [q,v] of [['wo','n'],['ops','y'],['mp','y'],['gdb','y'],['imp','y']])if(await pg.$(`[data-q=${q}][data-v=${v}]`)){await pg.click(`[data-q=${q}][data-v=${v}]`);await pg.waitForTimeout(5)}
+  // no question may appear twice, at any step
+  const dupCheck=async st=>{const d=await pg.evaluate(()=>{const t=[...document.querySelectorAll('#ocard .oq')].map(x=>x.textContent.trim());return t.filter((x,i)=>t.indexOf(x)!==i)});if(d.length)dup.push(h+' after '+st+': '+d[0])};
+  await dupCheck('opening');
+  for(const [q,v] of [['wo','n'],['ops','y'],['mp','y'],['gdb','y'],['imp','y']])if(await pg.$(`[data-q=${q}][data-v=${v}]`)){await pg.click(`[data-q=${q}][data-v=${v}]`);await pg.waitForTimeout(5);await dupCheck(q+'='+v)}
+  if(await pg.$('[data-q=wo][data-v=y]')){await pg.click('[data-q=wo][data-v=y]');await pg.waitForTimeout(5);await dupCheck('wo=y');await pg.click('[data-q=wo][data-v=n]');await pg.waitForTimeout(5)}
   if(await pg.$('#ofob')){await pg.fill('#ofob','10000');await pg.dispatchEvent('#ofob','change');await pg.fill('#mt tr[data-i="0"] [data-k="n"]','Test input');await pg.dispatchEvent('#mt tr[data-i="0"] [data-k="n"]','change');await pg.fill('#mt tr[data-i="0"] [data-k="h"]','999999');await pg.dispatchEvent('#mt tr[data-i="0"] [data-k="h"]','change');await pg.fill('#mt tr[data-i="0"] [data-k="v"]','3000');await pg.dispatchEvent('#mt tr[data-i="0"] [data-k="v"]','change')}
   await pg.evaluate(()=>{for(const d of document.querySelectorAll('#ocard details'))d.open=true});
   const t=await pg.evaluate(()=>document.querySelector('#ocard').innerText);if(/undefined|NaN|\[object|null/.test(t))ob.push(h);
@@ -34,6 +38,7 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
   await pg.click('#oex');await pg.waitForTimeout(5)}
  console.log('origin verdicts with 30% imported content',JSON.stringify(verdicts));
  console.log('origin bad',ob);
+ console.log('repeated questions',dup.length,dup.slice(0,10));
  await pg.evaluate(()=>{location.hash='hs-760429'});await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(50);await pg.click('#oex');await pg.waitForTimeout(50);
  console.log('EXAMPLE:',(await pg.evaluate(()=>document.querySelector('#ores').innerText)).replace(/\s+/g,' '));
  for(const v of ['documents','data']){await pg.evaluate(v=>{location.hash=v},v);await pg.waitForTimeout(100);const t=await pg.evaluate(v=>document.querySelector('#v-'+v).innerText,v);if(/undefined|NaN|\[object/.test(t))console.log('BAD in',v)}
