@@ -652,7 +652,7 @@ const O_EX=()=>({hs:"760429",fob:10000,ops:"y",wo:null,mp:null,gdb:null,jew:0,im
  {n:"Bar offcuts bought in",h:"760429",v:400},
  {n:"Silicon (alloying)",h:"280469",v:260},
  {n:"Magnesium (alloying)",h:"810411",v:180}]});
-const O_BLANK=h=>({hs:h,fob:"",ops:null,wo:null,mp:null,gdb:null,jew:0,imp:null,meth:"down",vom:"",lab:"",ovh:"",mats:[{n:"",h:"",v:""}]});
+const O_BLANK=h=>({hs:h,fob:"",ops:null,wo:null,mp:null,gdb:null,wt:null,jew:0,imp:null,meth:"down",vom:"",lab:"",ovh:"",mats:[{n:"",h:"",v:""}]});
 const O_ALL=store.get("o4",{});
 const O={};
 function loadO(h){for(const k of Object.keys(O))delete O[k];Object.assign(O,JSON.parse(JSON.stringify(O_ALL[h]||(h==="760429"?O_EX():O_BLANK(h)))));O.hs=h}
@@ -660,6 +660,11 @@ const saveO=()=>{O_ALL[O.hs]=JSON.parse(JSON.stringify(O));store.set("o4",O_ALL)
 const LV={CTSH:{w:"six-digit HS code",n:6,legal:"Change of subheading (CTSH)"},CTH:{w:"four-digit HS heading",n:4,legal:"Change of heading (CTH)"},CC:{w:"HS chapter (first two digits)",n:2,legal:"Change of chapter (CC)"}};
 const adjOf=c=>c==="India"?"Indian":"Omani";
 const pc=v=>(Math.round(v*10)/10).toLocaleString()+"%";
+// shown next to a threshold it misses: round away from the threshold, so 39.96% never reads as "40%"
+const pcDown=v=>(Math.floor(v*10+1e-9)/10).toLocaleString()+"%",pcUp=v=>(Math.ceil(v*10-1e-9)/10).toLocaleString()+"%";
+const amt=x=>{const v=+x;return isFinite(v)&&v>0?v:0};
+const hs6=m=>String(m.h||"").replace(/\D/g,"").slice(0,6);
+const TEX=h=>+h.slice(0,2)>=50&&+h.slice(0,2)<=63;
 function ruleSimple(p,exp){
  if(p.wo)return `It must be wholly obtained in ${exp}: grown, born and raised, caught, fished, mined or extracted there. Imported content of up to 10% of the price is tolerated.`;
  if(p.mp)return "The steel must have been melted and first poured into shape in India or Oman.";
@@ -670,12 +675,14 @@ function ruleSimple(p,exp){
  return t[0].toUpperCase()+t.slice(1)+".";
 }
 function evalO(){
- const it=byH[O.hs],p=it.psr,fob=+O.fob||0,exp=O.exp;
- const mats=O.imp==="y"?O.mats.filter(m=>(m.n||"").trim()||m.h||+m.v):[];
- const vnm=mats.reduce((a,m)=>a+(+m.v||0),0);
+ const it=byH[O.hs],p=it.psr,fob=amt(O.fob),exp=O.exp;
+ const mats=O.imp==="y"?O.mats.filter(m=>(m.n||"").trim()||hs6(m)||String(m.v??"").trim()):[];
+ const vnm=mats.reduce((a,m)=>a+amt(m.v),0);
+ const ask=t=>({s:"na",t});
  const nm=m=>"‘"+((m.n||"").trim()||m.h||"a material")+"’";
  const pre=[],legal=[];
- const ask=t=>({s:"na",t});
+ const noCost=ms=>{const x=ms.filter(m=>!amt(m.v));return x.length?ask(`Add the cost of ${x.map(nm).join(", ")}: its CIF value when imported.`):null};
+ let wtQ=null;
  // minimal operations (Art. 3.6) apply to everything except wholly obtained goods
  if(!p.wo){
   if(O.ops==="n")pre.push({s:"no",t:`Packing, labelling, sorting or simple mixing in ${exp} does not make goods ${adjOf(exp)} under the CEPA.`});
@@ -692,7 +699,8 @@ function evalO(){
   else if(O.imp==null)r=ask("Say whether it contains imported materials.");
   else if(O.imp==="n")r={s:"ok",t:"All of its materials come from India or Oman, which count as local."};
   else if(!fob)r=ask("Enter the selling price (FOB).");
-  else r=vnm<=fob*0.1?{s:"ok",t:`Imported content is ${pc(vnm/fob*100)} of the price, within the 10% the rules tolerate.`}:{s:"no",t:`Imported content is ${pc(vnm/fob*100)} of the price; for this product no more than 10% is tolerated.`};
+  else if(!mats.length)r=ask("List the imported materials and their cost.");
+  else r=noCost(mats)||(vnm<=fob*0.1+1e-9?{s:"ok",t:`Imported content is ${pc(vnm/fob*100)} of the price, within the 10% the rules tolerate.`}:{s:"no",t:`Imported content is ${pcUp(vnm/fob*100)} of the price; for this product no more than 10% is tolerated.`});
   legal.push(["Wholly obtained (Art. 3.3, 3.4; de minimis Art. 3.5.2)",r]);
   const v=pre.some(x=>x.s==="no")||r.s==="no"?"no":pre.some(x=>x.s==="na")||r.s==="na"?"na":"ok";
   return {v,R:[...pre,r],legal,ways:null};
@@ -705,14 +713,20 @@ function evalO(){
    if(O.imp==null)r=ask("Say whether it contains imported materials.");
    else if(O.imp==="n")r={s:"ok",t:"It has no imported materials, so the HS-code test is met."};
    else{
-    const miss=mats.filter(m=>!/^\d{6}$/.test(m.h||""));
-    const same=mats.filter(m=>/^\d{6}$/.test(m.h)&&(m.h.slice(0,L.n)===O.hs.slice(0,L.n)||(a.ex||[]).includes(m.h.slice(0,2))));
-    if(miss.length)r=ask(`Add the six-digit HS code of ${miss.map(nm).join(", ")}: it is on the supplier's invoice.`);
+    const miss=mats.filter(m=>hs6(m).length<6);
+    const same=mats.filter(m=>hs6(m).length===6&&(hs6(m).slice(0,L.n)===O.hs.slice(0,L.n)||(a.ex||[]).includes(hs6(m).slice(0,2))));
+    if(!mats.length)r=ask("List the imported materials and their HS codes.");
+    else if(miss.length)r=ask(`Add the HS code of ${miss.map(nm).join(", ")} (at least six digits): it is on the supplier's invoice.`);
     else if(!same.length)r={s:"ok",t:`Every imported material has a different ${L.w} from the product.`};
     else{
-     const v=same.reduce((x,m)=>x+(+m.v||0),0),why=same.map(m=>a.ex&&a.ex.includes(m.h.slice(0,2))?`${nm(m)} comes from chapter ${m.h.slice(0,2)}, which this rule excludes`:`${nm(m)} has the same ${L.w} as the product`).join("; ");
+     const v=same.reduce((x,m)=>x+amt(m.v),0),why=same.map(m=>a.ex&&a.ex.includes(hs6(m).slice(0,2))?`${nm(m)} comes from chapter ${hs6(m).slice(0,2)}, which this rule excludes`:`${nm(m)} has the same ${L.w} as the product`).join("; ");
      if(!fob)r=ask("Enter the selling price (FOB).");
-     else r=v<=fob*0.1?{s:"ok",t:`${why}, but it costs under 10% of the price, which the rules tolerate.`}:{s:"no",t:`${why}, and it costs more than 10% of the price.`};
+     else if(noCost(same))r=noCost(same);
+     else if(v<=fob*0.1+1e-9)r={s:"ok",t:`${why}, but it costs no more than 10% of the price, which the rules tolerate.`};
+     // textiles and clothing: the 10% may be counted by weight instead (Art. 3.5.1(b))
+     else if(TEX(O.hs)){const who=same.map(nm).join(", ");wtQ=who;
+      r=O.wt==="y"?{s:"ok",t:`${why}, but it weighs less than 10% of all the materials, which the rules tolerate for textiles.`}:O.wt==="n"?{s:"no",t:`${why}, and it is more than 10% of both the price and the weight of all the materials.`}:ask(`${why} and costs more than 10% of the price. For textiles the 10% can also be counted by weight: answer the question on weight.`)}
+     else r={s:"no",t:`${why}, and it costs more than 10% of the price.`};
     }
    }
    parts.push([`${LV[a.ctc].legal}${a.ex?` except chapter ${a.ex.join(", ")}`:""}${O.imp==="y"?"; de minimis Art. 3.5":""}`,r]);
@@ -722,9 +736,13 @@ function evalO(){
    if(O.imp==null)r=ask("Say whether it contains imported materials.");
    else if(O.imp==="n"&&!up)r={s:"ok",t:`All of its value is added in India or Oman (at least ${a.va}% is needed).`};
    else if(!fob)r=ask("Enter the selling price (FOB).");
+   else if(up&&a.va<=5)r=ask("The build-up threshold is unclear for this rule: use the standard method.");
+   else if(!up&&!mats.length)r=ask("List the imported materials and their cost.");
+   else if(!up&&noCost(mats))r=noCost(mats);
+   else if(up&&!(amt(O.vom)+amt(O.lab)+amt(O.ovh)))r=ask("Enter the Indian and Omani materials, labour and overheads.");
    else{
-    const va=up?((+O.vom||0)+(+O.lab||0)+(+O.ovh||0))/fob*100:(fob-vnm)/fob*100;
-    r=up&&a.va<=5?ask("The build-up threshold is unclear for this rule: use the standard method."):va>=th?{s:"ok",t:`${pc(va)} of the price is value added in ${exp}; at least ${th}% is needed.`}:{s:"no",t:`Only ${pc(va)} of the price is value added in ${exp}; at least ${th}% is needed.`};
+    const va=up?(amt(O.vom)+amt(O.lab)+amt(O.ovh))/fob*100:(fob-vnm)/fob*100;
+    r=va<0?{s:"no",t:`The imported materials cost more than the selling price, so no value is added in ${exp}. Check the amounts.`}:va>=th-1e-9?{s:"ok",t:`${pc(Math.min(va,100))} of the price is value added in ${exp}; at least ${th}% is needed.`}:{s:"no",t:`Only ${pcDown(va)} of the price is value added in ${exp}; at least ${th}% is needed.`};
    }
    parts.push([`Value addition ${th}% (${up?"build-up":"build-down"}; Art. 3.3, Annex 3B Rule 1)`,r]);
   }
@@ -734,12 +752,13 @@ function evalO(){
  for(const w of ways)for(const x of w.parts)legal.push([(ways.length>1?`Option ${ways.indexOf(w)+1}: `:"")+x[0],x[1]]);
  const win=ways.find(w=>w.s==="ok");
  const v=pre.some(x=>x.s==="no")?"no":pre.some(x=>x.s==="na")?"na":!ways.length||win?"ok":ways.some(w=>w.s==="na")?"na":"no";
- return {v,pre,ways,win,legal,R:null};
+ return {v,pre,ways,win,legal,R:null,wtQ};
 }
 function yn(q,label,help){
  const v=O[q];
- return `<div class="oqn"><p class="oq">${label}</p><div class="yn" role="group" aria-label="${esc(label)}"><button type="button" data-q="${q}" data-v="y" aria-pressed="${v==="y"}">Yes</button><button type="button" data-q="${q}" data-v="n" aria-pressed="${v==="n"}">No</button></div>${help?`<p class="meta oh">${help}</p>`:""}</div>`;
+ return `<div class="oqn"><p class="oq">${esc(label)}</p><div class="yn" role="group" aria-label="${esc(label)}"><button type="button" data-q="${q}" data-v="y" aria-pressed="${v==="y"}">Yes</button><button type="button" data-q="${q}" data-v="n" aria-pressed="${v==="n"}">No</button></div>${help?`<p class="meta oh">${esc(help)}</p>`:""}</div>`;
 }
+const wtHTML=e=>yn("wt",`Does ${e.wtQ||"that material"} weigh less than 10% of all the materials used?`,"For textiles and clothing, the 10% tolerance can be counted by weight instead of value (Art. 3.5.1(b)).");
 function legalRows(e){return e.legal.map(([n,r])=>`<tr><td>${esc(n)}</td><td><span class="pill ${r.s}">${{ok:"Met",no:"Not met",na:"Incomplete"}[r.s]}</span></td><td>${esc(r.t)}</td></tr>`).join("")}
 function oResult(e,imp){
  const exp=O.exp;
@@ -781,11 +800,11 @@ function renderOrigin(){
  const hasVA=!p.wo&&(p.jew||p.alts.some(a=>a.va!=null));
  const qs=[];
  if(p.wo)qs.push(yn("wo",`Is it wholly obtained in ${exp}?`,`Grown, born and raised, caught, fished, mined or extracted there, with no processing of imported inputs.`));
- if(!p.wo)qs.push(yn("ops",`Is it actually made or processed in ${exp}?`,`Answer No if the only work done there is packing, labelling, sorting, simple mixing or simple assembly.`));
+ if(!p.wo)qs.push(yn("ops",`Is it actually made or processed in ${exp}?`,`Answer Yes if it is manufactured in ${exp}, by you or by your supplier. Answer No if the only work done there is packing, labelling, sorting, simple mixing or simple assembly.`));
  if(p.mp)qs.push(yn("mp","Was the steel melted and first poured into shape in India or Oman?",""));
  if(p.gdb)qs.push(yn("gdb","Are these certified Oman or India good delivery gold bars?",""));
  if(p.jew)qs.push(`<div class="oqn"><p class="oq"><label for="ojew" style="font-size:inherit;color:inherit">What kind of article is it?</label></p><select id="ojew" class="osel">${p.jew.o.map((x,i)=>`<option value="${i}" ${i===(O.jew|0)?"selected":""}>${esc(x[0])}</option>`).join("")}</select></div>`);
- if(p.wo?O.wo==="n":!p.mp&&!p.gdb)qs.push(yn("imp","Does it contain imported materials?",`Count only materials from outside India and Oman: those from ${imp} count as local.${p.wo?"":" Leave out fuel, tools and catalysts."}`));
+ if(p.wo?O.wo==="n":!p.mp&&!p.gdb)qs.push(yn("imp","Does it contain imported materials?",`Count only materials made outside India and Oman, and any whose origin you cannot show: materials made in ${imp} count as local.${p.wo?"":" Leave out fuel, tools and catalysts."}`));
  const showMats=O.imp==="y"&&!p.mp&&!p.gdb;
  const {head,bar,res}=oResult(e,imp);
  $("#ocard").innerHTML=`
@@ -801,9 +820,10 @@ function renderOrigin(){
    ${showMats?`<div class="oqn"><p class="oq"><label for="ofob" style="font-size:inherit;color:inherit">What is the selling price of the goods?</label></p><input id="ofob" class="onum" type="number" min="0" step="any" inputmode="decimal" value="${esc(O.fob)}" placeholder="FOB value"><p class="meta oh">The FOB price${it.ch===71?"":" (or ex-works price)"}. Use the same currency for every amount.</p></div>
    <div class="oqn"><p class="oq">List the imported materials</p>
     <div class="scroll"><table class="stack omt" id="mt"><thead><tr><th>Material</th><th>HS code (6 digits)</th><th>Cost</th><th></th></tr></thead><tbody>
-    ${O.mats.map((m,i)=>`<tr data-i="${i}"><td><input aria-label="Material" data-k="n" value="${esc(m.n)}" placeholder="e.g. steel billet"></td><td><input aria-label="HS code" data-k="h" inputmode="numeric" maxlength="6" value="${esc(m.h)}" placeholder="from the invoice"></td><td><input aria-label="Cost" data-k="v" type="number" min="0" step="any" value="${esc(m.v)}"></td><td><button type="button" class="lnk" data-del="${i}" aria-label="Remove material">Remove</button></td></tr>`).join("")}
+    ${O.mats.map((m,i)=>`<tr data-i="${i}"><td><input aria-label="Material" data-k="n" value="${esc(m.n)}" placeholder="e.g. steel billet"></td><td><input aria-label="HS code" data-k="h" inputmode="decimal" maxlength="12" value="${esc(m.h)}" placeholder="from the invoice"></td><td><input aria-label="Cost" data-k="v" type="number" min="0" step="any" value="${esc(m.v)}"></td><td><button type="button" class="lnk" data-del="${i}" aria-label="Remove material">Remove</button></td></tr>`).join("")}
     </tbody></table></div>
     <div class="row" style="margin-top:8px"><button class="btn" id="oadd" type="button">Add a material</button></div>
+    ${TEX(it.h)?`<div id="owt" ${e.wtQ?"":"hidden"}>${wtHTML(e)}</div>`:""}
     ${it.h==="760429"?`<p class="meta oh">Worked example: the primary aluminium (5,600) comes from Oman, which counts as local, so it isn't listed.</p>`:""}
    </div>`:""}
    ${hasVA&&showMats?sec("obu","Another way to count value added",O.meth==="up"?"Build-up method in use":"Optional",`<p class="meta" style="max-width:62ch">Instead of subtracting imported materials from the price, you can add up what comes from India and Oman: local materials, direct labour and direct overheads. The rule's threshold is then five points lower.</p>
@@ -826,7 +846,7 @@ function renderOrigin(){
  $("#obar").onclick=()=>$("#ores").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
  if($("#ojew"))$("#ojew").onchange=ev=>{O.jew=+ev.target.value;re()};
  if($("#ometh"))$("#ometh").onchange=ev=>{O.meth=ev.target.value;re()};
- const live=()=>{saveO();const e2=evalO(),r=oResult(e2,imp),ob=$("#obar"),or=$("#ores");ob.dataset.v=or.dataset.v=e2.v;if(ob.innerHTML!==r.bar)ob.innerHTML=r.bar;or.innerHTML=r.res;if($("#olt"))$("#olt").innerHTML=legalRows(e2)};
+ const live=()=>{saveO();const e2=evalO(),r=oResult(e2,imp),ob=$("#obar"),or=$("#ores");ob.dataset.v=or.dataset.v=e2.v;if(ob.innerHTML!==r.bar)ob.innerHTML=r.bar;or.innerHTML=r.res;if($("#olt"))$("#olt").innerHTML=legalRows(e2);const w=$("#owt");if(w){w.hidden=!e2.wtQ;const h=wtHTML(e2);if(e2.wtQ&&w.innerHTML!==h)w.innerHTML=h}};
  for(const [id,k] of [["ofob","fob"],["ovom","vom"],["olab","lab"],["oovh","ovh"]])if($("#"+id))$("#"+id).oninput=ev=>{O[k]=ev.target.value;live()};
  if($("#mt"))$("#mt").oninput=ev=>{const tr=ev.target.closest("tr[data-i]");if(!tr||!ev.target.dataset.k)return;O.mats[+tr.dataset.i][ev.target.dataset.k]=ev.target.value;live()};
  if($("#oadd"))$("#oadd").onclick=()=>{O.mats.push({n:"",h:"",v:""});re()};

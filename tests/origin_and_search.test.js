@@ -29,6 +29,14 @@ await setRow(0,{v:80});await show('dates 8% imported');
 await pick('300490');await yes('ops');await yes('imp');await fob(10000);await setRow(0,{n:'API',h:'294190',v:7000});await show('pharma build-down');
 await pg.click('details[data-k=obu] summary');await pg.selectOption('#ometh','up');await pg.waitForTimeout(50);
 await pg.fill('#olab','2000');await pg.dispatchEvent('#olab','change');await pg.waitForTimeout(50);await show('pharma build-up');
+// textiles: the 10% tolerance can be met by weight (Art. 3.5.1(b)); the question appears only when needed
+await pick('610910');await yes('ops');await yes('imp');await fob(1000);await setRow(0,{n:'Knitted panels',h:'6109.10',v:50});
+console.log('tee weight question hidden at 5% ::',await pg.evaluate(()=>document.querySelector('#owt').hidden));await show('tee panels 5% (8-digit style code)');
+await setRow(0,{v:200});console.log('tee weight question shown at 20% ::',!(await pg.evaluate(()=>document.querySelector('#owt').hidden)));await show('tee panels 20%, weight unanswered');
+await yes('wt');await show('tee panels 20%, light');await yes('wt','n');await show('tee panels 20%, heavy');
+// a material listed without its cost must not count as free
+await pick('841370');await yes('ops');await yes('imp');await fob(1000);await setRow(0,{n:'Motor',h:'850152'});await show('pump, motor cost missing');
+await setRow(0,{v:610});await show('pump, motor 61% (VA 39%)');
 // answers are kept per product
 await pick('190590');console.log('biscuits kept ::',await pg.evaluate(()=>document.querySelector('#mt [data-k="n"]').value));
 // searching from the tab keeps the tab

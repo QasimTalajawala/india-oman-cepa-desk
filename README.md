@@ -8,11 +8,13 @@ Type a product or an HS code. The tool returns the import duty with and without 
 
 ![Product page](docs/product.png)
 
+![Origin check](docs/origin.png)
+
 ## What it does
 
 - **Search**: by product description, six-digit HS code or eight-digit national line, with suggestions as you type.
 - **Product page**: shows the duty headline (base rate → CEPA rate), a year-by-year chart for lines that phase down, and three key facts: rule of origin, proof of origin and tariff line. Collapsible rows hold the duty-saving calculator, the rule of origin in detail, every national line with its official modality and source, trade data, and a client brief.
-- **Origin check**: plain questions for the product you looked up (is it really made in the exporting country, does it use imported materials, and if so which, at what cost), with a live answer: likely qualifies or not, and why. The rule is stated in one plain sentence; the build-up method and the legal tests with article references sit in collapsible sections. The exporting country follows the direction switch, and each product keeps its own answers.
+- **Origin check**: plain questions for the product you looked up (is it really made in the exporting country, does it use imported materials, and if so which, at what cost), with a live answer that updates as you type: likely qualifies or not, and why. It asks for any missing cost or HS code rather than assuming one, applies the 10% tolerance (by value, or for textiles of chapters 50–63 by weight), and accepts HS codes typed with dots or eight digits. The rule is stated in one plain sentence; the build-up method and the legal tests with article references sit in collapsible sections. The exporting country follows the direction switch, and each product keeps its own answers.
 - **Documents**: a step-by-step checklist for each direction, each step citing the article it comes from.
 - **Products**: all 157 products, ranked by two-way trade, with their treatment on both sides. An "ICAI top 100 exports" filter lists the products in the order of ICAI's list.
 - **Data & sources**: what was verified and how, coverage, key dates, sources, limits and the disclaimer.
@@ -40,7 +42,7 @@ Type a product or an HS code. The tool returns the import duty with and without 
 **How the schedules were checked**
 
 - **Two independent readings:** each national line was extracted from the annex PDFs as a table, with pdfplumber. It was then compared with a second, independent reading of the same pages as plain text, by `tests/check_against_annex.py`. All 1,063 lines agree.
-- **Rules of origin:** the product-specific rules were read from Annex 3B and encoded in full, so codes outside the sample also show their rule.
+- **Rules of origin:** the product-specific rules were read from Annex 3B and encoded in full, so codes outside the sample also show their rule. Every row was checked against the annex, and the origin logic against Chapter 3 (Art. 3.3 value addition, 3.5 de minimis, 3.6 minimal operations, 3.7 cumulation, 3.10 indirect materials).
 - **Status labels:** every figure in the tool carries one: Verified, Indicative, Secondary source or Pending.
 
 **Known limits**
