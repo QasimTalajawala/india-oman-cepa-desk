@@ -134,12 +134,15 @@ nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--accf)}
 main section[hidden]{display:none}
 .night{display:none}:root[data-mode=dark] .night{display:inline}
-.foot{flex:none;display:flex;justify-content:flex-end;padding:20px max(5vw,16px) 18px}
+.foot{flex:none;margin-top:clamp(32px,4vw,56px);padding:14px max(5vw,16px) 16px;border-top:1px solid var(--line);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.fl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0}
+.fl a{color:var(--mute);text-decoration:none;padding-block:4px}
+.fl a:hover,.fl a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .themebtn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);opacity:.75;cursor:pointer}
 .themebtn:hover{opacity:1;color:var(--ink)}
 .themebtn svg{width:14px;height:14px}
-body.home{position:relative}
-body.home .foot{position:absolute;right:0;bottom:0;padding:0 max(5vw,16px) 12px;z-index:2}
+body.home .foot{margin:0;border:0;background:var(--sea2);padding-block:4px 10px}
 
 /* lookup: search results + answer */
 #rcount{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:14px}
@@ -385,8 +388,6 @@ ol.srcs li{margin:6px 0;font-size:15px}
   <a href="#" data-t="lookup">Lookup</a>
   <a href="#origin" data-t="origin">Origin check</a>
   <a href="#documents" data-t="documents">Documents</a>
-  <a href="#products" data-t="products">Products</a>
-  <a href="#data" data-t="data">Data &amp; sources</a>
 </div></nav>
 
 <main>
@@ -469,7 +470,7 @@ ol.srcs li{margin:6px 0;font-size:15px}
  <path d="M596 154 L590 146" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
  </g>
 </svg></div>
-<footer class="foot"><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></footer>
+<footer class="foot"><div class="wrap"><p class="fl"><a href="#products" data-t="products">All products</a><a href="#data" data-t="data">Data &amp; sources</a></p><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></div></footer>
 
 
 <script>
@@ -883,7 +884,7 @@ const short=(d,n=44)=>d.length>n?d.slice(0,d.lastIndexOf(" ",n)>20?d.lastIndexOf
 const sumShort=(i,p)=>{const t=sumTxt(i[p.t]);return t.length>48?"varies by national line":t};
 function renderLookup(){
  if(S.view==="home"){
-  $("#res").innerHTML=S.miss?`<p class="empty" style="text-align:center">No product in the sample matches “${esc(S.miss)}”. Try a broader word or the first four digits of the HS code${aiReady?", use Classify with AI":""}, or open the Products tab for all ${ITEMS.length}.</p>`:"";
+  $("#res").innerHTML=S.miss?`<p class="empty" style="text-align:center">No product in the sample matches “${esc(S.miss)}”. Try a broader word or the first four digits of the HS code${aiReady?", use Classify with AI":""}, or <a href="#products">browse all ${ITEMS.length} products</a>.</p>`:"";
   $("#detail").innerHTML="";return;
  }
  const q=S.q.trim(),r=q?search(S.q):[],others=r.filter(i=>i.h!==S.sel);
@@ -1464,7 +1465,7 @@ function route(scroll){
  S.view=view;
  document.body.classList.toggle("home",view==="home");
  for(const v of ["lookup",...VIEWS])$("#v-"+v).hidden=v!==(view==="home"?"lookup":view);
- for(const a of document.querySelectorAll("nav a"))a.setAttribute("aria-current",a.dataset.t===view?"page":"false");
+ for(const a of document.querySelectorAll("nav a,.fl a"))a.setAttribute("aria-current",a.dataset.t===view?"page":"false");
  $('nav a[data-t="lookup"]').href=S.sel?"#hs-"+S.sel:"#";
  if(view==="home"||view==="lookup")renderLookup();
  if(view==="products")renderProducts();

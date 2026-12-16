@@ -408,7 +408,7 @@ const short=(d,n=44)=>d.length>n?d.slice(0,d.lastIndexOf(" ",n)>20?d.lastIndexOf
 const sumShort=(i,p)=>{const t=sumTxt(i[p.t]);return t.length>48?"varies by national line":t};
 function renderLookup(){
  if(S.view==="home"){
-  $("#res").innerHTML=S.miss?`<p class="empty" style="text-align:center">No product in the sample matches “${esc(S.miss)}”. Try a broader word or the first four digits of the HS code${aiReady?", use Classify with AI":""}, or open the Products tab for all ${ITEMS.length}.</p>`:"";
+  $("#res").innerHTML=S.miss?`<p class="empty" style="text-align:center">No product in the sample matches “${esc(S.miss)}”. Try a broader word or the first four digits of the HS code${aiReady?", use Classify with AI":""}, or <a href="#products">browse all ${ITEMS.length} products</a>.</p>`:"";
   $("#detail").innerHTML="";return;
  }
  const q=S.q.trim(),r=q?search(S.q):[],others=r.filter(i=>i.h!==S.sel);
@@ -989,7 +989,7 @@ function route(scroll){
  S.view=view;
  document.body.classList.toggle("home",view==="home");
  for(const v of ["lookup",...VIEWS])$("#v-"+v).hidden=v!==(view==="home"?"lookup":view);
- for(const a of document.querySelectorAll("nav a"))a.setAttribute("aria-current",a.dataset.t===view?"page":"false");
+ for(const a of document.querySelectorAll("nav a,.fl a"))a.setAttribute("aria-current",a.dataset.t===view?"page":"false");
  $('nav a[data-t="lookup"]').href=S.sel?"#hs-"+S.sel:"#";
  if(view==="home"||view==="lookup")renderLookup();
  if(view==="products")renderProducts();

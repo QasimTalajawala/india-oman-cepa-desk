@@ -16,7 +16,7 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
  await pg.fill('#q','zzzqqq');await pg.press('#q','Enter');await pg.waitForTimeout(300);
  console.log('nomatch',await pg.evaluate(()=>[location.hash,document.body.className,document.querySelector('#res').innerText]));
  
- await pg.click('nav a[data-t=products]');await pg.waitForTimeout(300);
+ await pg.click('.fl a[data-t=products]');await pg.waitForTimeout(300);
  await pg.click('#prods a.hs');await pg.waitForTimeout(300);console.log('prod click',await pg.evaluate(()=>[location.hash,document.querySelector('#q').value,document.querySelector('nav a[data-t=lookup]').getAttribute('aria-current')]));
  await pg.click('#brand');await pg.waitForTimeout(300);console.log('brand',await pg.evaluate(()=>[location.hash,document.body.className,document.querySelector('#q').value]));
  // keyboard nav in suggestions

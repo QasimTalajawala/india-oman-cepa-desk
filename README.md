@@ -16,9 +16,10 @@ Type a product or an HS code. The tool returns the import duty with and without 
 - **Product page**: shows the duty headline (base rate → CEPA rate), a year-by-year chart for lines that phase down, and three key facts: rule of origin, proof of origin and tariff line. Collapsible rows hold the duty-saving calculator, the rule of origin in detail, every national line with its official modality and source, trade data, and a client brief.
 - **Origin check**: plain questions for the product you looked up (is it really made in the exporting country, does it use imported materials, and if so which, at what cost), with a live answer that updates as you type: likely qualifies or not, and why. It asks for any missing cost or HS code rather than assuming one, applies the 10% tolerance (by value, or for textiles of chapters 50–63 by weight), and accepts HS codes typed with dots or eight digits. The rule is stated in one plain sentence; the build-up method and the legal tests with article references sit in collapsible sections. The exporting country follows the direction switch, and each product keeps its own answers.
 - **Documents**: a step-by-step checklist for each direction, each step citing the article it comes from.
-- **Products**: all 157 products, ranked by two-way trade, with their treatment on both sides. An "ICAI top 100 exports" filter lists the products in the order of ICAI's list.
-- **Data & sources**: what was verified and how, coverage, key dates, sources, limits and the disclaimer.
-- **Light by default**, with a small dark-mode switch (moon icon) at the bottom of every page. The choice is kept in the visitor's browser.
+- **Three tabs that follow the search**: Lookup, Origin check and Documents all use the product and direction chosen at the top. The reference pages below sit in the footer of every page, with the dark-mode switch.
+- **All products** (footer): all 157 products, ranked by two-way trade, with their treatment on both sides. An "ICAI top 100 exports" filter lists the products in the order of ICAI's list.
+- **Data & sources** (footer): what was verified and how, coverage, key dates, sources, limits and the disclaimer.
+- **Light by default**, with a small dark-mode switch (moon icon) in the footer. The choice is kept in the visitor's browser.
 - **AI** (when opened inside Claude): Claude classifies a free-text description to an HS code under the General Rules of Interpretation, using search tools over the dataset, and drafts a short client note from one line's data. The AI never supplies rates: every rate and rule shown comes from the official schedules in the dataset. Outside Claude the AI buttons are hidden and everything else works.
 
 ## Coverage
