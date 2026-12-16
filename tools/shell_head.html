@@ -263,6 +263,36 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
 .no{background:var(--redbg);color:var(--red)}
 .na{background:var(--panel);color:var(--mute)}
 .ohead{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.orule{margin:22px 0 0;max-width:70ch}
+.ort{font-family:var(--serif);font-size:clamp(19px,2vw,23px);line-height:1.4;margin:4px 0 0}
+.ogrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(24px,3vw,36px)}
+@media(max-width:860px){.ogrid{grid-template-columns:minmax(0,1fr)}}
+.oqn{padding:16px 0;border-top:1px solid var(--line)}
+.oqn:first-child{border-top:2px solid var(--rule)}
+.oq{margin:0 0 10px;font-size:17px;font-weight:600}
+.oh{margin:8px 0 0;max-width:62ch}
+.yn{display:inline-flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.yn button{min-width:84px;min-height:44px;border:0;background:var(--bg);font-weight:600;padding:6px 18px}
+.yn button+button{border-left:1px solid var(--rule)}
+.yn button[aria-pressed=true]{background:var(--accf);color:var(--ondirc)}
+.onum,.osel{min-height:44px;border:1px solid var(--line);border-bottom-color:var(--mute);border-radius:4px;padding:6px 10px;background:var(--bg);width:min(100%,280px)}
+.osel{width:min(100%,420px)}
+.omt td{vertical-align:middle}
+.omt td:last-child{width:1%;white-space:nowrap}
+.ores{position:sticky;top:72px;border-top:2px solid var(--rule);padding-top:14px}
+@media(max-width:860px){.ores{position:static}}
+.obar{display:none}
+@media(max-width:860px){.obar{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;bottom:0;z-index:4;width:100%;min-height:52px;margin:0;padding:10px 16px;border:0;border-top:2px solid var(--rule);background:var(--bg);box-shadow:0 -6px 16px light-dark(#14161a14,#0006);font-size:16px;text-align:left}
+.obar span{font-size:14px;color:var(--acc);text-decoration:underline}
+.obar[data-v=ok] b{color:var(--teal)}.obar[data-v=no] b{color:var(--red)}.obar[data-v=na] b{color:var(--mute)}}
+.ov{font-family:var(--serif);font-size:clamp(30px,3.4vw,42px);line-height:1.1;margin:6px 0 4px}
+.ores[data-v=ok] .ov{color:var(--teal)}.ores[data-v=no] .ov{color:var(--red)}.ores[data-v=na] .ov{color:var(--mute)}
+.ovs{margin:0;font-size:15px;color:var(--mute)}
+.orl{list-style:none;padding:0;margin:14px 0}
+.orl li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:4px;padding:6px 0;font-size:15px;border-top:1px solid var(--line)}
+.orl li span{font-weight:700}
+.orl li[data-s=ok] span{color:var(--teal)}.orl li[data-s=no] span{color:var(--red)}.orl li[data-s=na] span{color:var(--mute)}
+.oway{margin:14px 0 0;font-size:13px;color:var(--mute);font-weight:600}
 .otitle{font-size:clamp(22px,2.4vw,30px);margin-top:2px}
 .verdict{font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);line-height:1.15;margin:8px 0 6px}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 28px;margin:8px 0}
@@ -365,8 +395,8 @@ ol.srcs li{margin:6px 0;font-size:15px}
   <section id="v-products" class="band" hidden><div class="wrap" id="prods"></div></section>
 
   <section id="v-origin" class="band" hidden><div class="wrap">
-    <h2>Does the product qualify as originating?</h2>
-    <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Self-check against Chapter 3 of the agreement. A product is originating if it is wholly obtained, or if it meets the product-specific rule for its line in Annex 3B: a change in tariff classification, a minimum value addition, or both.</p>
+    <h2>Does your product qualify for the CEPA rate?</h2>
+    <p class="meta" style="max-width:66ch;font-size:16px;margin-top:10px">The lower duty applies only to goods that count as made in the exporting country under the agreement's rules of origin. Answer a few questions to check.</p>
     <div class="card" id="ocard"></div>
   </div></section>
 

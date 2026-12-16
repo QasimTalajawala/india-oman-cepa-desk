@@ -23,10 +23,19 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
  // origin for each
  await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(100);
  const ob=[];
- for(const h of codes){await pg.evaluate(h=>{location.hash='hs-'+h},h);await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(10);const t=await pg.evaluate(()=>document.querySelector('#ocard').innerText);if(/undefined|NaN|\[object/.test(t))ob.push(h)}
+ const verdicts={};
+ for(const h of codes){await pg.evaluate(h=>{location.hash='hs-'+h},h);await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(10);
+  // answer every question this product asks, list one imported material, and read the answer with the legal detail open
+  for(const [q,v] of [['wo','n'],['ops','y'],['mp','y'],['gdb','y'],['imp','y']])if(await pg.$(`[data-q=${q}][data-v=${v}]`)){await pg.click(`[data-q=${q}][data-v=${v}]`);await pg.waitForTimeout(5)}
+  if(await pg.$('#ofob')){await pg.fill('#ofob','10000');await pg.dispatchEvent('#ofob','change');await pg.fill('#mt tr[data-i="0"] [data-k="n"]','Test input');await pg.dispatchEvent('#mt tr[data-i="0"] [data-k="n"]','change');await pg.fill('#mt tr[data-i="0"] [data-k="h"]','999999');await pg.dispatchEvent('#mt tr[data-i="0"] [data-k="h"]','change');await pg.fill('#mt tr[data-i="0"] [data-k="v"]','3000');await pg.dispatchEvent('#mt tr[data-i="0"] [data-k="v"]','change')}
+  await pg.evaluate(()=>{for(const d of document.querySelectorAll('#ocard details'))d.open=true});
+  const t=await pg.evaluate(()=>document.querySelector('#ocard').innerText);if(/undefined|NaN|\[object|null/.test(t))ob.push(h);
+  const v=await pg.evaluate(()=>document.querySelector('#ores').dataset.v);verdicts[v]=(verdicts[v]||0)+1;
+  await pg.click('#oex');await pg.waitForTimeout(5)}
+ console.log('origin verdicts with 30% imported content',JSON.stringify(verdicts));
  console.log('origin bad',ob);
  await pg.evaluate(()=>{location.hash='hs-760429'});await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(50);await pg.click('#oex');await pg.waitForTimeout(50);
- console.log('EXAMPLE:',(await pg.evaluate(()=>document.querySelector('.verdict').innerText+' | '+[...document.querySelectorAll('#ocard table')].pop().innerText)).replace(/\s+/g,' '));
+ console.log('EXAMPLE:',(await pg.evaluate(()=>document.querySelector('#ores').innerText)).replace(/\s+/g,' '));
  for(const v of ['documents','data']){await pg.evaluate(v=>{location.hash=v},v);await pg.waitForTimeout(100);const t=await pg.evaluate(v=>document.querySelector('#v-'+v).innerText,v);if(/undefined|NaN|\[object/.test(t))console.log('BAD in',v)}
  console.log('errors',errs);
  await b.close();
