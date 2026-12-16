@@ -12,7 +12,7 @@ Type a product or an HS code. The tool returns the import duty with and without 
 
 - **Search**: by product description, six-digit HS code or eight-digit national line, with suggestions as you type.
 - **Product page**: shows the duty headline (base rate → CEPA rate), a year-by-year chart for lines that phase down, and three key facts: rule of origin, proof of origin and tariff line. Collapsible rows hold the duty-saving calculator, the rule of origin in detail, every national line with its official modality and source, trade data, and a client brief.
-- **Origin check**: tests a bill of materials against the product-specific rule. It covers change of classification, value addition by the build-down or build-up method, de minimis, cumulation and minimal operations.
+- **Origin check**: tests a bill of materials against the product-specific rule of the product you looked up, with the exporting country taken from the direction you picked. Searching from this tab switches it to the new product, and each product keeps its own entries. It covers change of classification, value addition by the build-down or build-up method, de minimis, cumulation and minimal operations.
 - **Documents**: a step-by-step checklist for each direction, each step citing the article it comes from.
 - **Products**: all 157 products, ranked by two-way trade, with their treatment on both sides. An "ICAI top 100 exports" filter lists the products in the order of ICAI's list.
 - **Data & sources**: what was verified and how, coverage, key dates, sources, limits and the disclaimer.

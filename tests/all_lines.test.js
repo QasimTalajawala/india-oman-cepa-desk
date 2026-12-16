@@ -23,9 +23,9 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
  // origin for each
  await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(100);
  const ob=[];
- for(const h of codes){await pg.selectOption('#ohs',h);await pg.waitForTimeout(10);const t=await pg.evaluate(()=>document.querySelector('#ocard').innerText);if(/undefined|NaN|\[object/.test(t))ob.push(h)}
+ for(const h of codes){await pg.evaluate(h=>{location.hash='hs-'+h},h);await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(10);const t=await pg.evaluate(()=>document.querySelector('#ocard').innerText);if(/undefined|NaN|\[object/.test(t))ob.push(h)}
  console.log('origin bad',ob);
- await pg.click('#oex');await pg.waitForTimeout(50);
+ await pg.evaluate(()=>{location.hash='hs-760429'});await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(50);await pg.click('#oex');await pg.waitForTimeout(50);
  console.log('EXAMPLE:',(await pg.evaluate(()=>document.querySelector('.verdict').innerText+' | '+[...document.querySelectorAll('#ocard table')].pop().innerText)).replace(/\s+/g,' '));
  for(const v of ['documents','data']){await pg.evaluate(v=>{location.hash=v},v);await pg.waitForTimeout(100);const t=await pg.evaluate(v=>document.querySelector('#v-'+v).innerText,v);if(/undefined|NaN|\[object/.test(t))console.log('BAD in',v)}
  console.log('errors',errs);

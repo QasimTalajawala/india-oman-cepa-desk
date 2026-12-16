@@ -262,6 +262,8 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
 .ok{background:var(--tealbg);color:var(--teal)}
 .no{background:var(--redbg);color:var(--red)}
 .na{background:var(--panel);color:var(--mute)}
+.ohead{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.otitle{font-size:clamp(22px,2.4vw,30px);margin-top:2px}
 .verdict{font-family:var(--serif);font-size:clamp(24px,2.8vw,34px);line-height:1.15;margin:8px 0 6px}
 .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 28px;margin:8px 0}
 .checks label{font-size:15px;color:var(--ink);display:flex;gap:10px;align-items:flex-start}
@@ -986,7 +988,7 @@ function renderDetail(){
  if(t)t.onclick=ev=>{const tr=ev.target.closest("tr[data-nl]");if(!tr)return;S.nl[nlKey(it.h,p.t)]=+tr.dataset.nl;store.set("nl",S.nl);const y=window.scrollY;renderDetail();window.scrollTo(0,y)};
  if($("#gochoose"))$("#gochoose").onclick=()=>{const d=$('details[data-k="line"]');d.open=true;$("#chooser").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})};
  if($("#swdir"))$("#swdir").onclick=()=>setDir(S.dir==="IO"?"OI":"IO");
- $("#toorigin").onclick=()=>{O.hs=it.h;O.exp=p.exp;if(it.h!=="760429"){Object.assign(O,{mats:[{n:"",h:"",v:"",o:"N"}],wo:false,ops:false,mp:false,gdb:false,jew:0,fob:10000})}else Object.assign(O,O_EX());saveO();location.hash="origin"};
+ $("#toorigin").onclick=()=>{location.hash="origin"};
  $("#todocs").onclick=()=>{location.hash="documents"};
  $("#copybrief").onclick=()=>copy(brief(it),"#briefmsg");
  if(aiReady)$("#ainote").onclick=()=>aiNote(it);
@@ -1090,9 +1092,12 @@ const O_EX=()=>({hs:"760429",exp:"India",fob:10000,wo:false,ops:false,mp:false,g
  {n:"Bar offcuts bought in (imported)",h:"760429",v:400,o:"N"},
  {n:"Silicon (alloying)",h:"280469",v:260,o:"N"},
  {n:"Magnesium (alloying)",h:"810411",v:180,o:"N"}]});
-const O=Object.assign(O_EX(),store.get("o2",{}));
-if(!byH[O.hs])Object.assign(O,O_EX());
-const saveO=()=>store.set("o2",O);
+/* the origin check follows the product looked up (S.sel) and the direction (exporter); entries are kept per product */
+const O_BLANK=h=>({hs:h,exp:"India",fob:10000,wo:false,ops:false,mp:false,gdb:false,jew:0,meth:"down",lab:"",ovh:"",mats:[{n:"",h:"",v:"",o:"N"}]});
+const O_ALL=store.get("o3",{});
+const O={};
+function loadO(h){for(const k of Object.keys(O))delete O[k];Object.assign(O,JSON.parse(JSON.stringify(O_ALL[h]||(h==="760429"?O_EX():O_BLANK(h)))));O.hs=h}
+const saveO=()=>{O_ALL[O.hs]=JSON.parse(JSON.stringify(O));store.set("o3",O_ALL)};
 function evalO(){
  const it=byH[O.hs],p=it.psr,fob=+O.fob||0,ph=O.hs;
  const nm=O.mats.filter(m=>m.o==="N"&&(+m.v||m.h));
@@ -1134,6 +1139,13 @@ function evalO(){
  return {p,vnm,vom,down,up,tests,any:tests.some(x=>x.res.r==="ok")};
 }
 function renderOrigin(){
+ if(!S.sel||!byH[S.sel]){
+  $("#ocard").innerHTML=`<div class="empty" style="max-width:62ch">Search for a product at the top first: the check uses that product's rule of origin, and the direction you pick sets where the goods are exported from.<div class="row" style="margin-top:14px"><button class="btn" type="button" id="oexload">Try the worked example: aluminium profiles, 7604.29</button></div></div>`;
+  $("#oexload").onclick=()=>{S.sel="760429";store.set("sel",S.sel);loadO("760429");setDir("IO")};
+  return;
+ }
+ if(O.hs!==S.sel)loadO(S.sel);
+ O.exp=party(S.dir).exp;
  const it=byH[O.hs],imp=O.exp==="India"?"Oman":"India";
  const e=evalO(),p=e.p;
  const lab={ok:"Met",no:"Not met",na:"Incomplete"};
@@ -1145,9 +1157,12 @@ function renderOrigin(){
  else{verdict=`Not originating: the rule ${psrCode(p)} is not met`;vcls="no"}
  const needVA=p.alts.some(a=>a.va!=null)||p.jew;
  $("#ocard").innerHTML=`
- <div class="f">
-  <div style="grid-column:span 2"><label for="ohs">Finished product (covered line)</label><select id="ohs">${ITEMS.map(i=>`<option value="${i.h}" ${i.h===it.h?"selected":""}>${fhs(i.h)} · ${esc(i.d.slice(0,60))}</option>`).join("")}</select></div>
-  <div><label for="oexp">Exported from</label><select id="oexp"><option ${O.exp==="India"?"selected":""}>India</option><option ${O.exp==="Oman"?"selected":""}>Oman</option></select></div>
+ <div class="ohead">
+  <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · Exported from ${FLAG[O.exp]} ${O.exp} to ${FLAG[imp]} ${imp}${ICAI_BY[it.h]?` · <span class="icai">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
+  <h3 class="otitle">${esc(it.d)}</h3>
+  <p class="meta" style="margin:6px 0 0">The product you looked up. To check another, search for it at the top and this tab switches to it; the direction switch sets the exporting country.</p>
+ </div>
+ <div class="f" style="margin-top:18px">
   <div><label for="ofob">${it.ch===71?"FOB value":"FOB or ex-works value"}</label><input id="ofob" type="number" min="0" step="any" value="${esc(O.fob)}"></div>
  </div>
  <div class="callout" style="background:var(--panel)">Rule for ${fhs(it.h)} (Annex 3B, ${esc(p.ref)}): <b>${esc(psrCode(p))}</b> ${badge("v")}<br>${esc(psrPlain(p))}</div>
@@ -1163,7 +1178,7 @@ function renderOrigin(){
  <div class="scroll"><table class="stack" id="mt"><thead><tr><th>Material</th><th>HS (6-digit)</th><th>Value</th><th>Origin</th><th></th></tr></thead><tbody>
  ${O.mats.map((m,i)=>`<tr data-i="${i}"><td><input aria-label="Material name" data-k="n" value="${esc(m.n)}"></td><td><input aria-label="HS code" data-k="h" inputmode="numeric" maxlength="6" value="${esc(m.h)}"></td><td><input aria-label="Value" data-k="v" type="number" min="0" step="any" value="${esc(m.v)}"></td><td><select aria-label="Origin" data-k="o"><option value="N" ${m.o==="N"?"selected":""}>Non-originating</option><option value="P" ${m.o==="P"?"selected":""}>Originating in ${imp}</option><option value="L" ${m.o==="L"?"selected":""}>Originating in ${esc(O.exp)}</option></select></td><td><button class="btn" data-del="${i}" aria-label="Remove material" style="min-height:40px">Remove</button></td></tr>`).join("")}
  </tbody></table></div>
- <div class="row" style="margin-top:10px"><button class="btn" id="oadd" type="button">Add material</button><button class="btn" id="oex" type="button">Load worked example (7604.29)</button></div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="oadd" type="button">Add material</button><button class="btn" id="oex" type="button">${it.h==="760429"?"Reset the worked example":"Clear the materials"}</button></div>
  ${needVA?`<div class="f" style="margin-top:16px">
   <div><label for="ometh">Value-addition method</label><select id="ometh"><option value="down" ${O.meth!=="up"?"selected":""}>Build-down</option><option value="up" ${O.meth==="up"?"selected":""}>Build-up (threshold 5 points lower)</option></select></div>
   ${O.meth==="up"?`<div><label for="olab">Direct labour cost</label><input id="olab" type="number" min="0" step="any" value="${esc(O.lab)}"></div><div><label for="oovh">Direct overhead cost</label><input id="oovh" type="number" min="0" step="any" value="${esc(O.ovh)}"></div>`:""}
@@ -1178,8 +1193,6 @@ function renderOrigin(){
  <p class="callout">Keep the cost sheet, bill of materials and supplier declarations behind these figures. They are the minimum required information of Annex 3A, filed with the certificate application and kept for at least 5 years (Art. 3.17, 3.19).</p>
  <p class="src">Sources: ${srcl(["ch3","a3b","a3a"])}</p>`;
  const re=()=>{saveO();renderOrigin()};
- $("#ohs").onchange=ev=>{O.hs=ev.target.value;Object.assign(O,{wo:false,mp:false,gdb:false,jew:0});re()};
- $("#oexp").onchange=ev=>{O.exp=ev.target.value;re()};
  $("#owo").onchange=ev=>{O.wo=ev.target.checked;re()};
  $("#oops").onchange=ev=>{O.ops=ev.target.checked;re()};
  if($("#omp"))$("#omp").onchange=ev=>{O.mp=ev.target.checked;re()};
@@ -1190,7 +1203,7 @@ function renderOrigin(){
  $("#mt").onchange=ev=>{const tr=ev.target.closest("tr[data-i]");if(!tr||!ev.target.dataset.k)return;O.mats[+tr.dataset.i][ev.target.dataset.k]=ev.target.value;re()};
  $("#mt").onclick=ev=>{const d=ev.target.dataset.del;if(d!=null){O.mats.splice(+d,1);if(!O.mats.length)O.mats.push({n:"",h:"",v:"",o:"N"});re()}};
  $("#oadd").onclick=()=>{O.mats.push({n:"",h:"",v:"",o:"N"});re()};
- $("#oex").onclick=()=>{Object.assign(O,O_EX());re()};
+ $("#oex").onclick=()=>{const h=O.hs;loadO(h);Object.assign(O,h==="760429"?O_EX():O_BLANK(h));re()};
 }
 
 /* ---------- documents ---------- */
@@ -1345,7 +1358,7 @@ function setDir(d){
 }
 for(const b of document.querySelectorAll(".dir button"))b.onclick=()=>setDir(b.dataset.dir);
 const SG=$("#sugg");
-function openH(h){S.sel=h;store.set("sel",h);S.miss="";SG.hidden=true;if(location.hash==="#hs-"+h)route(true);else location.hash="hs-"+h}
+function openH(h){S.sel=h;store.set("sel",h);S.miss="";SG.hidden=true;if(S.view==="origin"){route(true);return}if(location.hash==="#hs-"+h)route(true);else location.hash="hs-"+h}
 const runQ=v=>{S.q=v;pickNational(v);const r=search(v);const d8=v.replace(/[\s.\-]/g,"");if(/^\d{7,8}$/.test(d8)&&r[0]){S.sel=r[0].h;store.set("sel",S.sel)}};
 function doSearch(v){
  v=v.trim();SG.hidden=true;$("#aiout").innerHTML="";
