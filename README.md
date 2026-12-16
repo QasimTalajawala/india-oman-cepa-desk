@@ -95,6 +95,7 @@ node tests/all_lines.test.js           # every product, both directions, every n
 node tests/origin_and_search.test.js   # origin-check scenarios and 8-digit search
 node tests/navigation.test.js          # search, suggestions, tabs and deep links
 node tests/layout.test.js              # 4 widths × 2 themes × every view: overflow, errors, labels
+node tests/see_why.test.js             # phone: "See why" reaches the result, also right after typing
 node tests/ai_mock.test.js             # AI classification and client note with a simulated model
 python3 -I tests/check_against_annex.py sources   # 1,063 national lines against the annex text
 ```

@@ -280,7 +280,7 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
 .omt td{vertical-align:middle}
 .omt td:last-child{width:1%;white-space:nowrap}
 .ores{position:sticky;top:72px;border-top:2px solid var(--rule);padding-top:14px}
-@media(max-width:860px){.ores{position:static}}
+@media(max-width:860px){.ores{position:static;scroll-margin-top:64px}}
 .obar{display:none}
 @media(max-width:860px){.obar{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;bottom:0;z-index:4;width:100%;min-height:52px;margin:0;padding:10px 16px;border:0;border-top:2px solid var(--rule);background:var(--bg);box-shadow:0 -6px 16px light-dark(#14161a14,#0006);font-size:16px;text-align:left}
 .obar span{font-size:14px;color:var(--acc);text-decoration:underline}
@@ -1210,6 +1210,34 @@ function yn(q,label,help){
  const v=O[q];
  return `<div class="oqn"><p class="oq">${label}</p><div class="yn" role="group" aria-label="${esc(label)}"><button type="button" data-q="${q}" data-v="y" aria-pressed="${v==="y"}">Yes</button><button type="button" data-q="${q}" data-v="n" aria-pressed="${v==="n"}">No</button></div>${help?`<p class="meta oh">${help}</p>`:""}</div>`;
 }
+function legalRows(e){return e.legal.map(([n,r])=>`<tr><td>${esc(n)}</td><td><span class="pill ${r.s}">${{ok:"Met",no:"Not met",na:"Incomplete"}[r.s]}</span></td><td>${esc(r.t)}</td></tr>`).join("")}
+function oResult(e,imp){
+ const exp=O.exp;
+ const all=e.R||[...e.pre,...e.ways.flatMap(w=>w.parts.map(x=>x[1]))];
+ const preNo=(e.R||e.pre).filter(x=>x.s==="no"&&(!e.R||e.v==="no"));
+ let R0;
+ if(e.v==="na")R0=all.filter(x=>x.s==="na");
+ else if(preNo.length&&!e.R)R0=preNo;
+ else if(e.R)R0=e.R;
+ else R0=[...e.pre,...(e.win?e.win.parts.map(x=>x[1]):e.ways.length===1?e.ways[0].parts.map(x=>x[1]):[])];
+ const R=R0.filter((r,i)=>R0.findIndex(x=>x.t===r.t)===i);
+ const otherWays=!e.R&&e.v==="no"&&!preNo.length&&e.ways.length>1;
+ const head={ok:"Likely qualifies",no:"Likely does not qualify",na:"Answer the questions"}[e.v];
+ const sub={ok:`The goods can claim the CEPA rate in ${imp}, with a certificate of origin.`,no:`The goods would pay ${imp}'s normal (MFN) duty.`,na:"The answer updates as you go."}[e.v];
+ const mark={ok:"✓",no:"✕",na:"•"};
+ const bar=`<b>${mark[e.v]} ${head}</b><span>See why</span>`;
+ const res=`
+   <p class="lab">Result: ${FLAG[exp]} ${exp} → ${FLAG[imp]} ${imp}</p>
+   <p class="ov">${head}</p>
+   <p class="ovs">${sub}</p>
+   <ul class="orl">${R.map(r=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span>${esc(r.t)}</li>`).join("")}</ul>
+   ${otherWays?e.ways.map((w,i)=>`<p class="oway">Option ${i+1} of ${e.ways.length}</p><ul class="orl">${w.parts.map(([,r])=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span>${esc(r.t)}</li>`).join("")}</ul>`).join(""):""}
+   ${e.v==="ok"&&e.win&&e.ways.length>1?`<p class="meta">This product has ${e.ways.length} ways to qualify; this one is met.</p>`:""}
+   ${e.v==="ok"?`<p class="meta">Keep the cost sheet, bill of materials and supplier declarations for five years: the issuing authority can ask for them.</p>`:""}
+   <p class="src">A self-check, not a ruling: the issuing authority decides.</p>
+`;
+ return {head,bar,res};
+}
 function renderOrigin(){
  if(!S.sel||!byH[S.sel]){
   $("#ocard").innerHTML=`<div class="empty" style="max-width:62ch">Search for a product at the top first. This check uses that product's rule, and the direction switch sets the exporting country.<div class="row" style="margin-top:14px"><button class="btn" type="button" id="oexload">Try the worked example: aluminium profiles, 7604.29</button></div></div>`;
@@ -1230,18 +1258,7 @@ function renderOrigin(){
  if(!(p.wo&&O.wo!=="n")&&!p.mp&&!p.gdb)qs.push(yn("imp","Does it contain imported materials?",`Count only materials from outside India and Oman: those from ${imp} count as local. Leave out fuel, tools and catalysts.`));
  if(p.wo&&O.wo==="n")qs.push(yn("imp","Does it contain imported materials?",`Count only materials from outside India and Oman: those from ${imp} count as local.`));
  const showMats=O.imp==="y"&&!p.mp&&!p.gdb;
- const all=e.R||[...e.pre,...e.ways.flatMap(w=>w.parts.map(x=>x[1]))];
- const preNo=(e.R||e.pre).filter(x=>x.s==="no"&&(!e.R||e.v==="no"));
- let R0;
- if(e.v==="na")R0=all.filter(x=>x.s==="na");
- else if(preNo.length&&!e.R)R0=preNo;
- else if(e.R)R0=e.R;
- else R0=[...e.pre,...(e.win?e.win.parts.map(x=>x[1]):e.ways.length===1?e.ways[0].parts.map(x=>x[1]):[])];
- const R=R0.filter((r,i)=>R0.findIndex(x=>x.t===r.t)===i);
- const otherWays=!e.R&&e.v==="no"&&!preNo.length&&e.ways.length>1;
- const head={ok:"Likely qualifies",no:"Likely does not qualify",na:"Answer the questions"}[e.v];
- const sub={ok:`The goods can claim the CEPA rate in ${imp}, with a certificate of origin.`,no:`The goods would pay ${imp}'s normal (MFN) duty.`,na:"The answer updates as you go."}[e.v];
- const mark={ok:"✓",no:"✕",na:"•"};
+ const {head,bar,res}=oResult(e,imp);
  $("#ocard").innerHTML=`
  <div class="ohead">
   <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · ${FLAG[exp]} ${exp} → ${FLAG[imp]} ${imp}${ICAI_BY[it.h]?` · <span class="icai">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
@@ -1267,20 +1284,11 @@ function renderOrigin(){
     </div>`):""}
    <div class="row" style="margin-top:18px"><button class="btn" id="oex" type="button">${it.h==="760429"?"Reset the worked example":"Clear my answers"}</button></div>
   </div>
-  <button type="button" class="obar" data-v="${e.v}" id="obar"><b>${mark[e.v]} ${head}</b><span>See why</span></button>
-  <aside class="ores" data-v="${e.v}" id="ores" aria-live="polite">
-   <p class="lab">Result: ${FLAG[exp]} ${exp} → ${FLAG[imp]} ${imp}</p>
-   <p class="ov">${head}</p>
-   <p class="ovs">${sub}</p>
-   <ul class="orl">${R.map(r=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span>${esc(r.t)}</li>`).join("")}</ul>
-   ${otherWays?e.ways.map((w,i)=>`<p class="oway">Option ${i+1} of ${e.ways.length}</p><ul class="orl">${w.parts.map(([,r])=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span>${esc(r.t)}</li>`).join("")}</ul>`).join(""):""}
-   ${e.v==="ok"&&e.win&&e.ways.length>1?`<p class="meta">This product has ${e.ways.length} ways to qualify; this one is met.</p>`:""}
-   ${e.v==="ok"?`<p class="meta">Keep the cost sheet, bill of materials and supplier declarations for five years: the issuing authority can ask for them.</p>`:""}
-   <p class="src">A self-check, not a ruling: the issuing authority decides.</p>
-  </aside>
+  <button type="button" class="obar" data-v="${e.v}" id="obar">${bar}</button>
+  <aside class="ores" data-v="${e.v}" id="ores" aria-live="polite">${res}</aside>
  </div>
  <div class="more">${sec("olegal","Legal tests and references",esc(psrCode(p)),`<p style="margin:0 0 8px">Annex 3B, ${esc(p.ref)}: <b>${esc(psrCode(p))}</b> ${badge("v")}</p><p class="meta" style="max-width:72ch">${esc(psrPlain(p))}</p>
-  <div class="scroll"><table><thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead><tbody>${e.legal.map(([n,r])=>`<tr><td>${esc(n)}</td><td><span class="pill ${r.s}">${{ok:"Met",no:"Not met",na:"Incomplete"}[r.s]}</span></td><td>${esc(r.t)}</td></tr>`).join("")}</tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead><tbody id="olt">${legalRows(e)}</tbody></table></div>
   <p class="meta">Materials from ${imp} count as originating (cumulation, Art. 3.7); indirect materials such as fuel, tools and catalysts count as originating (Art. 3.10); non-originating materials are valued at CIF on import (Art. 3.3.3). The cost sheet, bill of materials and supplier declarations are the minimum required information of Annex 3A, filed with the certificate application and kept for five years (Art. 3.17, 3.19).</p>
   <p class="src">Sources: ${srcl(["ch3","a3b","a3a"])}</p>`)}</div>`;
  const re=()=>{for(const d of document.querySelectorAll("#ocard details.sec2"))d.open?S_OPEN.add(d.dataset.k):S_OPEN.delete(d.dataset.k);saveO();const y=window.scrollY;renderOrigin();window.scrollTo(0,y)};
@@ -1289,8 +1297,9 @@ function renderOrigin(){
  $("#obar").onclick=()=>$("#ores").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
  if($("#ojew"))$("#ojew").onchange=ev=>{O.jew=+ev.target.value;re()};
  if($("#ometh"))$("#ometh").onchange=ev=>{O.meth=ev.target.value;re()};
- for(const [id,k] of [["ofob","fob"],["ovom","vom"],["olab","lab"],["oovh","ovh"]])if($("#"+id))$("#"+id).onchange=ev=>{O[k]=ev.target.value;re()};
- if($("#mt"))$("#mt").onchange=ev=>{const tr=ev.target.closest("tr[data-i]");if(!tr||!ev.target.dataset.k)return;O.mats[+tr.dataset.i][ev.target.dataset.k]=ev.target.value;re()};
+ const live=()=>{saveO();const e2=evalO(),r=oResult(e2,imp),ob=$("#obar"),or=$("#ores");ob.dataset.v=or.dataset.v=e2.v;if(ob.innerHTML!==r.bar)ob.innerHTML=r.bar;or.innerHTML=r.res;if($("#olt"))$("#olt").innerHTML=legalRows(e2)};
+ for(const [id,k] of [["ofob","fob"],["ovom","vom"],["olab","lab"],["oovh","ovh"]])if($("#"+id))$("#"+id).oninput=ev=>{O[k]=ev.target.value;live()};
+ if($("#mt"))$("#mt").oninput=ev=>{const tr=ev.target.closest("tr[data-i]");if(!tr||!ev.target.dataset.k)return;O.mats[+tr.dataset.i][ev.target.dataset.k]=ev.target.value;live()};
  if($("#oadd"))$("#oadd").onclick=()=>{O.mats.push({n:"",h:"",v:""});re()};
  $("#oex").onclick=()=>{const h=O.hs;loadO(h);for(const k of Object.keys(O))delete O[k];Object.assign(O,h==="760429"?O_EX():O_BLANK(h));re()};
 }
