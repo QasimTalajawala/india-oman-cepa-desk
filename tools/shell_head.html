@@ -134,10 +134,12 @@ nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--accf)}
 main section[hidden]{display:none}
 .night{display:none}:root[data-mode=dark] .night{display:inline}
-.themebtn{flex:none;margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mute);font-size:14px;font-weight:500;padding:8px 0;min-height:44px}
-.themebtn:hover{color:var(--ink)}
-.themebtn svg{width:15px;height:15px}
-body.home .themebtn{position:absolute;top:10px;right:max(5vw,16px);z-index:11}
+.foot{flex:none;display:flex;justify-content:flex-end;padding:20px max(5vw,16px) 18px}
+.themebtn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);opacity:.75;cursor:pointer}
+.themebtn:hover{opacity:1;color:var(--ink)}
+.themebtn svg{width:14px;height:14px}
+body.home{position:relative}
+body.home .foot{position:absolute;right:0;bottom:0;padding:0 max(5vw,16px) 12px;z-index:2}
 
 /* lookup: search results + answer */
 #rcount{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:14px}
@@ -385,7 +387,6 @@ ol.srcs li{margin:6px 0;font-size:15px}
   <a href="#documents" data-t="documents">Documents</a>
   <a href="#products" data-t="products">Products</a>
   <a href="#data" data-t="data">Data &amp; sources</a>
-  <button type="button" id="themebtn" class="themebtn" aria-pressed="false">Dark mode</button>
 </div></nav>
 
 <main>
@@ -468,5 +469,6 @@ ol.srcs li{margin:6px 0;font-size:15px}
  <path d="M596 154 L590 146" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
  </g>
 </svg></div>
+<footer class="foot"><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></footer>
 
 

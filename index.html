@@ -134,10 +134,12 @@ nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--accf)}
 main section[hidden]{display:none}
 .night{display:none}:root[data-mode=dark] .night{display:inline}
-.themebtn{flex:none;margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mute);font-size:14px;font-weight:500;padding:8px 0;min-height:44px}
-.themebtn:hover{color:var(--ink)}
-.themebtn svg{width:15px;height:15px}
-body.home .themebtn{position:absolute;top:10px;right:max(5vw,16px);z-index:11}
+.foot{flex:none;display:flex;justify-content:flex-end;padding:20px max(5vw,16px) 18px}
+.themebtn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);opacity:.75;cursor:pointer}
+.themebtn:hover{opacity:1;color:var(--ink)}
+.themebtn svg{width:14px;height:14px}
+body.home{position:relative}
+body.home .foot{position:absolute;right:0;bottom:0;padding:0 max(5vw,16px) 12px;z-index:2}
 
 /* lookup: search results + answer */
 #rcount{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule);font-size:14px}
@@ -385,7 +387,6 @@ ol.srcs li{margin:6px 0;font-size:15px}
   <a href="#documents" data-t="documents">Documents</a>
   <a href="#products" data-t="products">Products</a>
   <a href="#data" data-t="data">Data &amp; sources</a>
-  <button type="button" id="themebtn" class="themebtn" aria-pressed="false">Dark mode</button>
 </div></nav>
 
 <main>
@@ -468,6 +469,7 @@ ol.srcs li{margin:6px 0;font-size:15px}
  <path d="M596 154 L590 146" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
  </g>
 </svg></div>
+<footer class="foot"><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></footer>
 
 
 <script>
@@ -1512,7 +1514,7 @@ $("#chips").onclick=ev=>{const b=ev.target.closest("button[data-ex]");if(!b)retu
 document.addEventListener("click",ev=>{const b=ev.target.closest("#aiout [data-h]");if(b)openH(b.dataset.h)});
 window.addEventListener("hashchange",()=>route(true));
 const MOON='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7Z" fill="currentColor"/></svg>',SUN='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-function setMode(m){document.documentElement.dataset.mode=m;store.set("mode",m);const b=$("#themebtn");b.innerHTML=m==="dark"?SUN+" Light mode":MOON+" Dark mode";b.setAttribute("aria-pressed",String(m==="dark"))}
+function setMode(m){document.documentElement.dataset.mode=m;store.set("mode",m);const b=$("#themebtn");b.innerHTML=m==="dark"?SUN:MOON;b.title=m==="dark"?"Switch to light mode":"Switch to dark mode";b.setAttribute("aria-pressed",String(m==="dark"))}
 setMode(store.get("mode","light")==="dark"?"dark":"light");
 $("#themebtn").onclick=()=>setMode(document.documentElement.dataset.mode==="dark"?"light":"dark");
 
