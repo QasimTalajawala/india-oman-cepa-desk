@@ -37,7 +37,8 @@ Type a product or an HS code. The tool returns the import duty with and without 
 | Base rates and staging categories, Oman | CEPA Annex 2B | Verified |
 | Product-specific rules of origin | CEPA Annex 3B | Verified |
 | Origin, certification and verification procedures | CEPA Chapter 3, Annexes 3A and 3C | Verified, with article references |
-| Current-year rate on lines that phase down (220 lines) | Derived from the official modality, assuming equal annual cuts | Projected |
+| India's rates for CEPA year 1 (from 1 June 2026) | Notification No. 20/2026-Customs, Tables I to III, matched line by line | Verified |
+| Later years, and Oman's phased lines | Worked out from the official modality, assuming equal yearly cuts | Projected |
 | Trade values | DGCI&S export–import data bank (tradestat.commerce.gov.in), FY 2025–26 | Official statistics |
 | Top-100 export list | ICAI Muscat Chapter, from DGCI&S (eight-digit, FY 2025–26) | As shared with participants |
 
@@ -45,11 +46,12 @@ Type a product or an HS code. The tool returns the import duty with and without 
 
 - **Two independent readings:** each national line was extracted from the annex PDFs as a table, with pdfplumber. It was then compared with a second, independent reading of the same pages as plain text, by `tests/check_against_annex.py`. All 1,063 lines agree.
 - **Rules of origin:** the product-specific rules were read from Annex 3B and encoded in full, so codes outside the sample also show their rule. Every row was checked against the annex, and the origin logic against Chapter 3 (Art. 3.3 value addition, 3.5 de minimis, 3.6 minimal operations, 3.7 cumulation, 3.10 indirect materials).
+- **India's notification:** every Indian line in the sample was matched to Notification No. 20/2026-Customs by `tools/n20.py` and the build. Of 464 lines with a CEPA cut, 449 are listed under the same code and 10 under codes India has since renumbered; 458 of these 459 match the year-1 rate worked out from the agreement exactly, and one (prawn and shrimp feed) is notified lower, so the notified rate is shown. The 5 lines still in their agreed no-cut years and the 236 excluded lines are, as expected, not listed. Where the notification splits a rate into basic customs duty and AIDC, or sets a tariff-rate quota, the tool says so.
 - **Status labels:** every figure in the tool carries one: Verified, Projected (worked out from the official phase-down), Reported (named publication) or Set by notification.
 
 **Known limits**
 
-- **Current-year rates:** the binding year-by-year rates are set in Notification 20/2026-Customs (India) and Oman's implementing schedule, which are not loaded yet. Until they are, rates on phased lines are projected from the official schedule and labelled Projected.
+- **Current-year rates:** India's rates for CEPA year 1 come from Notification No. 20/2026-Customs, read from the copy published by TaxGuru (its first page, with the number and date, is missing; the tables, conditions and commencement clause are complete). India's rates from 1 June 2027 and Oman's phased rates are projected with equal yearly cuts until their notifications are loaded.
 - **Origin notification:** India's Notification 48/2026-Customs (N.T.) gives the rules of origin legal effect and has not been cross-checked.
 - **Base rates:** these are the schedules' reference rates as on 1 April 2022. Today's applied MFN rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).
 - **PDF export:** uses the browser's Save as PDF. The claude.ai artifact viewer blocks printing, so there the button says so and points to the GitHub Pages copy; Copy as text works everywhere.
@@ -71,10 +73,12 @@ tools/extract.py            extracts national lines from Annex 2A and 2B (pdfplu
 tools/tradestat.py          fetches India–Oman trade by HS six-digit line from DGCI&S
 tools/trade.py              turns that into data/trade.json for the sample
 tools/icai.py               converts ICAI's top-100 list (.xls) into data/icai_top100.json
+tools/n20.py                reads Notification 20/2026-Customs (India's first-year rates) into data/n20.json
 data/hs6.txt                the 157 HS codes in the sample
 data/sched.json             national lines for those codes, from the annexes
 data/trade.json             FY 2025–26 trade values and ranks
 data/icai_top100.json       ICAI's list of India's top 100 exports to Oman
+data/n20.json               Notification 20/2026-Customs: every tariff item with its rate, AIDC and quota
 tests/                      browser tests and the annex cross-check
 ```
 
@@ -86,6 +90,7 @@ python3 -I tools/extract.py sources data/hs6.txt rows.json       # needs pdfplum
 python3 -I tools/tradestat.py sources 2025                       # needs requests
 python3 -I tools/trade.py sources 2025 data/hs6.txt data/trade.json
 python3 -I tools/icai.py <ICAI list.xls> data/icai_top100.json  # needs xlrd
+pdftotext -layout <Notification 20/2026.pdf> n20.txt && python3 -I tools/n20.py n20.txt data/n20.json
 python3 -I tools/build.py rows.json data/hs6.txt data/sched.json # writes index.html
 ```
 

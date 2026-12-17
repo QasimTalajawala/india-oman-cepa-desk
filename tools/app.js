@@ -9,7 +9,7 @@ const SRC={
  a3a:{t:"Annex 3A: Minimum Required Information (official CEPA text)",u:F+"8.-Annex-3A-Minimum-Required-Information.pdf"},
  a3b:{t:"Annex 3B: Product Specific Rules (official CEPA text)",u:F+"9.-Annex-3B-Product-Specific-Rules.pdf"},
  a3c:{t:"Annex 3C: Certificate of Origin template and notes (official CEPA text)",u:F+"10.-Annex-3C-Certificate-of-Origin-Template.pdf"},
- n20:{t:"Notification No. 20/2026-Customs, 31 May 2026: India's year-by-year CEPA rates (not yet checked)",u:"https://taxinformation.cbic.gov.in/"},
+ n20:{t:"Notification No. 20/2026-Customs: India's CEPA rates for the first year, Tables I to III (in force 1 June 2026; F. No. CBIC-190354/222/2023-TRU), read from the copy published by TaxGuru",u:"https://taxinformation.cbic.gov.in/"},
  n48:{t:"Notification No. 48/2026-Customs (N.T.), 29 May 2026: the origin rules as notified in India (not yet cross-checked against the agreement text)",u:"https://taxinformation.cbic.gov.in/"},
  car:{t:"CAROTAR 2020: Customs (Administration of Rules of Origin under Trade Agreements) Rules, Notification No. 81/2020-Customs (N.T.)",u:"https://taxinformation.cbic.gov.in/"},
  knn:{t:"KNN India: CEPA takes effect 1 June; Oman zero duty on 98.08% of lines (99.38% of India's exports); India liberalises 77.79% of lines (94.81% of imports from Oman)",u:"https://knnindia.co.in/news/newsdetails/global/indiaoman-cepa-takes-effect-june-1-nearly-all-exports-get-duty-free-access"},
@@ -32,6 +32,9 @@ const SCHED=__SCHED__;
 const TRADE=__TRADE__;
 /* ICAI Muscat Chapter's list: India's top 100 exports to Oman (eight-digit), FY 2025-26: [rank, hs8, commodity, value 2024-25, value 2025-26] */
 const ICAI=__ICAI__;
+/* ---------- Notification No. 20/2026-Customs: India's rates for CEPA year 1, matched to the sample's lines by tools/build.py ---------- */
+/* key: Annex 2A S.No; k: x same tariff item, r renumbered (one rate under the new codes), a renumbered with different rates */
+const N20=__N20__;
 const ICAI_BY={};for(const r of ICAI.rows)(ICAI_BY[r[1].slice(0,6)]=ICAI_BY[r[1].slice(0,6)]||[]).push(r);
 const icaiRanks=h=>(ICAI_BY[h]||[]).map(r=>"#"+r[0]).join(", ");
 
@@ -282,7 +285,19 @@ const r2=v=>Math.round(v*100)/100;
 const CY=(()=>{const d=new Date();return Math.max(1,d.getFullYear()-(d.getMonth()<5?1:0)-2025)})();
 const cyYears=k=>`${2025+k}–${String(2026+k).slice(2)}`;
 // rate in CEPA year k on a phased line: no cut during a moratorium, then equal yearly cuts to the end rate
-const rateAt=(t,k)=>{const m=t.mor||0;return k>=t.yrs?t.fin:k<=m?t.b:r2(t.b-(t.b-t.fin)*(k-m)/(t.yrs-m))};
+const rateAt=(t,k)=>{const m=t.mor||0;
+ if(t.nt!=null&&t.p1!=null&&t.nt!==t.p1&&t.yrs>1){const s=Math.max(1,m);return k>=t.yrs?t.fin:k<=s?t.nt:r2(t.nt-(t.nt-t.fin)*(k-s)/(t.yrs-s))}
+ return k>=t.yrs?t.fin:k<=m?t.b:r2(t.b-(t.b-t.fin)*(k-m)/(t.yrs-m))};
+const notified=l=>!!l.n20&&(l.n20.k==="x"||l.n20.k==="r");
+// India's notified year-1 rate replaces the projection; AIDC kept on top of a lower base (urea) is shown as a note
+function notify(t,n){
+ if(!n)return t;t.n20=n;if(n.k==="a"||n.k==="m")return t;
+ const tot=r2(n.b+(n.a||0));
+ t.p1=t.yrs&&t.fin!=null&&!t.nophase&&t.b!=null?rateAt(t,1):t.now;
+ t.nt=t.b!=null&&tot>t.b?n.b:tot;t.aidcTop=t.nt!==tot;
+ if(CY===1){t.now=t.nt;t.ns="v"}else if(t.yrs&&t.fin!=null&&!t.nophase)t.now=rateAt(t,CY);
+ return t;
+}
 function treat(side,base,mod){
  const t={base,mod,b:num(base),btxt:"",k:"?",now:null,ns:"v",fin:null,yrs:0,red:0,mor:0,q:"",cond:""};
  if(t.b==null){const m=String(base).match(/^(\d+(?:\.\d+)?)%/);if(m)t.b=+m[1];t.btxt=base}
@@ -295,7 +310,7 @@ function treat(side,base,mod){
  }else{
   if(mod==="TEI"){t.k="TEI";t.now=0}
   else if(m=mod.match(/^TEI with TRQ of upto ([\d,]+) tonnes/i)){t.k="TEI";t.now=0;t.q=`In-quota only: up to ${m[1]} tonnes a year. Imports above the quota pay the MFN rate.`}
-  else if(m=mod.match(/^TEP over (\d+) years\s*(.*)$/i)){t.k="TEP";t.yrs=+m[1];t.fin=0;if(/TRQ/.test(m[2]))t.q=`Within the tariff-rate quota only. Official text: "${m[2].replace(/^with\s+/i,"")}".`}
+  else if(m=mod.match(/^TEP over (\d+) years\s*(.*)$/i)){t.k="TEP";t.yrs=+m[1];t.fin=0;const mm=m[2].match(/(\d+) year moratorium/i);if(mm)t.mor=+mm[1];if(/TRQ/.test(m[2]))t.q=`Within the tariff-rate quota only. Official text: "${m[2].replace(/^with\s+/i,"")}".`}
   else if(m=mod.match(/^TR of (\d+)% over (\d+) years\s*(.*)$/i)){t.k="TR";t.red=+m[1];t.yrs=+m[2];t.fin=b==null?null:r2(b*(1-t.red/100));const x=m[3]||"";const mm=x.match(/(\d+) year moratorium/i);if(mm)t.mor=+mm[1];if(/TRQ/.test(x))t.q=`Within the tariff-rate quota only. Official text: "${x.replace(/^with\s+/i,"").replace(/^\((.*)\)$/,"$1")}". Above the quota the MFN rate applies.`}
   else if(m=mod.match(/^TRI of (\d+)%/i)){t.k="TRI";t.red=+m[1];t.now=b==null?null:r2(b*(1-t.red/100))}
   else if(m=mod.match(/^TRI up\s?to (\d+(?:\.\d+)?)%/i)){t.k="TRI";t.now=t.fin=+m[1]}
@@ -303,13 +318,13 @@ function treat(side,base,mod){
   else if(m=mod.match(/^TR to (\d+(?:\.\d+)?)%,?\s*(.*)$/i)){t.k="TRC";t.now=t.fin=+m[1];t.ns="i";t.nophase=true;t.cond=m[2].replace(/^MIP/,"minimum import price (MIP)")}
   else if(/^EXC/.test(mod)){t.k="EXC";t.now=b}
  }
- if(t.now==null&&t.yrs&&b!=null&&t.fin!=null){t.now=rateAt(t,CY);t.ns=CY>=t.yrs?"v":"i"}
+ if(t.now==null&&t.yrs&&b!=null&&t.fin!=null){t.now=rateAt(t,CY);t.ns=CY>=t.yrs||CY<=(t.mor||0)?"v":"i"}
  if(t.now==null&&t.ns==="v"&&t.k!=="PRO")t.ns="p";
  return t;
 }
 function catText(t){
  return {TEI:"Duty eliminated from entry into force (1 Jun 2026)",
-  TEP:`Duty phased out to 0% over ${t.yrs} years`,
+  TEP:`Duty phased out to 0% over ${t.yrs} years${t.mor?`, after a ${t.mor}-year moratorium`:""}`,
   TR:t.red?`Duty reduced by ${t.red}% over ${t.yrs} years, to ${pct(t.fin)}${t.mor?`, after a ${t.mor}-year moratorium`:""}`:`Duty reduced to ${pct(t.fin)} over ${t.yrs} years`,
   TRI:t.red?`Duty cut by ${t.red}% from entry into force`:`Duty cut to ${pct(t.now)} from entry into force`,
   TRC:`Duty reduced to ${pct(t.fin)}, with conditions`,
@@ -324,7 +339,7 @@ const baseTxt=t=>t.btxt||pct(t.b);
 const ITEMS=RAW.map(r=>{
  const s=SCHED[r[0]];
  const om=s.om.map(x=>Object.assign({sno:null,h8:x[0],d:x[1]},treat("om",x[2],x[3])));
- const inn=s.in.map(x=>Object.assign({sno:x[0],h8:x[1],d:x[2]},treat("in",x[3],x[4])));
+ const inn=s.in.map(x=>notify(Object.assign({sno:x[0],h8:x[1],d:x[2]},treat("in",x[3],x[4])),N20[x[0]]));
  return {h:r[0],d:r[1],k:(r[2]+" "+[...inn,...om].map(l=>l.d).join(" ")+" "+(ICAI_BY[r[0]]||[]).map(x=>x[2]).join(" ")).toLowerCase(),f:r[3],tr:r[4]||"",ch:+r[0].slice(0,2),om,in:inn,psr:psrFor(r[0])};
 });
 const byH=Object.fromEntries(ITEMS.map(i=>[i.h,i]));
@@ -433,18 +448,18 @@ function nlTable(it,p){
 function pathPts(l){
  if(l.b==null||l.k==="PRO")return null;
  const b=l.b,P=[{y:0,v:b,b:1}];
- if(l.yrs&&l.fin!=null&&!l.nophase){const m=l.mor||0;for(let k=1;k<=l.yrs;k++)P.push({y:k,v:r2(k<=m?b:b-(b-l.fin)*(k-m)/(l.yrs-m))})}
+ if(l.yrs&&l.fin!=null&&!l.nophase){for(let k=1;k<=l.yrs;k++)P.push({y:k,v:rateAt(l,k)})}
  else P.push({y:1,v:l.k==="TRC"?l.fin:l.now});
  P[l.yrs&&l.fin!=null&&!l.nophase?Math.min(CY,l.yrs):1].now=1;return P;
 }
 function pathHtml(l,p){
- const P=pathPts(l);if(!P||P[1].v==null)return "";
+ const P=pathPts(l);if(!P||P[1].v==null||P.every(x=>x.v===P[0].v))return "";
  const mx=Math.max(...P.map(x=>x.v),0.01);
  if(P.length<=2)return "";
  const last=P.length-1;
  return `<div class="path" role="img" aria-label="Duty by CEPA year: ${P.map(x=>(x.b?"base ":"year "+x.y+" ")+pct(x.v)).join(", ")}">${P.map((x,i)=>`<div class="${x.b?"b":x.now?"now":i===last?"end":"mid"}"><span>${pct(x.v)}</span><i style="height:${x.v/mx*80}%"></i></div>`).join("")}</div>
  <div class="yrs">${P.map(x=>`<span>${x.b?"Base":x.y}</span>`).join("")}</div>
- <p class="cap">${l.ns==="i"?`Projected: ${l.mor?`no cut for ${l.mor} years, then `:""}equal yearly cuts assumed.`:"Duty by CEPA year."} Year 1 starts 1 June 2026.</p>`;
+ <p class="cap">${notified(l)?`Year 1 as notified (Notification 20/2026-Customs); later years projected: ${l.mor?`no cut until year ${l.mor+1}, then `:""}equal yearly cuts.`:l.mor&&CY<=l.mor?`No cut until year ${l.mor+1}, as the agreement sets; later years projected: equal yearly cuts.`:l.ns==="i"?`Projected: ${l.mor?`no cut for ${l.mor} years, then `:""}equal yearly cuts assumed.`:"Duty by CEPA year."} Year 1 starts 1 June 2026.</p>`;
 }
 function heroHtml(l){
  if(l.k==="PRO")return `<p class="hero">Prohibited</p>`;
@@ -452,6 +467,7 @@ function heroHtml(l){
  if(l.k==="EXC"||l.k==="NC")return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">${l.k==="EXC"?"excluded: the MFN duty stays":"no CEPA reduction"}</span></p>`;
  const end=l.fin??l.now;
  if(end==null)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">CEPA rate set by notification</span></p>`;
+ if(l.aidcTop)return `<p class="hero"><span>${pct(l.nt)}</span><span class="hw">basic customs duty, plus ${pct(l.n20.a)} AIDC</span></p>`;
  if(l.b===end)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">already duty-free, now bound at 0%</span></p>`;
  if(phasing(l))return l.now===l.b?`<p class="hero ph"><span class="to">${pct(l.now)}</span><span class="hw">this year: no cut yet ${badge(l.ns)}</span></p>`:`<p class="hero ph"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(l.now)}</span><span class="hw">this year ${badge(l.ns)}</span></p>`;
  return `<p class="hero"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(end)}</span></p>`;
@@ -462,7 +478,14 @@ const endText=l=>l.mor&&CY<=l.mor?`Cuts begin in CEPA year ${l.mor+1} (${cyYears
 const STG={A:"Duty-free from entry into force",B:"Phased out over 5 years",C:"Phased out over 10 years"};
 function notesFor(l,p){
  const n=[];
- if(l.nophase)n.push(`The schedule gives the end rate but no phase-in period for this reduction. Confirm the current rate in ${p.yr}.`);
+ if(l.nophase&&!(notified(l)))n.push(`The schedule gives the end rate but no phase-in period for this reduction. Confirm the current rate in ${p.yr}.`);
+ const N=l.n20;
+ if(N&&N.k==="a")n.push(`India's current tariff has renumbered this line, and Notification 20/2026-Customs gives the new codes (${N.i.map(fh8).join(", ")}) different rates (${N.r.map(pct).join(", ")}). Check the current code before filing; the rate here is projected from the agreement.`);
+ if(N&&N.k==="m")n.push(`Not listed in Notification 20/2026-Customs: the agreement gives no cut on this line until CEPA year ${l.mor+1} (${cyYears(l.mor+1)}), so the MFN rate applies until then.`);
+ if(N&&N.k==="r"){const c=N.i.map(fh8);n.push(`In India's current tariff this line is ${c.length>1?`split into ${c.slice(0,-1).join(", ")} and ${c[c.length-1]}`:`now ${c[0]}`}; Notification 20/2026-Customs sets ${N.a?`${pct(N.b)} basic customs duty and ${pct(N.a)} AIDC`:pct(N.b)}${c.length>1?" for each":""}.`)}
+ if(N&&N.k!=="a"&&N.a)n.push(l.aidcTop?`The notification also keeps ${pct(N.a)} AIDC (agriculture infrastructure and development cess) on this line, so ${pct(r2(N.b+N.a))} is payable this year.`:`Notified as ${pct(N.b)} basic customs duty plus ${pct(N.a)} AIDC (agriculture infrastructure and development cess).`);
+ if(N&&N.k!=="a"&&!l.aidcTop&&l.p1!=null&&l.nt!==l.p1)n.push(`The notification sets ${pct(l.nt)} for this year, ${l.nt<l.p1?"below":"above"} the ${pct(l.p1)} worked out from the agreement's 2022 base rate. The notified rate applies, and the later years shown are projected from it.`);
+ if(N&&N.t==="III")n.push(N.q==="NIL"?"The notification sets this line's tariff-rate quota at NIL for this year, so no imports get the CEPA rate on it until a quota is allotted.":`Tariff-rate quota this year (Notification 20/2026-Customs, Table III): ${N.q}${N.c?`, for ${N.c.charAt(0).toLowerCase()+N.c.slice(1)}`:""}. DGFT allots it to importers; imports beyond it pay the MFN rate.`);
  if(l.q)n.push(l.q);
  if(l.cond)n.push(`Conditions in the schedule: ${l.cond}.`);
  if(l.btxt&&l.b!=null)n.push(`The base duty is "${l.btxt}". The figures use the ad valorem part only.`);
@@ -499,7 +522,8 @@ function renderDetail(){
   ["CEPA duty now",esc(l.k==="PRO"?"Prohibited":l.now==null?"Set by notification":pct(l.now)),badge(l.ns)],
   (l.k==="TEP"||l.k==="TR")&&l.fin!=null?["End rate",pct(l.fin),`in CEPA year ${l.yrs}${l.mor?`, after a ${l.mor}-year moratorium`:""}`]:null,
   ["Official modality",esc(l.mod),p.t==="om"&&STG[l.mod]?esc("Staging "+l.mod+": "+STG[l.mod]):""],
-  ["National line",`${fh8(l.h8)}${l.sno?` · S.No ${l.sno}`:""}`,esc(l.d)]
+  ["National line",`${fh8(l.h8)}${l.sno?` · S.No ${l.sno}`:""}`,esc(l.d)],
+  l.n20?["Notification 20/2026-Customs",l.n20.k==="m"?"Not listed: no cut this year":l.n20.k==="a"?"Renumbered":`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}`,l.n20.k==="m"?`No cut until CEPA year ${l.mor+1} ${badge("v")}`:l.n20.k==="a"?"Check the current tariff code":`${badge("v")} · cite on the Bill of Entry · ${srcl(["n20"])}`]:null
  ].filter(Boolean);
  $("#detail").innerHTML=`<article class="prod">
   <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · ${FLAG[p.exp]} ${p.exp} → ${FLAG[p.imp]} ${p.imp}${ICAI_BY[it.h]?` · <span class="icai" title="Rank on the ICAI Muscat Chapter's list of India's top 100 exports to Oman, FY ${FY}">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
@@ -577,7 +601,7 @@ function calc(){
 }
 function lineData(it){
  const p=party(S.dir),[l]=selLine(it,p.t);
- return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:catText(l),cepa_rate_now:l.now==null?"set by notification":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal annual cuts; confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:"Art. 2.4.3: importer may claim the applied MFN rate where it is lower",certificate:"Certificate of origin per Annex 3C, valid 12 months from issue, for one import declaration; issued before shipment or within 5 working days after",claim_route:S.dir==="OI"?"Bill of Entry citing Notification 20/2026-Customs and its serial number; CAROTAR 2020 declaration; certificate of origin from Oman's issuing authority; DGFT TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (reported: DGFT eCoO platform); Omani importer submits it with the import declaration"}};
+ return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:catText(l),cepa_rate_now:l.now==null?"set by notification":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal annual cuts; confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",notification:notified(l)?`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}${l.n20.a?`: ${l.n20.b}% basic customs duty plus ${l.n20.a}% AIDC`:""}${l.n20.t==="III"?`, tariff-rate quota ${l.n20.q}`:""}`:"",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:"Art. 2.4.3: importer may claim the applied MFN rate where it is lower",certificate:"Certificate of origin per Annex 3C, valid 12 months from issue, for one import declaration; issued before shipment or within 5 working days after",claim_route:S.dir==="OI"?"Bill of Entry citing Notification 20/2026-Customs and its serial number; CAROTAR 2020 declaration; certificate of origin from Oman's issuing authority; DGFT TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (reported: DGFT eCoO platform); Omani importer submits it with the import declaration"}};
 }
 function brief(it){
  const {data:d}=lineData(it);
@@ -588,6 +612,7 @@ function brief(it){
  `Official modality: ${d.official_modality} → ${d.treatment}`,
  `CEPA duty now: ${d.cepa_rate_now} [${d.cepa_rate_status}]`,
  d.quota!=="none"?`Quota: ${d.quota}`:null,
+ d.notification?`Notification 20/2026-Customs: ${d.notification} (cite on the Bill of Entry)`:null,
  d.conditions!=="none"?`Conditions: ${d.conditions}`:null,
  `Lower MFN: ${d.lower_mfn_rule}`,
  `Rule of origin (Annex 3B): ${d.psr}. ${d.psr_meaning}`,
@@ -620,6 +645,7 @@ function reportHTML(it){
  const rows=[
   ["National line",`${fh8(l.h8)}${l.sno?` (S.No ${l.sno})`:""}: ${esc(l.d)}`],
   ["Base rate (MFN, 1 April 2022)",`${esc(baseTxt(l))} ${badge("v")}`],
+  notified(l)?["Notification 20/2026-Customs",`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}: cite it on the Bill of Entry ${badge("v")}`]:null,
   ["CEPA rate this year",l.k==="PRO"?"Prohibited":l.now==null?`Set by notification ${badge("p")}`:`${pct(l.now)} in CEPA year ${CY} (${cyYears(CY)}) ${badge(l.ns)}`],
   phasing(l)?["End rate",`${esc(endText(l))} ${badge("v")}`]:["Treatment",`${esc(catText(l))} ${badge("v")}`],
   ["Official modality",esc(l.mod)+(p.t==="om"&&STG[l.mod]?` (staging ${l.mod}: ${STG[l.mod].toLowerCase()})`:"")],
@@ -949,11 +975,11 @@ const DOCS={
   ["Both","Keep records and answer verification","Keep the Annex 3A information and cost records for at least 5 years, and do not refuse an agreed verification visit. India's authority must answer Oman within 15 days (authenticity), 30 days (minimum information) or 90 days (origin), extendable by 60 (Art. 3.19, 3.22).","v",["ch3"]]]},
  OI:{t:"Oman → India: Omani exporter, Indian importer",s:[
   ["Importer","Find India's concession for the line","Find the 8-digit line and its serial number in Annex 2A: TEI, TEP, TR, TRQ or EXC. Some codes carry several lines with different rates, for example new and second-hand vehicles.","v",["a2a"]],
-  ["Importer","Check this year's rate","For phased lines (TEP, TR) the year-by-year rate is in Notification 20/2026-Customs. If today's applied MFN rate is lower, claim that instead (Art. 2.4.3).","p",["n20","ch2"]],
+  ["Importer","Check this year's rate","This year's rates are in Notification 20/2026-Customs, in force from 1 June 2026: Table I for most lines, Table II where AIDC also applies, Table III for tariff-rate quotas. The lookup shows each line's table and serial number. If today's applied MFN rate is lower, claim that instead (Art. 2.4.3).","v",["n20","ch2"]],
   ["Importer","Quota lines: secure the TRQ allocation","Fresh and other dates (up to 2,000 t), polyethylene, polypropylene, aluminium ingots and marble carry quotas or import limits in Annex 2A. DGFT notified an allocation procedure in July 2026.","s",["a2a","adda"]],
   ["Exporter","Obtain the certificate of origin in Oman","From Oman's issuing authority (the competent authority is the Ministry of Commerce, Industry and Investment Promotion), before shipment or within 5 working days after, with the Annex 3A information.","v",["ch3","a3a"]],
   ["Exporter","Ship directly to India","Ship direct, or through a third country only under customs control with no operations beyond unloading, reloading or keeping the goods in good condition (Art. 3.12).","v",["ch3"]],
-  ["Importer","File the Bill of Entry claiming the CEPA rate","Cite Notification 20/2026-Customs and the serial number. Make the origin declaration CAROTAR 2020 requires and hold the origin information before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1).","s",["car","n20","ch3"]],
+  ["Importer","File the Bill of Entry claiming the CEPA rate","Cite Notification 20/2026-Customs and the serial number shown in the lookup. Make the origin declaration CAROTAR 2020 requires and hold the origin information before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1).","s",["car","n20","ch3"]],
   ["Importer","Answer verification promptly","If customs suspects the claim it writes to the importer first. Reply within 10 working days. Customs may release the goods against a guarantee meanwhile. Duty paid in excess is refunded if the goods are found to qualify (Art. 3.22, 3.23, 3.26).","v",["ch3"]],
   ["Importer","Pay the other levies","The concession covers customs duty only. Internal taxes such as IGST, and anti-dumping, countervailing or safeguard duties, fall outside the agreement's definition of customs duty and still apply (Art. 2.2).","v",["ch2"]]]}
 };
@@ -968,6 +994,11 @@ $("#cleardocs").onclick=()=>{checks={};store.set("docs2",checks);renderDocs()};
 $("#copydocs").onclick=()=>copy(["IO","OI"].map(k=>DOCS[k].t+"\n"+DOCS[k].s.map((s,i)=>`${checks[k+i]?"[x]":"[ ]"} ${s[1]} (${s[0]}): ${s[2]}`).join("\n")).join("\n\n"),"#copydocsmsg");
 
 /* ---------- data & sources ---------- */
+function n20Summary(){
+ const L=ITEMS.flatMap(it=>it.in).filter(l=>l.k!=="EXC"),N=L.filter(notified),x=N.filter(l=>l.n20.k==="x").length,r=N.filter(l=>l.n20.k==="r").length,a=L.filter(l=>l.n20&&l.n20.k==="a").length,m=L.filter(l=>l.n20&&l.n20.k==="m").length;
+ const ag=N.filter(l=>l.aidcTop||l.nt===l.p1).length,df=N.filter(l=>!l.aidcTop&&l.nt!==l.p1).length;
+ return `Of the sample's ${L.length} Indian lines with a CEPA cut, ${x+r} are in Notification 20/2026-Customs (${r} under codes India has since renumbered) and ${ag} of those match the rate worked out from the agreement exactly. ${df?`${df} differ${df===1?"s":""}, and the tool shows the notified rate. `:""}${a?`${a} renumbered line${a===1?" has":"s have"} new codes at different rates and stay projected. `:""}${m?`The ${m} lines still in their agreed no-cut years are not listed, as expected. `:""}The ${ITEMS.flatMap(it=>it.in).filter(l=>l.k==="EXC").length} excluded lines are, as expected, not in it.`;
+}
 function renderData(){
  const cnt={v:0,i:0,s:0,p:0};
  for(const it of ITEMS){for(const l of [...it.in,...it.om]){cnt.v++;cnt[l.ns]++}cnt.v++}
@@ -978,12 +1009,13 @@ function renderData(){
  const phased=ITEMS.reduce((n,it)=>n+[...it.in,...it.om].filter(l=>l.ns==="i").length,0);
  $("#data").innerHTML=`
  <h2>${ITEMS.length} traded products, ${NL_IN+NL_OM} national tariff lines, checked against the official schedules</h2>
- <p class="meta" style="max-width:74ch">Every base rate, modality and product-specific rule in the tool comes from the CEPA annexes published by India's Department of Commerce: Annex 2A (India), Annex 2B (Oman) and Annex 3B. What is still open: the current-year rate on lines that phase down, which the implementing notifications set year by year.</p>
+ <p class="meta" style="max-width:74ch">Every base rate, modality and product-specific rule in the tool comes from the CEPA annexes published by India's Department of Commerce: Annex 2A (India), Annex 2B (Oman) and Annex 3B. India's rates for this year are checked against Notification 20/2026-Customs. Still open: Oman's implementing schedule, and India's rates from 1 June 2027, which later notifications set.</p>
+ <p class="meta" style="max-width:74ch">${n20Summary()}</p>
  <div class="kpis">
   <div class="kpi"><b>${usd(TRADE.exp[0]+TRADE.imp[0])}</b><span>India–Oman trade, FY ${FY} (DGCI&amp;S)</span></div>
   <div class="kpi"><b>${COVER.bp.toFixed(1)}%</b><span>of that trade is in the sample's ${ITEMS.length} HS lines (DGCI&amp;S)</span></div>
   <div class="kpi"><b>${ICAI.rows.filter(r=>byH[r[1].slice(0,6)]).length} of ${ICAI.rows.length}</b><span>lines on ICAI's top-100 export list covered</span></div>
-  <div class="kpi"><b>${cnt.v}</b><span>fields verified against the CEPA text</span></div>
+  <div class="kpi"><b>${cnt.v}</b><span>fields verified against the CEPA text and India's notification</span></div>
   <div class="kpi"><b>${phased}</b><span>phased lines with a projected current-year rate</span></div>
  </div>
  <div class="stackbar" role="img" aria-label="Field verification status">${Object.keys(cnt).filter(k=>cnt[k]).map(k=>`<span style="width:${cnt[k]/tot*100}%;background:${col[k]}" title="${ST[k].l}: ${cnt[k]}"></span>`).join("")}</div>
@@ -1022,7 +1054,7 @@ function renderData(){
 
  <h3 style="margin-top:28px">Limits of this prototype</h3>
  <ul class="req">
-  <li>Current-year rates on phased lines (TEP, TR) are projected: they assume equal annual cuts from 1 June 2026. The binding rates are in Notification 20/2026-Customs for India and in Oman's implementing schedule. Both annexes say the ten-year schedules were to be added before publication.</li>
+  <li>India's rates for CEPA year 1 come from Notification 20/2026-Customs, read from the copy published by TaxGuru (its first page, with the number and date, is missing from that copy; the tables, conditions and commencement clause are complete). Later years, and Oman's phased lines, are projected with equal yearly cuts until their notifications are loaded. Both annexes say the ten-year schedules were to be added before publication.</li>
   <li>Base rates are MFN rates as on 1 April 2022, the schedules' reference date. Today's applied rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).</li>
   <li>National lines are HS 2022 lines as printed in the annexes. Later tariff transposition can renumber them (Art. 2.5).</li>
   <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.) gives them legal effect and has not been cross-checked.</li>

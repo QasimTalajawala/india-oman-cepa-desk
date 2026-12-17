@@ -11,11 +11,20 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
  // headline: a phased line shows this year's rate on top and the end rate below
  await p.goto(URL+'#hs-760110');await p.waitForTimeout(250);await p.click('#d-OI');await p.waitForTimeout(200);
  const hero=await txt('.answer .hero'),treat=await txt('.answer .treat');
- ok(/6\.75%\s*this year\s*Projected/.test(hero),'phased headline: '+hero);
+ ok(/6\.75%\s*this year\s*Verified/.test(hero),'phased headline (notified year 1): '+hero);
  ok(/Falls to 0% by CEPA year 10 \(2035–36\)/.test(treat),'end rate line: '+treat);
  // a line already at its end rate keeps base → CEPA
  await p.click('#d-IO');await p.waitForTimeout(200);
  ok(!/this year/.test(await txt('.answer .hero')),'final-rate headline should not say this year');
+
+ // Notification 20/2026-Customs: a rate below the agreement's projection, AIDC kept on top, a line still in its no-cut years
+ const look=async(h,q)=>{await p.goto(URL+'#hs-'+h);await p.waitForTimeout(250);await p.click('#d-OI');await p.waitForTimeout(150);if(q){await p.fill('#q',q);await p.press('#q','Enter');await p.waitForTimeout(300)}
+  return (await txt('.answer'))+' || '+(await p.evaluate(()=>[...document.querySelectorAll('.notes .callout')].map(e=>e.innerText).join(' || ')))};
+ const prawn=await look('230990','2309.90.31');ok(/15% → 4% this year Verified/.test(prawn)&&/below the 12%/.test(prawn),'prawn feed: '+prawn.slice(0,160));
+ const urea=await look('310210');ok(/0% basic customs duty, plus 5% AIDC/.test(urea),'urea AIDC: '+urea.slice(0,120));
+ const mor=await look('300490','3004.90.55');ok(/no cut yet/.test(mor)&&/Not listed in Notification 20\/2026-Customs/.test(mor),'no-cut line: '+mor.slice(0,120));
+ await p.goto(URL+'#data');await p.waitForTimeout(250);
+ ok(/464 Indian lines with a CEPA cut, 459 are in Notification 20\/2026-Customs/.test(await txt('#data')),'data page summary');
 
  // no old status words anywhere a visitor can read
  for(const h of ['#documents','#data','#hs-760110']){await p.goto(URL+h);await p.waitForTimeout(250);
@@ -48,7 +57,7 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
  // PDF report: built for the product, with every section, and printed alone
  await p.evaluate(()=>{document.querySelector('details[data-k=brief]').open=true});await p.click('#pdfbtn');await p.waitForTimeout(700);
  const rep=await p.evaluate(()=>document.querySelector('#report').innerText);
- for(const s of ['Import duty in ','Rule of origin','Origin check','Documents and steps','Sources','not legal, tax or customs advice'])ok(rep.includes(s),'report section: '+s);
+ for(const s of ['Import duty in ','Rule of origin','Origin check','Documents and steps','Sources','not legal, tax or customs advice','Notification 20/2026-Customs'])ok(rep.includes(s),'report section: '+s);
  ok(/Likely qualifies/.test(rep),'report carries the origin result');
  const pdf=await p.pdf({format:'A4'});ok(pdf.length>20000,'pdf generated');
 

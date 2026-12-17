@@ -8,6 +8,8 @@ Data pipeline (re-run when the schedules change):
   5. Trade figures: python3 -I tools/tradestat.py <dir> 2025, then
      python3 -I tools/trade.py <dir> 2025 data/hs6.txt data/trade.json
   6. ICAI's top-100 list: python3 -I tools/icai.py <list.xls> data/icai_top100.json
+  7. India's first-year rates: pdftotext -layout <Notification 20/2026-Customs.pdf> n20.txt, then
+     python3 -I tools/n20.py n20.txt data/n20.json (matched to the sample's lines by n20_match below)
 
 usage: python3 -I tools/build.py   (from the project root)
 """
@@ -46,6 +48,42 @@ def make_sched(rows_path, hs6_path, out_path):
     pathlib.Path(out_path).write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 
 
+def n20_match(sched, n20):
+    """Match each India line of the sample (Annex 2A, HS 2022 codes) to Notification 20/2026-Customs.
+    x: same tariff item (rows paired in order when one code has several); r: renumbered, every current code under
+    it carries one rate; a: renumbered into codes with different rates (left projected); m: not listed because the
+    agreement gives no cut in year 1 (a moratorium). EXC lines get nothing."""
+    N, out, st = n20['rows'], {}, {'x': 0, 'r': 0, 'a': 0, 'm': 0, 'none': 0, 'exc_listed': 0}
+    ent = lambda rows, k, items: {'k': k, 'b': rows[0][2], 'a': rows[0][3], 't': rows[0][4], 's': sorted({r[0] for r in rows}),
+                                  'i': items, 'q': rows[0][5], 'c': rows[0][6]}
+    for h, d in sched.items():
+        mine = {r[1] for r in d['in']}
+        by = {}
+        for r in d['in']:
+            by.setdefault(r[1], []).append(r)
+        for code, ls in by.items():
+            for j, r in enumerate(ls):
+                sno, exc = str(r[0]), r[4].startswith('EXC')
+                rows = N.get(code)
+                if exc:
+                    st['exc_listed'] += bool(rows)
+                    continue
+                if rows and (len(rows) == len(ls) or len(rows) == 1):
+                    out[sno] = ent([rows[j] if len(rows) == len(ls) else rows[0]], 'x', [code]); st['x'] += 1
+                    continue
+                kids = [] if rows else ([k for k in N if k[:7] == code[:7] and k not in mine] or [k for k in N if k[:6] == code[:6] and k not in mine])
+                rates = sorted({(x[2], x[3]) for k in kids for x in N[k]})
+                if rows or len(rates) > 1:
+                    out[sno] = {'k': 'a', 'i': kids or [code], 'r': sorted({round(b + (a or 0), 2) for b, a in (rates or [(x[2], x[3]) for x in rows])})}; st['a'] += 1
+                elif kids:
+                    out[sno] = ent([x for k in kids for x in N[k]], 'r', sorted(kids)); st['r'] += 1
+                elif 'moratorium' in r[4]:
+                    out[sno] = {'k': 'm'}; st['m'] += 1
+                else:
+                    st['none'] += 1
+    return out, st
+
+
 if __name__ == '__main__':
     if len(sys.argv) == 4:
         make_sched(*sys.argv[1:4])
@@ -54,6 +92,8 @@ if __name__ == '__main__':
     sched = (root / 'data' / 'sched.json').read_text()
     trade = (root / 'data' / 'trade.json').read_text()
     icai = (root / 'data' / 'icai_top100.json').read_text()
+    n20m, n20s = n20_match(json.loads(sched), json.load(open(root / 'data' / 'n20.json')))
+    assert n20s['exc_listed'] == 0 and n20s['none'] == 0, n20s
     hs = [l.strip() for l in open(root / 'data' / 'hs6.txt') if l.strip()]
     data = json.loads(sched)
     missing = [h for h in hs if h not in data or not data[h]['in'] or not data[h]['om']]
@@ -64,8 +104,8 @@ if __name__ == '__main__':
     assert not lost, ('ICAI top-100 lines outside the sample', lost)
     # keep </script> out of the embedded JSON
     sched = sched.replace('</', '<\\/')
-    assert app.count('__SCHED__') == 1 and app.count('__TRADE__') == 1 and app.count('__ICAI__') == 1
-    app = app.replace('__SCHED__', sched).replace('__TRADE__', trade.replace('</', '<\\/')).replace('__ICAI__', icai.replace('</', '<\\/'))
+    assert app.count('__SCHED__') == 1 and app.count('__TRADE__') == 1 and app.count('__ICAI__') == 1 and app.count('__N20__') == 1
+    app = app.replace('__SCHED__', sched).replace('__TRADE__', trade.replace('</', '<\\/')).replace('__ICAI__', icai.replace('</', '<\\/')).replace('__N20__', json.dumps({k: {f: v for f, v in e.items() if v not in (None, '', [])} for k, e in n20m.items()}, separators=(',', ':')).replace('</', '<\\/'))
     page = head + '<script>\n' + app + '\n</script>\n</body>\n</html>\n'
     (root / 'index.html').write_text(page)
-    print('index.html', len(page), 'bytes;', len(hs), 'products')
+    print('index.html', len(page), 'bytes;', len(hs), 'products; Notification 20/2026 matches', n20s)
