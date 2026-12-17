@@ -51,7 +51,7 @@ Type a product or an HS code. The tool returns the import duty with and without 
 
 **Known limits**
 
-- **Current-year rates:** India's rates for CEPA year 1 come from Notification No. 20/2026-Customs, read from the copy published by TaxGuru (its first page, with the number and date, is missing; the tables, conditions and commencement clause are complete). India's rates from 1 June 2027 and Oman's phased rates are projected with equal yearly cuts until their notifications are loaded.
+- **Current-year rates:** India's rates for CEPA year 1 come from Notification No. 20/2026-Customs, dated 31 May 2026 (G.S.R. 423(E), the first tranche of concessions), read in full from the copies published by TaxGuru. The concession applies only where the importer proves Omani origin under CAROTAR 2020. India's rates from 1 June 2027 and Oman's phased rates are projected with equal yearly cuts until their notifications are loaded.
 - **Origin notification:** India's Notification 48/2026-Customs (N.T.) gives the rules of origin legal effect and has not been cross-checked.
 - **Base rates:** these are the schedules' reference rates as on 1 April 2022. Today's applied MFN rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).
 - **PDF export:** uses the browser's Save as PDF. The claude.ai artifact viewer blocks printing, so there the button says so and points to the GitHub Pages copy; Copy as text works everywhere.

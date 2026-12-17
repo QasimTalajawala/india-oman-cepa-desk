@@ -88,7 +88,7 @@ gaps = lambda s: sorted(set(range(1, max(s) + 1)) - set(s))
 assert not gaps(seen1), ('Table I serial numbers missing', gaps(seen1)[:20])
 assert not gaps(seen2), ('Table II serial numbers missing', gaps(seen2)[:20])
 assert any('come into force on the 1st day of June, 2026' in l for l in lines)
-json.dump({'notification': 'Notification No. 20/2026-Customs (in force from 1 June 2026; F. No. CBIC-190354/222/2023-TRU)',
+json.dump({'notification': 'Notification No. 20/2026-Customs dated 31 May 2026, G.S.R. 423(E), under section 25(1) of the Customs Act, 1962; in force from 1 June 2026; F. No. CBIC-190354/222/2023-TRU',
            'tables': {'I': len(seen1), 'II': len(seen2), 'III': len(T3)}, 'rows': rows},
           open(out_path, 'w'), ensure_ascii=False, separators=(',', ':'))
 print(out_path, 'Table I', len(seen1), 'rows; Table II', len(seen2), 'rows; Table III', len(T3), 'rows;', len(rows), 'tariff items')

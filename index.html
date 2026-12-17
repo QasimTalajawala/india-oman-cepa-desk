@@ -534,7 +534,7 @@ const SRC={
  a3a:{t:"Annex 3A: Minimum Required Information (official CEPA text)",u:F+"8.-Annex-3A-Minimum-Required-Information.pdf"},
  a3b:{t:"Annex 3B: Product Specific Rules (official CEPA text)",u:F+"9.-Annex-3B-Product-Specific-Rules.pdf"},
  a3c:{t:"Annex 3C: Certificate of Origin template and notes (official CEPA text)",u:F+"10.-Annex-3C-Certificate-of-Origin-Template.pdf"},
- n20:{t:"Notification No. 20/2026-Customs: India's CEPA rates for the first year, Tables I to III (in force 1 June 2026; F. No. CBIC-190354/222/2023-TRU), read from the copy published by TaxGuru",u:"https://taxinformation.cbic.gov.in/"},
+ n20:{t:"Notification No. 20/2026-Customs: the first tranche of India's CEPA concessions, Tables I to III (dated 31 May 2026, G.S.R. 423(E), in force 1 June 2026; F. No. CBIC-190354/222/2023-TRU), read from the copies published by TaxGuru",u:"https://taxinformation.cbic.gov.in/"},
  n48:{t:"Notification No. 48/2026-Customs (N.T.), 29 May 2026: the origin rules as notified in India (not yet cross-checked against the agreement text)",u:"https://taxinformation.cbic.gov.in/"},
  car:{t:"CAROTAR 2020: Customs (Administration of Rules of Origin under Trade Agreements) Rules, Notification No. 81/2020-Customs (N.T.)",u:"https://taxinformation.cbic.gov.in/"},
  knn:{t:"KNN India: CEPA takes effect 1 June; Oman zero duty on 98.08% of lines (99.38% of India's exports); India liberalises 77.79% of lines (94.81% of imports from Oman)",u:"https://knnindia.co.in/news/newsdetails/global/indiaoman-cepa-takes-effect-june-1-nearly-all-exports-get-duty-free-access"},
@@ -1515,10 +1515,10 @@ const DOCS={
  OI:{t:"Oman → India: Omani exporter, Indian importer",s:[
   ["Importer","Find India's concession for the line","Find the 8-digit line and its serial number in Annex 2A: TEI, TEP, TR, TRQ or EXC. Some codes carry several lines with different rates, for example new and second-hand vehicles.","v",["a2a"]],
   ["Importer","Check this year's rate","This year's rates are in Notification 20/2026-Customs, in force from 1 June 2026: Table I for most lines, Table II where AIDC also applies, Table III for tariff-rate quotas. The lookup shows each line's table and serial number. If today's applied MFN rate is lower, claim that instead (Art. 2.4.3).","v",["n20","ch2"]],
-  ["Importer","Quota lines: secure the TRQ allocation","Fresh and other dates (up to 2,000 t), polyethylene, polypropylene, aluminium ingots and marble carry quotas or import limits in Annex 2A. DGFT notified an allocation procedure in July 2026.","s",["a2a","adda"]],
+  ["Importer","Quota lines: secure the TRQ allocation","Dates (up to 2,000 tonnes), polyethylene, polypropylene, PET, aluminium and marble are among the lines with tariff-rate quotas (Notification 20/2026-Customs, Table III). DGFT allots the quota under the Handbook of Procedure 2023 and sends the authorisation electronically to Indian Customs (ICES); each import is debited against it.","v",["n20","a2a"]],
   ["Exporter","Obtain the certificate of origin in Oman","From Oman's issuing authority (the competent authority is the Ministry of Commerce, Industry and Investment Promotion), before shipment or within 5 working days after, with the Annex 3A information.","v",["ch3","a3a"]],
   ["Exporter","Ship directly to India","Ship direct, or through a third country only under customs control with no operations beyond unloading, reloading or keeping the goods in good condition (Art. 3.12).","v",["ch3"]],
-  ["Importer","File the Bill of Entry claiming the CEPA rate","Cite Notification 20/2026-Customs and the serial number shown in the lookup. Make the origin declaration CAROTAR 2020 requires and hold the origin information before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1).","s",["car","n20","ch3"]],
+  ["Importer","File the Bill of Entry claiming the CEPA rate","Cite Notification 20/2026-Customs and the serial number shown in the lookup. The concession applies only if you prove Omani origin to the Deputy or Assistant Commissioner of Customs under CAROTAR 2020: make its origin declaration and hold the origin information before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1).","v",["n20","car","ch3"]],
   ["Importer","Answer verification promptly","If customs suspects the claim it writes to the importer first. Reply within 10 working days. Customs may release the goods against a guarantee meanwhile. Duty paid in excess is refunded if the goods are found to qualify (Art. 3.22, 3.23, 3.26).","v",["ch3"]],
   ["Importer","Pay the other levies","The concession covers customs duty only. Internal taxes such as IGST, and anti-dumping, countervailing or safeguard duties, fall outside the agreement's definition of customs duty and still apply (Art. 2.2).","v",["ch2"]]]}
 };
@@ -1585,7 +1585,7 @@ function renderData(){
 
  <h3 style="margin-top:28px">Key dates</h3>
  <div class="timeline">
-  ${[["18 Dec 2025","CEPA signed in Muscat. One report gives 24 July 2025 instead; most sources give 18 December."],["15 Feb 2026","Oman ratifies by Royal Decree No. 30/2026"],["29 May 2026","Rules of origin notified in India: Notification 48/2026-Customs (N.T.)"],["31 May 2026","India's tariff concessions notified: Notification 20/2026-Customs"],["1 Jun 2026","Entry into force; concessions and origin rules apply"],["Jul 2026","DGFT notifies the TRQ allocation procedure"],["31 Dec 2026","Hackathon submission deadline"],["By 1 Jun 2028","Review of the product-specific rules due (within 2 years of entry into force, Annex 3B Rule 2)"]].map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join("")}
+  ${[["18 Dec 2025","CEPA signed in Muscat. One report gives 24 July 2025 instead; most sources give 18 December."],["15 Feb 2026","Oman ratifies by Royal Decree No. 30/2026"],["29 May 2026","Rules of origin notified in India: Notification 48/2026-Customs (N.T.)"],["31 May 2026","India's first tranche of tariff concessions notified: Notification 20/2026-Customs (G.S.R. 423(E))"],["1 Jun 2026","Entry into force; concessions and origin rules apply"],["Jul 2026","DGFT notifies the TRQ allocation procedure"],["31 Dec 2026","Hackathon submission deadline"],["By 1 Jun 2028","Review of the product-specific rules due (within 2 years of entry into force, Annex 3B Rule 2)"]].map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join("")}
  </div>
 
  <h3 style="margin-top:28px">Sources</h3>
@@ -1593,7 +1593,7 @@ function renderData(){
 
  <h3 style="margin-top:28px">Limits of this prototype</h3>
  <ul class="req">
-  <li>India's rates for CEPA year 1 come from Notification 20/2026-Customs, read from the copy published by TaxGuru (its first page, with the number and date, is missing from that copy; the tables, conditions and commencement clause are complete). Later years, and Oman's phased lines, are projected with equal yearly cuts until their notifications are loaded. Both annexes say the ten-year schedules were to be added before publication.</li>
+  <li>India's rates for CEPA year 1 come from Notification 20/2026-Customs of 31 May 2026 (G.S.R. 423(E)), the first tranche of concessions, read in full from the copies published by TaxGuru. Later years, and Oman's phased lines, are projected with equal yearly cuts until their notifications are loaded. Both annexes say the ten-year schedules were to be added before publication.</li>
   <li>Base rates are MFN rates as on 1 April 2022, the schedules' reference date. Today's applied rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).</li>
   <li>National lines are HS 2022 lines as printed in the annexes. Later tariff transposition can renumber them (Art. 2.5).</li>
   <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.) gives them legal effect and has not been cross-checked.</li>
