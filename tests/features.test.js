@@ -26,6 +26,12 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
  await p.goto(URL+'#data');await p.waitForTimeout(250);
  ok(/464 Indian lines with a CEPA cut, 459 are in Notification 20\/2026-Customs/.test(await txt('#data')),'data page summary');
 
+ // product-group icons: every product in the list has one of the drawn groups, and the lookup names it
+ await p.goto(URL+'#products');await p.waitForTimeout(300);
+ const grp=await p.evaluate(()=>[...document.querySelectorAll('#prods .pnm > span[title]')].map(s=>s.title));
+ ok(grp.length===157&&!grp.includes('Other goods'),'group icons: '+grp.length+' products, fallback used: '+grp.includes('Other goods'));
+ await p.goto(URL+'#hs-721049');await p.waitForTimeout(250);ok(/^Iron and steel · HS 7210\.49/.test(await txt('.prod .kick')),'group in the lookup header');
+
  // no old status words anywhere a visitor can read
  for(const h of ['#documents','#data','#hs-760110']){await p.goto(URL+h);await p.waitForTimeout(250);
   const t=await p.evaluate(()=>document.body.innerText);ok(!/\bIndicative\b|\bPending\b|Secondary source/.test(t),'old label on '+h)}

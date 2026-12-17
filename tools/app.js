@@ -363,6 +363,34 @@ const pct=v=>v==null?"—":(Math.round(v*100)/100)+"%";
 const badge=s=>`<span class="badge b-${s}" title="${esc(ST[s].d)}">${esc(ST[s].l)}</span>`;
 const srcl=ids=>(ids||[]).map(id=>SRC[id]?`<a href="${esc(SRC[id].u)}" target="_blank" rel="noopener">${esc(SRC[id].t.split(":")[0])}</a>`:"").join(" · ");
 const store={get(k,d){try{const v=localStorage.getItem("cepa."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("cepa."+k,JSON.stringify(v))}catch(e){}}};
+/* ---------- product-group icons: one line drawing per group of HS chapters, in the style of the home scene ---------- */
+const IC={
+ grain:"<path d=\"M12 21V7\"/><path d=\"M12 11.5C9.5 11.5 8 10 8 7.5c2.5 0 4 1.5 4 4zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4zM12 16C9.5 16 8 14.5 8 12c2.5 0 4 1.5 4 4zm0 0c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4zM12 7c-1.3-1-1.6-2.6-.8-4.2 1.4.9 1.7 2.6.8 4.2z\"/>",
+ rock:"<path d=\"M3 19l3.5-6 3 2.5L14 8l7 11z\"/><path d=\"M9.5 15.5L11 19M14 8l1 5\"/>",
+ drop:"<path d=\"M12 3c3.6 4.6 6 8.1 6 11.2A6 6 0 0 1 6 14.2C6 11.1 8.4 7.6 12 3z\"/><path d=\"M9.2 14.5a2.8 2.8 0 0 0 2.8 2.8\"/>",
+ flask:"<path d=\"M9.5 3h5M10.5 3v6.2L5.2 18.3A1.8 1.8 0 0 0 6.8 21h10.4a1.8 1.8 0 0 0 1.6-2.7l-5.3-9.1V3\"/><path d=\"M7.6 15h8.8\"/>",
+ pellet:"<circle cx=\"8\" cy=\"15.5\" r=\"3.2\"/><circle cx=\"16\" cy=\"15.5\" r=\"3.2\"/><circle cx=\"12\" cy=\"8.2\" r=\"3.2\"/>",
+ tyre:"<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>",
+ paper:"<path d=\"M6.5 3h7.5l4 4v14h-11.5z\"/><path d=\"M14 3v4h4M9.5 11.5h5.5M9.5 15h5.5M9.5 18h3.5\"/>",
+ shirt:"<path d=\"M8.5 4L3.5 7l2 3.8L8 10v10h8V10l2.5.8 2-3.8-5-3c-.6 1.4-2 2.3-3.5 2.3S9.1 5.4 8.5 4z\"/>",
+ shoe:"<path d=\"M3 17.5v-7l4.5 1.2 2.6-2.6 2.4 3.4 4.6 1.3c2.3.6 3.9 1.9 3.9 3.2v.5z\"/><path d=\"M3 20.5h18\"/>",
+ tile:"<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\".5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\".5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\".5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\".5\"/>",
+ gem:"<path d=\"M7 4h10l4 5-9 11L3 9z\"/><path d=\"M3 9h18M10 4l-1.5 5L12 20l3.5-11L14 4\"/>",
+ beam:"<path d=\"M5 4h14v3h-5v10h5v3H5v-3h5V7H5z\"/>",
+ ingot:"<path d=\"M3 18l2.6-6.5h12.8L21 18z\"/><path d=\"M6.8 11.5L8.6 7h6.8l1.8 4.5\"/>",
+ gear:"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M10.3 3.5h3.4l.5 2.4 1.7.7 2-1.4 2.4 2.4-1.4 2 .7 1.7 2.4.5v3.4l-2.4.5-.7 1.7 1.4 2-2.4 2.4-2-1.4-1.7.7-.5 2.4h-3.4l-.5-2.4-1.7-.7-2 1.4-2.4-2.4 1.4-2-.7-1.7-2.4-.5v-3.4l2.4-.5.7-1.7-1.4-2 2.4-2.4 2 1.4 1.7-.7z\"/>",
+ bolt:"<path d=\"M13.5 3L5.5 13.5h6L10.5 21l8-10.5h-6z\"/>",
+ train:"<rect x=\"6\" y=\"3\" width=\"12\" height=\"13.5\" rx=\"2.5\"/><path d=\"M6 10.5h12M9.5 13.5h.01M14.5 13.5h.01M9 16.5L7 20.5M15 16.5l2 4M8 19h8\"/>",
+ car:"<path d=\"M4.5 16.5v-4l2.2-5h10.6l2.2 5v4z\"/><path d=\"M4.5 12.5h15\"/><circle cx=\"8\" cy=\"16.5\" r=\"1.8\"/><circle cx=\"16\" cy=\"16.5\" r=\"1.8\"/>",
+ plane:"<path d=\"M12 2.8c.9 0 1.4.9 1.4 2v4.6l7.4 4.4v2l-7.4-2.3v4l2.3 1.8v1.6L12 20l-3.7.9v-1.6l2.3-1.8v-4L3.2 15.8v-2l7.4-4.4V4.8c0-1.1.5-2 1.4-2z\"/>",
+ ship:"<path d=\"M3 15h18l-2.7 4.5H5.7z\"/><path d=\"M6.5 15v-4.5h11V15M9 10.5V7h6v3.5M12 7V4\"/>",
+ chair:"<path d=\"M7.5 3v9h9V3M6 12h12v3H6zM7 15v6M17 15v6\"/>",
+ box:"<path d=\"M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z\"/><path d=\"M3.5 7.5L12 12l8.5-4.5M12 12v9\"/>"
+};
+const GRP=[[1,24,"grain","Food and farm produce"],[25,26,"rock","Minerals"],[27,27,"drop","Fuels"],[28,38,"flask","Chemicals"],[39,39,"pellet","Plastics"],[40,40,"tyre","Rubber"],[47,49,"paper","Paper"],[50,63,"shirt","Textiles and clothing"],[64,64,"shoe","Footwear"],[68,70,"tile","Stone, ceramics and glass"],[71,71,"gem","Gems and precious metals"],[72,73,"beam","Iron and steel"],[74,81,"ingot","Other metals"],[84,84,"gear","Machinery"],[85,85,"bolt","Electrical equipment"],[86,86,"train","Railway equipment"],[87,87,"car","Vehicles"],[88,88,"plane","Aircraft"],[89,89,"ship","Ships and boats"],[90,97,"chair","Furniture and other goods"]];
+const grpOf=ch=>GRP.find(g=>ch>=g[0]&&ch<=g[1])||[0,0,"box","Other goods"];
+const gIcon=(ch,n=18)=>`<svg class="gi" viewBox="0 0 24 24" width="${n}" height="${n}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[grpOf(ch)[2]]}</svg>`;
+const gTag=ch=>`<span class="grp">${gIcon(ch,20)}${grpOf(ch)[3]}</span> · `;
 const FLAG={India:'<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/><rect y="13.33" width="30" height="6.67" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".7"/><circle cx="15" cy="10" r=".7" fill="#000080"/></svg>',Oman:'<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#db161b"/><rect x="7.5" width="22.5" height="6.67" fill="#fff"/><rect x="7.5" y="13.33" width="22.5" height="6.67" fill="#008000"/></svg>'};
 const flowTxt={IO:"Main flow: India → Oman",OI:"Main flow: Oman → India",B:"Traded both ways"};
 const flowHtml={IO:`Main flow: ${FLAG.India} India → ${FLAG.Oman} Oman`,OI:`Main flow: ${FLAG.Oman} Oman → ${FLAG.India} India`,B:`Traded both ways ${FLAG.India}${FLAG.Oman}`};
@@ -542,7 +570,7 @@ function renderDetail(){
  ].filter(Boolean);
  $("#detail").innerHTML=`<article class="prod">
   <div class="phead"><div>
-  <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · ${FLAG[p.exp]} ${p.exp} → ${FLAG[p.imp]} ${p.imp}${ICAI_BY[it.h]?` · <span class="icai" title="Rank on the ICAI Muscat Chapter's list of India's top 100 exports to Oman, FY ${FY}">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
+  <p class="kick">${gTag(it.ch)}<span class="hs">HS ${fhs(it.h)}</span> · <span class="nw">${FLAG[p.exp]} ${p.exp} → ${FLAG[p.imp]} ${p.imp}</span>${ICAI_BY[it.h]?` · <span class="icai" title="Rank on the ICAI Muscat Chapter's list of India's top 100 exports to Oman, FY ${FY}">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
   <h2 class="title">${esc(it.d)}</h2>
   </div><div class="pact"><button class="btn" type="button" id="pdftop">Export to PDF</button><span class="meta" id="pdftopmsg"></span></div></div>
   ${mism?`<p class="hint">Most trade in this product runs ${FLAG[p.imp]} ${p.imp} → ${FLAG[p.exp]} ${p.exp}. <button type="button" class="lnk" id="swdir">Switch direction</button></p>`:""}
@@ -953,7 +981,7 @@ function renderOrigin(){
  const {head,bar,res}=oResult(e,imp);
  $("#ocard").innerHTML=`
  <div class="ohead">
-  <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · ${FLAG[exp]} ${exp} → ${FLAG[imp]} ${imp}${ICAI_BY[it.h]?` · <span class="icai">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
+  <p class="kick">${gTag(it.ch)}<span class="hs">HS ${fhs(it.h)}</span> · <span class="nw">${FLAG[exp]} ${exp} → ${FLAG[imp]} ${imp}</span>${ICAI_BY[it.h]?` · <span class="icai">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
   <h3 class="otitle">${esc(it.d)}</h3>
  </div>
  <div class="orule"><p class="lab">The rule for this product${ruleAlts(p,exp).length>1?": either way qualifies":""}</p>${(A=>A.length>1?`<ol class="ort2">${A.map((t,i)=>`<li><b>Option ${i+1}</b>${esc(t)}</li>`).join("")}</ol>`:`<p class="ort">${esc(A[0])}</p>`)(ruleAlts(p,exp))}</div>
@@ -1120,7 +1148,7 @@ function renderProducts(){
   <span class="meta" style="align-self:center">${L.length} shown</span>
  </div>
  <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>ICAI top 100</th><th>India → Oman, FY ${FY}, US$ m</th><th>Oman → India, FY ${FY}, US$ m</th><th>${FLAG.Oman} Oman: base → CEPA</th><th>${FLAG.India} India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
- ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td>${esc(i.d)}</td><td>${icaiRanks(i.h)}</td><td>${num(t[0])}</td><td>${num(t[2])}</td><td>${esc(brief(i.om))}</td><td>${esc(brief(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
+ ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td><span class="pnm"><span title="${grpOf(i.ch)[3]}">${gIcon(i.ch,16)}</span>${esc(i.d)}</span></td><td>${icaiRanks(i.h)}</td><td>${num(t[0])}</td><td>${num(t[2])}</td><td>${esc(brief(i.om))}</td><td>${esc(brief(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
  </tbody></table></div>
  <p class="src">Sources: ${srcl(["ts","icai","a2a","a2b","a3b"])}</p>`;
  $("#pflow").onchange=renderProducts;
@@ -1249,7 +1277,7 @@ function suggest(){
  if(q.length<2){SG.hidden=true;return}
  const r=search(q).slice(0,7),p=party(S.dir);
  if(!r.length){SG.hidden=true;return}
- SG.innerHTML=r.map(i=>`<button type="button" role="option" data-h="${i.h}"><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumShort(i,p))}</span></span></button>`).join("")
+ SG.innerHTML=r.map(i=>`<button type="button" role="option" data-h="${i.h}"><span class="gic" title="${grpOf(i.ch)[3]}">${gIcon(i.ch,18)}</span><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumShort(i,p))}</span></span></button>`).join("")
   +`<div class="sgf"><button type="button" data-act="search">Search for “${esc(q.length>40?q.slice(0,40)+"…":q)}”</button>${aiReady?`<button type="button" data-act="ai">Classify with AI</button>`:""}</div>`;
  SG.hidden=false;
 }
