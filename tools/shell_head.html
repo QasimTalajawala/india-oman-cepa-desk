@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>India–Oman CEPA Desk</title>
-<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement. It opens on a single search box, like a search engine: type a product or HS code to get that product's import duty with and without the CEPA, its year-by-year path, the rule of origin and the claim documents. Tabs hold the full product list, an origin self-check, document checklists and data sources. Set like an official bulletin in the shared green of the Indian and Omani flags, with a quiet line drawing of a dhow crossing the Arabian Sea between an Omani fort and the Gateway of India on the home page.">
+<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement. It opens on a single search box, like a search engine: type a product or HS code to get this year's import duty with and without the CEPA, its year-by-year path, the rule of origin and the claim documents, and export it all as a PDF report. Tabs hold an origin self-check and document checklists; the footer links the product list, sources and a glossary. Set on white like an official bulletin, with a line drawing of a dhow between an Omani fort and the Gateway of India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@ body.home .tagf{justify-content:center}
 .chips{display:flex;gap:6px 18px;margin-top:16px;font-size:15px;align-items:baseline;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
 .chips>*{flex:none}
 .chips span{color:var(--mute)}
-.chips button{border:0;background:none;padding:6px 0;color:var(--acc);text-decoration:underline;text-decoration-color:var(--accsoft);text-underline-offset:3px;min-height:36px}
+.chips button{border:0;background:none;padding:6px 0;color:var(--acc);text-decoration:underline;text-decoration-color:var(--accsoft);text-underline-offset:3px;min-height:44px}
 .chips button:hover{text-decoration-color:currentColor}
 body.home header{border-bottom:0;padding-top:clamp(28px,9vh,120px);text-align:center}
 body.home header.band{padding-bottom:10px}
@@ -116,7 +116,7 @@ body:not(.home) .dir button{min-height:46px;padding:4px 14px}
 body:not(.home) .qbox input,body:not(.home) .search .btn{min-height:46px}
 @media(max-width:1060px){body:not(.home) header .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){body:not(.home) .ask{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:400px){.dir button{padding:6px 10px;font-size:14px}.dir small{font-size:12px}}
+@media(max-width:400px){.dir button{padding:6px 10px;font-size:14px}.dir small{font-size:13px}}
 @media(max-width:359px){.dir{flex-direction:column}.dir button+button{border-left:0;border-top:1px solid var(--rule)}}
 .also{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 clamp(24px,3vw,36px);padding-bottom:14px;border-bottom:1px solid var(--line)}
 .also a{color:var(--acc)}
@@ -139,7 +139,7 @@ main section[hidden]{display:none}
 .fl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0}
 .fl a{color:var(--mute);text-decoration:none;padding-block:4px}
 .fl a:hover,.fl a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.themebtn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);opacity:.75;cursor:pointer}
+.themebtn{display:inline-grid;place-items:center;width:44px;height:44px;margin:-8px -15px -8px 0;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);opacity:.75;cursor:pointer}
 .themebtn:hover{opacity:1;color:var(--ink)}
 .themebtn svg{width:14px;height:14px}
 body.home .foot{margin:0;border:0;background:var(--sea2);padding-block:4px 10px}
@@ -158,7 +158,7 @@ body.home .foot{margin:0;border:0;background:var(--sea2);padding-block:4px 10px}
 .title{font-size:clamp(28px,3.4vw,42px);max-width:24ch}
 .trade{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:80ch}
 .trade a{color:var(--mute)}
-.prod{max-width:1080px}
+.prod{max-width:none}
 .answer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);margin-top:clamp(24px,3vw,36px);align-items:end}
 .chart .path{margin-top:0;height:170px}
 .nowl{margin:8px 0 0;font-size:15px;color:var(--mute)}
@@ -193,6 +193,7 @@ details.sec2>summary:hover .st2{color:var(--acc)}
 .hero .to{color:var(--accd)}
 .hero .ar{font-size:.55em;color:var(--mute);align-self:center}
 .hero .hw{font-family:var(--sans);font-size:clamp(17px,1.8vw,20px);color:var(--mute)}
+.hero.ph{font-size:clamp(52px,5.6vw,76px)}.hero.ph s{font-size:.5em;align-self:center}.hero.ph .ar{font-size:.4em}.hero.ph .hw{flex-basis:100%;margin-top:2px}
 .treat{margin:0;font-size:18px;font-weight:500}
 .path{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;height:190px;margin:26px 0 0;align-items:end;border-bottom:1px solid var(--rule)}
 .path div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
@@ -284,6 +285,50 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
 .yn button[aria-pressed=true]{background:var(--accf);color:var(--ondirc)}
 .onum,.osel{min-height:44px;border:1px solid var(--line);border-bottom-color:var(--mute);border-radius:4px;padding:6px 10px;background:var(--bg);width:min(100%,280px)}
 .osel{width:min(100%,420px)}
+.oprog{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.rst{margin:10px 0 0;font-size:13px}
+.oprog .lnk,.rst .lnk,.omt .lnk{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+.omt .lnk{margin-block:0}
+#report{display:none}
+@media print{
+ @page{size:A4;margin:15mm 14mm 16mm}
+ :root,:root[data-mode=dark]{color-scheme:light}
+ body{display:block;background:#fff;min-height:0}
+ body>*:not(#report){display:none!important}
+ #report{display:block;color:#111;font:10pt/1.45 var(--sans)}
+ #report h1{font:400 20pt/1.15 var(--serif);margin:4px 0}
+ #report h2{font:400 13pt/1.2 var(--serif);margin:16px 0 6px;padding-top:6px;border-top:1.5px solid #111;break-after:avoid}
+ #report p{margin:4px 0}
+ .rp-h{border-bottom:2px solid #111;padding-bottom:8px}
+ .rp-s{color:#555;font-size:8.5pt}
+ .rp-t{width:100%;border-collapse:collapse;margin:4px 0}
+ .rp-t th,.rp-t td{text-align:left;vertical-align:top;padding:4px 6px 4px 0;border-bottom:.5pt solid #bbb;font-size:9.5pt}
+ .rp-t th{width:34%;font-weight:600}
+ .rp-m th{width:auto}
+ .rp-yr{border-collapse:collapse;margin:8px 0 2px;font-size:8.5pt}
+ .rp-yr th,.rp-yr td{border:.5pt solid #bbb;padding:2px 5px;text-align:center}
+ .rp-yr td.now{font-weight:700;background:#eee}
+ .rp-o .lab,.rp-o .rst,.rp-o .src{display:none}
+ .rp-o .ov{font:400 14pt var(--serif);margin:0}
+ .rp-o ul{margin:4px 0 6px;padding-left:0}
+ .rp-o .orl li{font-size:9.5pt;padding:2px 0;border:0}
+ .rp-o .ovs{font-size:9.5pt;color:#444;margin:0}
+ .rp-o .meta{font-size:8.5pt}
+ .rp-d,.rp-src{padding-left:18px;margin:4px 0}
+ .rp-d li,.rp-src li{margin:0 0 6px;break-inside:avoid}
+ #report .badge{font-size:7.5pt;color:#333;border:.5pt solid #999;border-radius:3px;padding:0 3px;background:none}
+ #report svg{width:14px;height:10px;vertical-align:-1px}
+ #report tr{break-inside:avoid}
+}
+abbr.gl{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+#gltip{position:absolute;z-index:30;padding:10px 12px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+#glossary h3{margin-top:clamp(28px,3.5vw,40px);padding-top:12px;border-top:2px solid var(--rule)}
+.gloss{margin:0}
+.gloss>div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:4px 28px;padding:12px 0;border-bottom:1px solid var(--line)}
+.gloss dt{font-weight:600}
+.gloss dt span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.gloss dd{margin:0;max-width:68ch}
+@media(max-width:640px){.gloss>div{grid-template-columns:minmax(0,1fr)}}
 .omt td{vertical-align:middle}
 .omt td:last-child{width:1%;white-space:nowrap}
 @media(min-width:601px){.omt{table-layout:fixed;width:100%}.omt th:nth-child(1){width:46%}.omt th:nth-child(2){width:22%}.omt th:nth-child(3){width:18%}.omt th:nth-child(4){width:auto}.omt input{width:100%;box-sizing:border-box}}
@@ -310,6 +355,7 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
 #mt .btn{min-height:42px;padding:4px 12px;font-weight:500;color:var(--mute);border-color:var(--line)}
 
 /* docs */
+.dprog{margin:-4px 0 10px;font-size:13px;color:var(--mute)}
 .steps{list-style:none;padding:0;margin:0;border-top:2px solid var(--rule)}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .steps input{width:22px;height:22px;margin-top:3px;accent-color:var(--accf)}
@@ -407,12 +453,13 @@ ol.srcs li{margin:6px 0;font-size:15px}
 
   <section id="v-documents" class="band" hidden><div class="wrap">
     <h2>Documents and steps to claim the CEPA rate</h2>
-    <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Tick steps as you go: ticks stay in this browser. Each step cites the article it comes from. Steps marked Secondary source or Pending describe procedures set outside the agreement text.</p>
-    <div class="row" style="margin:16px 0 22px"><button class="btn" id="copydocs" type="button">Copy checklist</button><span class="meta" id="copydocsmsg"></span></div>
+    <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Tick steps as you go: ticks stay in this browser. Each step cites the article it comes from. Steps marked Reported or Set by notification describe procedures set outside the agreement text.</p>
+    <div class="row" style="margin:16px 0 22px"><button class="btn" id="copydocs" type="button">Copy checklist</button><button class="btn" id="cleardocs" type="button">Clear ticks</button><span class="meta" id="copydocsmsg"></span></div>
     <div class="cols" id="docs"></div>
   </div></section>
 
   <section id="v-data" class="band" hidden><div class="wrap" id="data"></div></section>
+  <section id="v-glossary" class="band" hidden><div class="wrap" id="glossary"></div></section>
 </main>
 <div class="scene" aria-hidden="true"><svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
  <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient></defs>
@@ -470,6 +517,8 @@ ol.srcs li{margin:6px 0;font-size:15px}
  <path d="M596 154 L590 146" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
  </g>
 </svg></div>
-<footer class="foot"><div class="wrap"><p class="fl"><a href="#products" data-t="products">All products</a><a href="#data" data-t="data">Data &amp; sources</a></p><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></div></footer>
+<div id="gltip" role="tooltip" hidden></div>
+<div id="report"></div>
+<footer class="foot"><div class="wrap"><p class="fl"><a href="#products" data-t="products">All products</a><a href="#data" data-t="data">Data &amp; sources</a><a href="#glossary" data-t="glossary">Glossary</a></p><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></div></footer>
 
 

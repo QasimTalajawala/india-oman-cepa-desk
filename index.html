@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>India–Oman CEPA Desk</title>
-<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement. It opens on a single search box, like a search engine: type a product or HS code to get that product's import duty with and without the CEPA, its year-by-year path, the rule of origin and the claim documents. Tabs hold the full product list, an origin self-check, document checklists and data sources. Set like an official bulletin in the shared green of the Indian and Omani flags, with a quiet line drawing of a dhow crossing the Arabian Sea between an Omani fort and the Gateway of India on the home page.">
+<meta name="claude:search" content="A lookup tool for the India–Oman Comprehensive Economic Partnership Agreement. It opens on a single search box, like a search engine: type a product or HS code to get this year's import duty with and without the CEPA, its year-by-year path, the rule of origin and the claim documents, and export it all as a PDF report. Tabs hold an origin self-check and document checklists; the footer links the product list, sources and a glossary. Set on white like an official bulletin, with a line drawing of a dhow between an Omani fort and the Gateway of India.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@ body.home .tagf{justify-content:center}
 .chips{display:flex;gap:6px 18px;margin-top:16px;font-size:15px;align-items:baseline;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
 .chips>*{flex:none}
 .chips span{color:var(--mute)}
-.chips button{border:0;background:none;padding:6px 0;color:var(--acc);text-decoration:underline;text-decoration-color:var(--accsoft);text-underline-offset:3px;min-height:36px}
+.chips button{border:0;background:none;padding:6px 0;color:var(--acc);text-decoration:underline;text-decoration-color:var(--accsoft);text-underline-offset:3px;min-height:44px}
 .chips button:hover{text-decoration-color:currentColor}
 body.home header{border-bottom:0;padding-top:clamp(28px,9vh,120px);text-align:center}
 body.home header.band{padding-bottom:10px}
@@ -116,7 +116,7 @@ body:not(.home) .dir button{min-height:46px;padding:4px 14px}
 body:not(.home) .qbox input,body:not(.home) .search .btn{min-height:46px}
 @media(max-width:1060px){body:not(.home) header .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){body:not(.home) .ask{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:400px){.dir button{padding:6px 10px;font-size:14px}.dir small{font-size:12px}}
+@media(max-width:400px){.dir button{padding:6px 10px;font-size:14px}.dir small{font-size:13px}}
 @media(max-width:359px){.dir{flex-direction:column}.dir button+button{border-left:0;border-top:1px solid var(--rule)}}
 .also{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:0 0 clamp(24px,3vw,36px);padding-bottom:14px;border-bottom:1px solid var(--line)}
 .also a{color:var(--acc)}
@@ -139,7 +139,7 @@ main section[hidden]{display:none}
 .fl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0}
 .fl a{color:var(--mute);text-decoration:none;padding-block:4px}
 .fl a:hover,.fl a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.themebtn{display:inline-grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);opacity:.75;cursor:pointer}
+.themebtn{display:inline-grid;place-items:center;width:44px;height:44px;margin:-8px -15px -8px 0;padding:0;border:0;border-radius:50%;background:none;color:var(--mute);opacity:.75;cursor:pointer}
 .themebtn:hover{opacity:1;color:var(--ink)}
 .themebtn svg{width:14px;height:14px}
 body.home .foot{margin:0;border:0;background:var(--sea2);padding-block:4px 10px}
@@ -158,7 +158,7 @@ body.home .foot{margin:0;border:0;background:var(--sea2);padding-block:4px 10px}
 .title{font-size:clamp(28px,3.4vw,42px);max-width:24ch}
 .trade{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:80ch}
 .trade a{color:var(--mute)}
-.prod{max-width:1080px}
+.prod{max-width:none}
 .answer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);margin-top:clamp(24px,3vw,36px);align-items:end}
 .chart .path{margin-top:0;height:170px}
 .nowl{margin:8px 0 0;font-size:15px;color:var(--mute)}
@@ -193,6 +193,7 @@ details.sec2>summary:hover .st2{color:var(--acc)}
 .hero .to{color:var(--accd)}
 .hero .ar{font-size:.55em;color:var(--mute);align-self:center}
 .hero .hw{font-family:var(--sans);font-size:clamp(17px,1.8vw,20px);color:var(--mute)}
+.hero.ph{font-size:clamp(52px,5.6vw,76px)}.hero.ph s{font-size:.5em;align-self:center}.hero.ph .ar{font-size:.4em}.hero.ph .hw{flex-basis:100%;margin-top:2px}
 .treat{margin:0;font-size:18px;font-weight:500}
 .path{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;height:190px;margin:26px 0 0;align-items:end;border-bottom:1px solid var(--rule)}
 .path div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
@@ -284,6 +285,50 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
 .yn button[aria-pressed=true]{background:var(--accf);color:var(--ondirc)}
 .onum,.osel{min-height:44px;border:1px solid var(--line);border-bottom-color:var(--mute);border-radius:4px;padding:6px 10px;background:var(--bg);width:min(100%,280px)}
 .osel{width:min(100%,420px)}
+.oprog{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.rst{margin:10px 0 0;font-size:13px}
+.oprog .lnk,.rst .lnk,.omt .lnk{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+.omt .lnk{margin-block:0}
+#report{display:none}
+@media print{
+ @page{size:A4;margin:15mm 14mm 16mm}
+ :root,:root[data-mode=dark]{color-scheme:light}
+ body{display:block;background:#fff;min-height:0}
+ body>*:not(#report){display:none!important}
+ #report{display:block;color:#111;font:10pt/1.45 var(--sans)}
+ #report h1{font:400 20pt/1.15 var(--serif);margin:4px 0}
+ #report h2{font:400 13pt/1.2 var(--serif);margin:16px 0 6px;padding-top:6px;border-top:1.5px solid #111;break-after:avoid}
+ #report p{margin:4px 0}
+ .rp-h{border-bottom:2px solid #111;padding-bottom:8px}
+ .rp-s{color:#555;font-size:8.5pt}
+ .rp-t{width:100%;border-collapse:collapse;margin:4px 0}
+ .rp-t th,.rp-t td{text-align:left;vertical-align:top;padding:4px 6px 4px 0;border-bottom:.5pt solid #bbb;font-size:9.5pt}
+ .rp-t th{width:34%;font-weight:600}
+ .rp-m th{width:auto}
+ .rp-yr{border-collapse:collapse;margin:8px 0 2px;font-size:8.5pt}
+ .rp-yr th,.rp-yr td{border:.5pt solid #bbb;padding:2px 5px;text-align:center}
+ .rp-yr td.now{font-weight:700;background:#eee}
+ .rp-o .lab,.rp-o .rst,.rp-o .src{display:none}
+ .rp-o .ov{font:400 14pt var(--serif);margin:0}
+ .rp-o ul{margin:4px 0 6px;padding-left:0}
+ .rp-o .orl li{font-size:9.5pt;padding:2px 0;border:0}
+ .rp-o .ovs{font-size:9.5pt;color:#444;margin:0}
+ .rp-o .meta{font-size:8.5pt}
+ .rp-d,.rp-src{padding-left:18px;margin:4px 0}
+ .rp-d li,.rp-src li{margin:0 0 6px;break-inside:avoid}
+ #report .badge{font-size:7.5pt;color:#333;border:.5pt solid #999;border-radius:3px;padding:0 3px;background:none}
+ #report svg{width:14px;height:10px;vertical-align:-1px}
+ #report tr{break-inside:avoid}
+}
+abbr.gl{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+#gltip{position:absolute;z-index:30;padding:10px 12px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+#glossary h3{margin-top:clamp(28px,3.5vw,40px);padding-top:12px;border-top:2px solid var(--rule)}
+.gloss{margin:0}
+.gloss>div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:4px 28px;padding:12px 0;border-bottom:1px solid var(--line)}
+.gloss dt{font-weight:600}
+.gloss dt span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.gloss dd{margin:0;max-width:68ch}
+@media(max-width:640px){.gloss>div{grid-template-columns:minmax(0,1fr)}}
 .omt td{vertical-align:middle}
 .omt td:last-child{width:1%;white-space:nowrap}
 @media(min-width:601px){.omt{table-layout:fixed;width:100%}.omt th:nth-child(1){width:46%}.omt th:nth-child(2){width:22%}.omt th:nth-child(3){width:18%}.omt th:nth-child(4){width:auto}.omt input{width:100%;box-sizing:border-box}}
@@ -310,6 +355,7 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
 #mt .btn{min-height:42px;padding:4px 12px;font-weight:500;color:var(--mute);border-color:var(--line)}
 
 /* docs */
+.dprog{margin:-4px 0 10px;font-size:13px;color:var(--mute)}
 .steps{list-style:none;padding:0;margin:0;border-top:2px solid var(--rule)}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .steps input{width:22px;height:22px;margin-top:3px;accent-color:var(--accf)}
@@ -407,12 +453,13 @@ ol.srcs li{margin:6px 0;font-size:15px}
 
   <section id="v-documents" class="band" hidden><div class="wrap">
     <h2>Documents and steps to claim the CEPA rate</h2>
-    <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Tick steps as you go: ticks stay in this browser. Each step cites the article it comes from. Steps marked Secondary source or Pending describe procedures set outside the agreement text.</p>
-    <div class="row" style="margin:16px 0 22px"><button class="btn" id="copydocs" type="button">Copy checklist</button><span class="meta" id="copydocsmsg"></span></div>
+    <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Tick steps as you go: ticks stay in this browser. Each step cites the article it comes from. Steps marked Reported or Set by notification describe procedures set outside the agreement text.</p>
+    <div class="row" style="margin:16px 0 22px"><button class="btn" id="copydocs" type="button">Copy checklist</button><button class="btn" id="cleardocs" type="button">Clear ticks</button><span class="meta" id="copydocsmsg"></span></div>
     <div class="cols" id="docs"></div>
   </div></section>
 
   <section id="v-data" class="band" hidden><div class="wrap" id="data"></div></section>
+  <section id="v-glossary" class="band" hidden><div class="wrap" id="glossary"></div></section>
 </main>
 <div class="scene" aria-hidden="true"><svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
  <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient></defs>
@@ -470,7 +517,9 @@ ol.srcs li{margin:6px 0;font-size:15px}
  <path d="M596 154 L590 146" style="stroke:var(--hull);stroke-width:3;stroke-linecap:round"/>
  </g>
 </svg></div>
-<footer class="foot"><div class="wrap"><p class="fl"><a href="#products" data-t="products">All products</a><a href="#data" data-t="data">Data &amp; sources</a></p><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></div></footer>
+<div id="gltip" role="tooltip" hidden></div>
+<div id="report"></div>
+<footer class="foot"><div class="wrap"><p class="fl"><a href="#products" data-t="products">All products</a><a href="#data" data-t="data">Data &amp; sources</a><a href="#glossary" data-t="glossary">Glossary</a></p><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></div></footer>
 
 
 <script>
@@ -497,9 +546,9 @@ const SRC={
 };
 const ST={
  v:{l:"Verified",d:"Checked against the official CEPA text"},
- i:{l:"Indicative",d:"Estimate derived from the official modality: confirm before use"},
- s:{l:"Secondary source",d:"Reported by a named publication; not in the agreement text"},
- p:{l:"Pending",d:"Set outside the agreement text; not yet checked"}
+ i:{l:"Projected",d:"Worked out from the official phase-down schedule, assuming equal yearly cuts. The binding rate is set in the implementing notification"},
+ s:{l:"Reported",d:"Reported by a named publication; not in the agreement text"},
+ p:{l:"Set by notification",d:"Set by an implementing notification, outside the agreement text"}
 };
 
 /* ---------- official national lines (Annex 2A India, Annex 2B Oman), generated by tools/build.py ---------- */
@@ -754,6 +803,11 @@ function psrPlain(p){
 /* ---------- tariff modalities ---------- */
 const num=s=>{const m=String(s).match(/^\s*(\d+(?:\.\d+)?)\s*%?\s*$/);return m?+m[1]:null};
 const r2=v=>Math.round(v*100)/100;
+// CEPA year today: year 1 runs from 1 June 2026 to 31 May 2027, year 2 from 1 June 2027, and so on
+const CY=(()=>{const d=new Date();return Math.max(1,d.getFullYear()-(d.getMonth()<5?1:0)-2025)})();
+const cyYears=k=>`${2025+k}–${String(2026+k).slice(2)}`;
+// rate in CEPA year k on a phased line: no cut during a moratorium, then equal yearly cuts to the end rate
+const rateAt=(t,k)=>{const m=t.mor||0;return k>=t.yrs?t.fin:k<=m?t.b:r2(t.b-(t.b-t.fin)*(k-m)/(t.yrs-m))};
 function treat(side,base,mod){
  const t={base,mod,b:num(base),btxt:"",k:"?",now:null,ns:"v",fin:null,yrs:0,red:0,mor:0,q:"",cond:""};
  if(t.b==null){const m=String(base).match(/^(\d+(?:\.\d+)?)%/);if(m)t.b=+m[1];t.btxt=base}
@@ -774,7 +828,7 @@ function treat(side,base,mod){
   else if(m=mod.match(/^TR to (\d+(?:\.\d+)?)%,?\s*(.*)$/i)){t.k="TRC";t.now=t.fin=+m[1];t.ns="i";t.nophase=true;t.cond=m[2].replace(/^MIP/,"minimum import price (MIP)")}
   else if(/^EXC/.test(mod)){t.k="EXC";t.now=b}
  }
- if(t.now==null&&t.yrs&&b!=null&&t.fin!=null){t.ns="i";t.now=t.mor?b:r2(b-(b-t.fin)/t.yrs)}
+ if(t.now==null&&t.yrs&&b!=null&&t.fin!=null){t.now=rateAt(t,CY);t.ns=CY>=t.yrs?"v":"i"}
  if(t.now==null&&t.ns==="v"&&t.k!=="PRO")t.ns="p";
  return t;
 }
@@ -906,7 +960,7 @@ function pathPts(l){
  const b=l.b,P=[{y:0,v:b,b:1}];
  if(l.yrs&&l.fin!=null&&!l.nophase){const m=l.mor||0;for(let k=1;k<=l.yrs;k++)P.push({y:k,v:r2(k<=m?b:b-(b-l.fin)*(k-m)/(l.yrs-m))})}
  else P.push({y:1,v:l.k==="TRC"?l.fin:l.now});
- P[1].now=1;return P;
+ P[l.yrs&&l.fin!=null&&!l.nophase?Math.min(CY,l.yrs):1].now=1;return P;
 }
 function pathHtml(l,p){
  const P=pathPts(l);if(!P||P[1].v==null)return "";
@@ -915,17 +969,21 @@ function pathHtml(l,p){
  const last=P.length-1;
  return `<div class="path" role="img" aria-label="Duty by CEPA year: ${P.map(x=>(x.b?"base ":"year "+x.y+" ")+pct(x.v)).join(", ")}">${P.map((x,i)=>`<div class="${x.b?"b":x.now?"now":i===last?"end":"mid"}"><span>${pct(x.v)}</span><i style="height:${x.v/mx*80}%"></i></div>`).join("")}</div>
  <div class="yrs">${P.map(x=>`<span>${x.b?"Base":x.y}</span>`).join("")}</div>
- <p class="cap">${l.ns==="i"?`Indicative: ${l.mor?`no cut for ${l.mor} years, then `:""}equal yearly cuts assumed.`:"Duty by CEPA year."} Year 1 starts 1 June 2026.</p>`;
+ <p class="cap">${l.ns==="i"?`Projected: ${l.mor?`no cut for ${l.mor} years, then `:""}equal yearly cuts assumed.`:"Duty by CEPA year."} Year 1 starts 1 June 2026.</p>`;
 }
 function heroHtml(l){
  if(l.k==="PRO")return `<p class="hero">Prohibited</p>`;
  if(l.b==null)return `<p class="hero" style="font-size:clamp(28px,3vw,36px)">${esc(l.btxt)}</p>`;
  if(l.k==="EXC"||l.k==="NC")return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">${l.k==="EXC"?"excluded: the MFN duty stays":"no CEPA reduction"}</span></p>`;
  const end=l.fin??l.now;
- if(end==null)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">CEPA rate pending</span></p>`;
+ if(end==null)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">CEPA rate set by notification</span></p>`;
  if(l.b===end)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">already duty-free, now bound at 0%</span></p>`;
+ if(phasing(l))return l.now===l.b?`<p class="hero ph"><span class="to">${pct(l.now)}</span><span class="hw">this year: no cut yet ${badge(l.ns)}</span></p>`:`<p class="hero ph"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(l.now)}</span><span class="hw">this year ${badge(l.ns)}</span></p>`;
  return `<p class="hero"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(end)}</span></p>`;
 }
+// a line whose rate is still on its way down: the headline shows this year's rate, the line below the end rate
+const phasing=l=>l.yrs&&!l.nophase&&l.now!=null&&l.fin!=null&&l.now!==l.fin;
+const endText=l=>l.mor&&CY<=l.mor?`Cuts begin in CEPA year ${l.mor+1} (${cyYears(l.mor+1)}) and reach ${pct(l.fin)} by CEPA year ${l.yrs} (${cyYears(l.yrs)}).`:`Falls to ${pct(l.fin)} by CEPA year ${l.yrs} (${cyYears(l.yrs)}).`;
 const STG={A:"Duty-free from entry into force",B:"Phased out over 5 years",C:"Phased out over 10 years"};
 function notesFor(l,p){
  const n=[];
@@ -947,7 +1005,7 @@ function renderDetail(){
  const multi=L.length>1&&groups(L).length>1;
  const mism=it.f!=="B"&&it.f!==S.dir;
  const r=it.psr,notes=notesFor(l,p);
- const nowLine=l.k==="PRO"?"":l.now==null?`Current rate pending ${badge("p")}`:l.ns==="i"?`About ${pct(l.now)} this year ${badge("i")}`:"";
+ const nowLine=l.k==="PRO"?"":l.now==null?`Current rate set by notification ${badge("p")}`:l.ns==="i"&&!phasing(l)?`${pct(l.now)} this year ${badge("i")}`:"";
  const chart=pathHtml(l,p);
  const tr=TRADE.rows[it.h]||[];
  const tsum=[tr[0]?`${usd(tr[0])} India → Oman`:"",tr[2]?`${usd(tr[2])} Oman → India`:""].filter(Boolean).join(" · ")||"Little recorded trade";
@@ -963,7 +1021,7 @@ function renderDetail(){
  ].filter(Boolean);
  const figs=[
   ["Base rate · MFN as on 1 Apr 2022",esc(baseTxt(l)),`${badge("v")} · ${srcl([p.src])}`],
-  ["CEPA duty now",esc(l.k==="PRO"?"Prohibited":l.now==null?"Pending":(l.ns==="i"?"≈ ":"")+pct(l.now)),badge(l.ns)],
+  ["CEPA duty now",esc(l.k==="PRO"?"Prohibited":l.now==null?"Set by notification":pct(l.now)),badge(l.ns)],
   (l.k==="TEP"||l.k==="TR")&&l.fin!=null?["End rate",pct(l.fin),`in CEPA year ${l.yrs}${l.mor?`, after a ${l.mor}-year moratorium`:""}`]:null,
   ["Official modality",esc(l.mod),p.t==="om"&&STG[l.mod]?esc("Staging "+l.mod+": "+STG[l.mod]):""],
   ["National line",`${fh8(l.h8)}${l.sno?` · S.No ${l.sno}`:""}`,esc(l.d)]
@@ -976,7 +1034,7 @@ function renderDetail(){
    <div>
     <p class="lab">Import duty in ${FLAG[p.imp]} ${p.imp}</p>
     ${heroHtml(l)}
-    <p class="treat">${esc(catText(l))}${l.ns==="v"&&l.k!=="PRO"?` <span class="badge b-v" title="${esc(ST.v.d)}">${esc(ST.v.l)}</span>`:""}</p>
+    <p class="treat">${esc(phasing(l)?endText(l):catText(l))}${(l.ns==="v"||phasing(l))&&l.k!=="PRO"?` ${badge("v")}`:""}</p>
     ${nowLine?`<p class="nowl">${nowLine}</p>`:""}
    </div>
    ${chart?`<div class="chart">${chart}</div>`:""}
@@ -995,6 +1053,7 @@ function renderDetail(){
      <div><label for="cm">MFN rate %</label><input id="cm" type="number" min="0" step="any" value="${l.b??""}"></div>
      <div><label for="cp">CEPA rate %</label><input id="cp" type="number" min="0" step="any" value="${l.now??""}" placeholder="enter"></div>
     </div>
+    <p class="rst"><button type="button" class="lnk" id="cvreset">Reset to the schedule rates</button></p>
     <div class="out" id="calcout"></div>`)}
    ${sec("roo","Rule of origin in detail",esc(psrCode(r)),`<div class="roo">
      <div>
@@ -1011,13 +1070,14 @@ function renderDetail(){
     ${L.length>1?`<div class="chooser" id="chooser">${nlTable(it,p)}</div>`:""}`)}
    ${sec("trade","Trade in this product",esc(tsum),`<p style="margin:0">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""}</p><p class="src">${srcl(["ts"])}</p>
     ${ICAI_BY[it.h]?`<p style="margin:16px 0 6px"><b>On ICAI's list of India's top 100 exports to Oman</b></p><div class="scroll"><table><thead><tr><th>Rank</th><th>Eight-digit line</th><th>Commodity (as listed)</th><th>FY 2024–25, US$ m</th><th>FY ${FY}, US$ m</th></tr></thead><tbody>${ICAI_BY[it.h].map(r=>`<tr><td>#${r[0]}</td><td class="hs">${fh8(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].toFixed(2)}</td><td>${r[4].toFixed(2)}</td></tr>`).join("")}</tbody></table></div><p class="src">${srcl(["icai"])}</p>`:""}`)}
-   ${sec("brief","Brief for a client",aiReady?"Copy, or draft with AI":"Copy as plain text",`<p class="meta">A plain-text summary for a file note or an email to a client.${aiReady?" Or let Claude draft a short client note from this line's data only.":""}</p>
-    <div class="row" style="margin-top:12px"><button class="btn" type="button" id="copybrief">Copy brief</button>${aiReady?`<button class="btn pri" type="button" id="ainote">Draft client note with AI</button>`:""}<span class="meta" id="briefmsg"></span></div>
+   ${sec("brief","Export to PDF","Report for a client or a file",`<p class="meta" style="max-width:68ch">One report of this product: the duty now and year by year, the rule of origin, your origin-check answers and result, and the documents to prepare. Or copy a short version as text${aiReady?", or let Claude draft a client note from this line's data only":""}.</p>
+    <div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="pdfbtn">Export to PDF</button><button class="btn" type="button" id="copybrief">Copy as text</button>${aiReady?`<button class="btn" type="button" id="ainote">Draft client note with AI</button>`:""}<span class="meta" id="briefmsg"></span></div>
     <div id="noteout"></div>`)}
   </div>
  </article>`;
  for(const d of document.querySelectorAll("#detail details.sec2"))d.addEventListener("toggle",()=>{d.open?S_OPEN.add(d.dataset.k):S_OPEN.delete(d.dataset.k)});
  for(const id of ["cv","cc","cm","cp"])$("#"+id).addEventListener("input",calc);
+ $("#cvreset").onclick=()=>{$("#cv").value=100000;$("#cc").value="USD";$("#cm").value=l.b??"";$("#cp").value=l.now??"";calc()};
  calc();
  const t=$("#nlt"),nf=$("#nlf");
  if(nf)nf.oninput=()=>{const q=nf.value.trim().toLowerCase().replace(/\./g,"");let n=0;for(const tr of document.querySelectorAll("#nlt tr[data-nl]")){const hit=!q||tr.innerText.toLowerCase().replace(/\./g,"").includes(q);tr.hidden=!hit;if(hit)n++}$("#nlc").textContent=q?`${n} shown`:""};
@@ -1027,6 +1087,7 @@ function renderDetail(){
  $("#toorigin").onclick=()=>{location.hash="origin"};
  $("#todocs").onclick=()=>{location.hash="documents"};
  $("#copybrief").onclick=()=>copy(brief(it),"#briefmsg");
+ $("#pdfbtn").onclick=()=>exportPDF(it,"#briefmsg");
  if(aiReady)$("#ainote").onclick=()=>aiNote(it);
 }
 function calc(){
@@ -1041,7 +1102,7 @@ function calc(){
 }
 function lineData(it){
  const p=party(S.dir),[l]=selLine(it,p.t);
- return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:catText(l),cepa_rate_now:l.now==null?"pending":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal annual cuts; confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:"Art. 2.4.3: importer may claim the applied MFN rate where it is lower",certificate:"Certificate of origin per Annex 3C, valid 12 months from issue, for one import declaration; issued before shipment or within 5 working days after",claim_route:S.dir==="OI"?"Bill of Entry citing Notification 20/2026-Customs and its serial number; CAROTAR 2020 declaration; certificate of origin from Oman's issuing authority; DGFT TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (reported: DGFT eCoO platform); Omani importer submits it with the import declaration"}};
+ return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:catText(l),cepa_rate_now:l.now==null?"set by notification":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal annual cuts; confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:"Art. 2.4.3: importer may claim the applied MFN rate where it is lower",certificate:"Certificate of origin per Annex 3C, valid 12 months from issue, for one import declaration; issued before shipment or within 5 working days after",claim_route:S.dir==="OI"?"Bill of Entry citing Notification 20/2026-Customs and its serial number; CAROTAR 2020 declaration; certificate of origin from Oman's issuing authority; DGFT TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (reported: DGFT eCoO platform); Omani importer submits it with the import declaration"}};
 }
 function brief(it){
  const {data:d}=lineData(it);
@@ -1059,6 +1120,59 @@ function brief(it){
  `Claim: ${d.claim_route}`,
  `Sources: CEPA Annex 2A/2B, Chapter 3, Annex 3B (Department of Commerce).`,
  `Prototype output for demonstration only: not legal, tax or customs advice.`].filter(Boolean).join("\n");
+}
+/* ---------- export to PDF: a print layout of the whole analysis for one product ---------- */
+const PAGES="https://qasimtalajawala.github.io/india-oman-cepa-desk/";
+function reportHTML(it){
+ const {p,l,data:d}=lineData(it),imp=p.imp,exp=p.exp,P=pathPts(l);
+ const keep=O.hs;loadO(it.h);O.exp=exp;const e=evalO(),r=oResult(e,imp),ps=it.psr;
+ const yn=v=>v==="y"?"Yes":v==="n"?"No":"Not answered";
+ const qa=[];
+ if(ps.wo)qa.push([`Wholly obtained in ${exp}?`,yn(O.wo)]);else qa.push([`Made or processed in ${exp}, not just packed?`,yn(O.ops)]);
+ if(ps.mp)qa.push(["Steel melted and first poured in India or Oman?",yn(O.mp)]);
+ if(ps.gdb)qa.push(["Certified good delivery bars?",yn(O.gdb)]);
+ if(ps.jew)qa.push(["Type of article",ps.jew.o[O.jew|0][0]]);
+ const impQ=ps.wo?O.wo==="n":!ps.mp&&!ps.gdb;
+ if(impQ)qa.push(["Contains imported materials?",yn(O.imp)]);
+ const mats=impQ&&O.imp==="y"?O.mats.filter(m=>(m.n||"").trim()||hs6(m)||String(m.v??"").trim()):[];
+ if(impQ&&O.imp==="y")qa.push(["Selling price (FOB)",amt(O.fob)?amt(O.fob).toLocaleString():"Not given"]);
+ if(e.wtQ)qa.push([`${e.wtQ} under 10% of the weight of all materials?`,yn(O.wt)]);
+ if(O.meth==="up")qa.push(["Build-up method: local materials, labour, overheads",[O.vom,O.lab,O.ovh].map(x=>amt(x).toLocaleString()).join(" · ")]);
+ const answered=O.ops!=null||O.wo!=null||O.mp!=null||O.gdb!=null;
+ if(keep&&keep!==it.h)loadO(keep);
+ const cv=+store.get("cv",100000)||100000,cur=store.get("cc","USD"),f=n=>cur+" "+n.toLocaleString(undefined,{maximumFractionDigits:cur==="OMR"?3:0});
+ const save=l.b!=null&&l.now!=null?`On a shipment of ${f(cv)} (CIF): duty at the MFN rate ${f(cv*l.b/100)}, under the CEPA ${f(cv*Math.min(l.now,l.b)/100)}, a saving of ${f(cv*(l.b-Math.min(l.now,l.b))/100)}.`:"";
+ const rows=[
+  ["National line",`${fh8(l.h8)}${l.sno?` (S.No ${l.sno})`:""}: ${esc(l.d)}`],
+  ["Base rate (MFN, 1 April 2022)",`${esc(baseTxt(l))} ${badge("v")}`],
+  ["CEPA rate this year",l.k==="PRO"?"Prohibited":l.now==null?`Set by notification ${badge("p")}`:`${pct(l.now)} in CEPA year ${CY} (${cyYears(CY)}) ${badge(l.ns)}`],
+  phasing(l)?["End rate",`${esc(endText(l))} ${badge("v")}`]:["Treatment",`${esc(catText(l))} ${badge("v")}`],
+  ["Official modality",esc(l.mod)+(p.t==="om"&&STG[l.mod]?` (staging ${l.mod}: ${STG[l.mod].toLowerCase()})`:"")],
+  ...notesFor(l,p).map(n=>["Note",esc(n)]),
+  save?["Duty saving",esc(save)]:null].filter(Boolean);
+ const path=P&&P.length>2?`<table class="rp-yr"><tr><th>CEPA year</th>${P.map(x=>`<td>${x.b?"Base":x.y}</td>`).join("")}</tr><tr><th>Rate</th>${P.map(x=>`<td${x.now?' class="now"':""}>${pct(x.v)}</td>`).join("")}</tr></table><p class="rp-s">${l.ns==="i"?"Projected: equal yearly cuts from 1 June 2026. ":""}Year 1 runs from 1 June 2026 to 31 May 2027.</p>`:"";
+ const k=S.dir,docs=DOCS[k].s.map((x,i)=>`<li><b>${checks[k+i]?"☑":"☐"} ${esc(x[1])}</b> <span class="rp-s">(${esc(x[0])})</span><br>${esc(x[2])} ${badge(x[3])}</li>`).join("");
+ const keys=[...new Set([p.src,"a3b","ch3","a3a","a3c",...DOCS[k].s.flatMap(x=>x[4]),"ts"])].filter(x=>SRC[x]);
+ const now=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+ return `<header class="rp-h"><p class="rp-s">India–Oman CEPA Desk · product report · ${esc(now)}</p>
+  <h1>${esc(it.d)}</h1><p>HS ${fhs(it.h)} · ${esc(exp)} → ${esc(imp)} (import duty in ${esc(imp)})${ICAI_BY[it.h]?` · ICAI top 100: ${esc(icaiRanks(it.h))}`:""}</p></header>
+ <h2>1. Import duty in ${esc(imp)}</h2><table class="rp-t">${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table>${path}
+ <h2>2. Rule of origin</h2><p><b>${esc(psrCode(ps)==="WO"?"Wholly obtained (WO)":psrCode(ps))}</b> · Annex 3B, ${esc(ps.ref)} ${badge("v")}</p><p>${esc(ruleSimple(ps,exp))}</p><p class="rp-s">${esc(psrPlain(ps))}</p>
+ <h2>3. Origin check</h2>${answered?`<div class="rp-o">${r.res}</div><table class="rp-t">${qa.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table>
+  ${mats.length?`<table class="rp-t rp-m"><tr><th>Imported material</th><th>HS code</th><th>Cost</th></tr>${mats.map(m=>`<tr><td>${esc((m.n||"").trim()||"—")}</td><td>${esc(hs6(m)||m.h||"—")}</td><td>${amt(m.v)?amt(m.v).toLocaleString():"—"}</td></tr>`).join("")}</table>`:""}`:`<p>Not answered yet. The Origin check tab tests the goods against this rule.</p>`}
+ <h2>4. Documents and steps: ${esc(DOCS[k].t)}</h2><ol class="rp-d">${docs}</ol>
+ <h2>5. Sources</h2><ol class="rp-src">${keys.map(x=>`<li>${esc(SRC[x].t)}<br><span class="rp-s">${esc(SRC[x].u)}</span></li>`).join("")}</ol>
+ <p class="rp-s">Status labels: ${Object.values(ST).map(x=>`${esc(x.l)}: ${esc(x.d)}`).join(". ")}.</p>
+ <p class="rp-s">Prototype for demonstration and evaluation only: not legal, tax or customs advice. The origin check is a self-check, not a ruling: the issuing authority decides. Built only from public sources. ${PAGES}</p>`;
+}
+function exportPDF(it,msg){
+ $("#report").innerHTML=reportHTML(it);
+ const t=document.title;document.title=`CEPA report HS ${fhs(it.h)} ${party(S.dir).exp} to ${party(S.dir).imp}`;
+ let opened=false;const on=()=>{opened=true};addEventListener("beforeprint",on,{once:true});
+ try{window.print()}catch(e){}
+ // the claude.ai viewer ignores print: say so, and point to the copy that can save a PDF
+ setTimeout(()=>{removeEventListener("beforeprint",on);document.title=t;
+  if(!opened&&$(msg))$(msg).innerHTML=`This viewer can't save PDFs. Open <a href="${PAGES}#hs-${it.h}">the tool on GitHub Pages</a> to export, or use Copy as text.`},500);
 }
 async function copy(txt,msg){
  try{await navigator.clipboard.writeText(txt);$(msg).textContent="Copied."}catch(e){$(msg).textContent="Copy was blocked by the browser: select the text manually."}
@@ -1114,7 +1228,7 @@ Answer with JSON only, no prose, in this shape:
 async function aiNote(it){
  const out=$("#noteout"),{data}=lineData(it);
  out.innerHTML=`<div class="gen" id="gen">Thinking…</div>`;
- const prompt=`Write a short advisory note (under 180 words) from a Chartered Accountant to a trading client about the India–Oman CEPA treatment of one product. Use ONLY the data below. The base rate, modality and product-specific rule come from the official CEPA annexes. Where the CEPA rate status is Indicative or Pending, say plainly that the current-year rate must be confirmed in the implementing notification before relying on it. Do not invent rates, rules or deadlines. Plain text, no markdown headings. End with one line: "Prototype output, not formal tax or customs advice."
+ const prompt=`Write a short advisory note (under 180 words) from a Chartered Accountant to a trading client about the India–Oman CEPA treatment of one product. Use ONLY the data below. The base rate, modality and product-specific rule come from the official CEPA annexes. Where the CEPA rate status is Projected or Set by notification, say plainly that the current-year rate must be confirmed in the implementing notification before relying on it. Do not invent rates, rules or deadlines. Plain text, no markdown headings. End with one line: "Prototype output, not formal tax or customs advice."
 DATA: ${JSON.stringify(data)}`;
  try{
   await sample(prompt,{modelTier:"quick",onText:({text})=>{const g=$("#gen");if(g)g.textContent=text}});
@@ -1152,7 +1266,7 @@ function ruleSimple(p,exp){
 }
 function evalO(){
  const it=byH[O.hs],p=it.psr,fob=amt(O.fob),exp=O.exp;
- const mats=O.imp==="y"?O.mats.filter(m=>(m.n||"").trim()||hs6(m)||String(m.v??"").trim()):[];
+ const mats=O.imp==="y"&&(!p.wo||O.wo==="n")?O.mats.filter(m=>(m.n||"").trim()||hs6(m)||String(m.v??"").trim()):[];
  const vnm=mats.reduce((a,m)=>a+amt(m.v),0);
  const ask=t=>({s:"na",t});
  const nm=m=>"‘"+((m.n||"").trim()||m.h||"a material")+"’";
@@ -1235,6 +1349,22 @@ function yn(q,label,help){
  return `<div class="oqn"><p class="oq">${esc(label)}</p><div class="yn" role="group" aria-label="${esc(label)}"><button type="button" data-q="${q}" data-v="y" aria-pressed="${v==="y"}">Yes</button><button type="button" data-q="${q}" data-v="n" aria-pressed="${v==="n"}">No</button></div>${help?`<p class="meta oh">${esc(help)}</p>`:""}</div>`;
 }
 const wtHTML=e=>yn("wt",`Does ${e.wtQ||"that material"} weigh less than 10% of all the materials used?`,"For textiles and clothing, the 10% tolerance can be counted by weight instead of value (Art. 3.5.1(b)).");
+function progO(e){
+ const p=byH[O.hs].psr,a=[];
+ a.push(p.wo?O.wo!=null:O.ops!=null);
+ if(p.mp)a.push(O.mp!=null);
+ if(p.gdb)a.push(O.gdb!=null);
+ const impQ=p.wo?O.wo==="n":!p.mp&&!p.gdb;
+ if(impQ)a.push(O.imp!=null);
+ if(impQ&&O.imp==="y"){
+  a.push(amt(O.fob)>0);
+  const ms=O.mats.filter(m=>(m.n||"").trim()||hs6(m)||String(m.v??"").trim());
+  a.push(ms.length>0&&ms.every(m=>hs6(m).length===6&&amt(m.v)>0));
+  if(e.wtQ)a.push(O.wt!=null);
+ }
+ const d=a.filter(Boolean).length;
+ return d===a.length?(a.length===1?"Answered":`All ${a.length} answered`):`${d} of ${a.length} answered`;
+}
 function legalRows(e){return e.legal.map(([n,r])=>`<tr><td>${esc(n)}</td><td><span class="pill ${r.s}">${{ok:"Met",no:"Not met",na:"Incomplete"}[r.s]}</span></td><td>${esc(r.t)}</td></tr>`).join("")}
 function oResult(e,imp){
  const exp=O.exp;
@@ -1260,6 +1390,7 @@ function oResult(e,imp){
    ${e.v==="ok"&&e.win&&e.ways.length>1?`<p class="meta">This product has ${e.ways.length} ways to qualify; this one is met.</p>`:""}
    ${e.v==="ok"?`<p class="meta">Keep the cost sheet, bill of materials and supplier declarations for five years: the issuing authority can ask for them.</p>`:""}
    <p class="src">A self-check, not a ruling: the issuing authority decides.</p>
+   <p class="rst"><button class="lnk" id="opdf" type="button">Export the full report to PDF</button> <span class="meta" id="opdfmsg"></span></p>
 `;
  return {head,bar,res};
 }
@@ -1281,7 +1412,7 @@ function renderOrigin(){
  if(p.gdb)qs.push(yn("gdb","Are these certified Oman or India good delivery gold bars?",""));
  if(p.jew)qs.push(`<div class="oqn"><p class="oq"><label for="ojew" style="font-size:inherit;color:inherit">What kind of article is it?</label></p><select id="ojew" class="osel">${p.jew.o.map((x,i)=>`<option value="${i}" ${i===(O.jew|0)?"selected":""}>${esc(x[0])}</option>`).join("")}</select></div>`);
  if(p.wo?O.wo==="n":!p.mp&&!p.gdb)qs.push(yn("imp","Does it contain imported materials?",`Count only materials made outside India and Oman, and any whose origin you cannot show: materials made in ${imp} count as local.${p.wo?"":" Leave out fuel, tools and catalysts."}`));
- const showMats=O.imp==="y"&&!p.mp&&!p.gdb;
+ const showMats=O.imp==="y"&&(p.wo?O.wo==="n":!p.mp&&!p.gdb);
  const {head,bar,res}=oResult(e,imp);
  $("#ocard").innerHTML=`
  <div class="ohead">
@@ -1292,6 +1423,7 @@ function renderOrigin(){
  <div class="orule"><p class="lab">The rule for this product</p><p class="ort">${esc(ruleSimple(p,exp))}</p></div>
  <div class="ogrid">
   <div class="oqs">
+   <div class="oprog"><span id="oprog">${progO(e)}</span><button class="lnk" id="oex" type="button">${it.h==="760429"?"Reset the example":"Reset"}</button></div>
    ${qs.join("")}
    ${showMats?`<div class="oqn"><p class="oq"><label for="ofob" style="font-size:inherit;color:inherit">What is the selling price of the goods?</label></p><input id="ofob" class="onum" type="number" min="0" step="any" inputmode="decimal" value="${esc(O.fob)}" placeholder="FOB value"><p class="meta oh">The FOB price${it.ch===71?"":" (or ex-works price)"}. Use the same currency for every amount.</p></div>
    <div class="oqn"><p class="oq">List the imported materials</p>
@@ -1307,7 +1439,6 @@ function renderOrigin(){
      <div><label for="ometh">Method</label><select id="ometh"><option value="down" ${O.meth!=="up"?"selected":""}>Standard (price minus imports)</option><option value="up" ${O.meth==="up"?"selected":""}>Build-up (local costs added up)</option></select></div>
      ${O.meth==="up"?`<div><label for="ovom">Indian and Omani materials</label><input id="ovom" type="number" min="0" step="any" value="${esc(O.vom)}"></div><div><label for="olab">Direct labour</label><input id="olab" type="number" min="0" step="any" value="${esc(O.lab)}"></div><div><label for="oovh">Direct overheads</label><input id="oovh" type="number" min="0" step="any" value="${esc(O.ovh)}"></div>`:""}
     </div>`):""}
-   <div class="row" style="margin-top:18px"><button class="btn" id="oex" type="button">${it.h==="760429"?"Reset the worked example":"Clear my answers"}</button></div>
   </div>
   <button type="button" class="obar" data-v="${e.v}" id="obar">${bar}</button>
   <aside class="ores" data-v="${e.v}" id="ores" aria-live="polite">${res}</aside>
@@ -1318,11 +1449,11 @@ function renderOrigin(){
   <p class="src">Sources: ${srcl(["ch3","a3b","a3a"])}</p>`)}</div>`;
  const re=()=>{for(const d of document.querySelectorAll("#ocard details.sec2"))d.open?S_OPEN.add(d.dataset.k):S_OPEN.delete(d.dataset.k);saveO();const y=window.scrollY;renderOrigin();window.scrollTo(0,y)};
  for(const d of document.querySelectorAll("#ocard details.sec2"))d.addEventListener("toggle",()=>{d.open?S_OPEN.add(d.dataset.k):S_OPEN.delete(d.dataset.k)});
- $("#ocard").onclick=ev=>{const b=ev.target.closest("[data-q]");if(b){if(O[b.dataset.q]!==b.dataset.v){O[b.dataset.q]=b.dataset.v;re()}return}const d=ev.target.closest("[data-del]");if(d){O.mats.splice(+d.dataset.del,1);if(!O.mats.length)O.mats.push({n:"",h:"",v:""});re()}};
+ $("#ocard").onclick=ev=>{if(ev.target.closest("#opdf")){exportPDF(byH[O.hs],"#opdfmsg");return}const b=ev.target.closest("[data-q]");if(b){if(O[b.dataset.q]!==b.dataset.v){O[b.dataset.q]=b.dataset.v;re()}return}const d=ev.target.closest("[data-del]");if(d){O.mats.splice(+d.dataset.del,1);if(!O.mats.length)O.mats.push({n:"",h:"",v:""});re()}};
  $("#obar").onclick=()=>$("#ores").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
  if($("#ojew"))$("#ojew").onchange=ev=>{O.jew=+ev.target.value;re()};
  if($("#ometh"))$("#ometh").onchange=ev=>{O.meth=ev.target.value;re()};
- const live=()=>{saveO();const e2=evalO(),r=oResult(e2,imp),ob=$("#obar"),or=$("#ores");ob.dataset.v=or.dataset.v=e2.v;if(ob.innerHTML!==r.bar)ob.innerHTML=r.bar;or.innerHTML=r.res;if($("#olt"))$("#olt").innerHTML=legalRows(e2);const w=$("#owt");if(w){w.hidden=!e2.wtQ;const h=wtHTML(e2);if(e2.wtQ&&w.innerHTML!==h)w.innerHTML=h}};
+ const live=()=>{saveO();const e2=evalO(),r=oResult(e2,imp),ob=$("#obar"),or=$("#ores");$("#oprog").textContent=progO(e2);ob.dataset.v=or.dataset.v=e2.v;if(ob.innerHTML!==r.bar)ob.innerHTML=r.bar;or.innerHTML=r.res;if($("#olt"))$("#olt").innerHTML=legalRows(e2);const w=$("#owt");if(w){w.hidden=!e2.wtQ;const h=wtHTML(e2);if(e2.wtQ&&w.innerHTML!==h)w.innerHTML=h}};
  for(const [id,k] of [["ofob","fob"],["ovom","vom"],["olab","lab"],["oovh","ovh"]])if($("#"+id))$("#"+id).oninput=ev=>{O[k]=ev.target.value;live()};
  if($("#mt"))$("#mt").oninput=ev=>{const tr=ev.target.closest("tr[data-i]");if(!tr||!ev.target.dataset.k)return;O.mats[+tr.dataset.i][ev.target.dataset.k]=ev.target.value;live()};
  if($("#oadd"))$("#oadd").onclick=()=>{O.mats.push({n:"",h:"",v:""});re()};
@@ -1352,11 +1483,13 @@ const DOCS={
   ["Importer","Pay the other levies","The concession covers customs duty only. Internal taxes such as IGST, and anti-dumping, countervailing or safeguard duties, fall outside the agreement's definition of customs duty and still apply (Art. 2.2).","v",["ch2"]]]}
 };
 let checks=store.get("docs2",{});
+function docProg(k){const n=DOCS[k].s.length,d=DOCS[k].s.filter((s,i)=>checks[k+i]).length;return d===n?`All ${n} steps done`:`${d} of ${n} steps done`}
 function renderDocs(){
  const order=S.dir==="OI"?["OI","IO"]:["IO","OI"];
- $("#docs").innerHTML=order.map(k=>`<div><h3>${esc(DOCS[k].t).replace(/^(India|Oman) → (India|Oman)/,(m,x,y)=>`${FLAG[x]} ${x} → ${FLAG[y]} ${y}`)}</h3><ol class="steps">${DOCS[k].s.map((s,i)=>{const id=k+i;return `<li><input type="checkbox" id="c-${id}" data-c="${id}" ${checks[id]?"checked":""} aria-label="${esc(s[1])} done"><div><span class="who">${esc(s[0])}</span><b>${esc(s[1])}</b><span>${esc(s[2])}</span> ${badge(s[3])}${s[4].length?`<div class="src">${srcl(s[4])}</div>`:""}</div></li>`}).join("")}</ol></div>`).join("");
+ $("#docs").innerHTML=order.map(k=>`<div><h3>${esc(DOCS[k].t).replace(/^(India|Oman) → (India|Oman)/,(m,x,y)=>`${FLAG[x]} ${x} → ${FLAG[y]} ${y}`)}</h3><p class="dprog" id="dp-${k}">${docProg(k)}</p><ol class="steps">${DOCS[k].s.map((s,i)=>{const id=k+i;return `<li><input type="checkbox" id="c-${id}" data-c="${id}" ${checks[id]?"checked":""} aria-label="${esc(s[1])} done"><div><span class="who">${esc(s[0])}</span><b>${esc(s[1])}</b><span>${esc(s[2])}</span> ${badge(s[3])}${s[4].length?`<div class="src">${srcl(s[4])}</div>`:""}</div></li>`}).join("")}</ol></div>`).join("");
 }
-$("#docs").addEventListener("change",ev=>{const c=ev.target.dataset.c;if(c){checks[c]=ev.target.checked;store.set("docs2",checks)}});
+$("#docs").addEventListener("change",ev=>{const c=ev.target.dataset.c;if(c){checks[c]=ev.target.checked;store.set("docs2",checks);for(const k of ["IO","OI"])$("#dp-"+k).textContent=docProg(k)}});
+$("#cleardocs").onclick=()=>{checks={};store.set("docs2",checks);renderDocs()};
 $("#copydocs").onclick=()=>copy(["IO","OI"].map(k=>DOCS[k].t+"\n"+DOCS[k].s.map((s,i)=>`${checks[k+i]?"[x]":"[ ]"} ${s[1]} (${s[0]}): ${s[2]}`).join("\n")).join("\n\n"),"#copydocsmsg");
 
 /* ---------- data & sources ---------- */
@@ -1376,7 +1509,7 @@ function renderData(){
   <div class="kpi"><b>${COVER.bp.toFixed(1)}%</b><span>of that trade is in the sample's ${ITEMS.length} HS lines (DGCI&amp;S)</span></div>
   <div class="kpi"><b>${ICAI.rows.filter(r=>byH[r[1].slice(0,6)]).length} of ${ICAI.rows.length}</b><span>lines on ICAI's top-100 export list covered</span></div>
   <div class="kpi"><b>${cnt.v}</b><span>fields verified against the CEPA text</span></div>
-  <div class="kpi"><b>${phased}</b><span>phased lines with an indicative current-year rate</span></div>
+  <div class="kpi"><b>${phased}</b><span>phased lines with a projected current-year rate</span></div>
  </div>
  <div class="stackbar" role="img" aria-label="Field verification status">${Object.keys(cnt).filter(k=>cnt[k]).map(k=>`<span style="width:${cnt[k]/tot*100}%;background:${col[k]}" title="${ST[k].l}: ${cnt[k]}"></span>`).join("")}</div>
  <div class="legend">${Object.keys(cnt).filter(k=>cnt[k]).map(k=>`<span>${badge(k)} ${cnt[k]} · ${esc(ST[k].d)}</span>`).join("")}</div>
@@ -1414,7 +1547,7 @@ function renderData(){
 
  <h3 style="margin-top:28px">Limits of this prototype</h3>
  <ul class="req">
-  <li>Current-year rates on phased lines (TEP, TR) are indicative: they assume equal annual cuts from 1 June 2026. The binding rates are in Notification 20/2026-Customs for India and in Oman's implementing schedule. Both annexes say the ten-year schedules were to be added before publication.</li>
+  <li>Current-year rates on phased lines (TEP, TR) are projected: they assume equal annual cuts from 1 June 2026. The binding rates are in Notification 20/2026-Customs for India and in Oman's implementing schedule. Both annexes say the ten-year schedules were to be added before publication.</li>
   <li>Base rates are MFN rates as on 1 April 2022, the schedules' reference date. Today's applied rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).</li>
   <li>National lines are HS 2022 lines as printed in the annexes. Later tariff transposition can renumber them (Art. 2.5).</li>
   <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.) gives them legal effect and has not been cross-checked.</li>
@@ -1452,7 +1585,83 @@ function renderProducts(){
 }
 
 /* ---------- routing & events ---------- */
-const VIEWS=["products","origin","documents","data"];
+
+/* ---------- glossary: plain-English meanings, shown on hover or tap and on the Glossary page ---------- */
+const GL=[
+ ["Duty and tariff",[
+  ["HS code","Harmonized System code","The international product classification. The first six digits are the same in every country; India and Oman add two more for their own tariff lines."],
+  ["National line","","The eight-digit code in a country's own tariff, under a six-digit HS code. Duty is set line by line."],
+  ["MFN","Most-favoured-nation rate","The normal import duty, charged when no trade agreement applies."],
+  ["Base rate","","The MFN rate on 1 April 2022. The CEPA cuts are measured from it."],
+  ["CEPA year","","Year 1 runs from 1 June 2026, when the agreement entered into force, to 31 May 2027. Each later year starts on 1 June."],
+  ["TEI","Tariff elimination immediate","The duty fell to 0% on 1 June 2026."],
+  ["TEP","Tariff elimination phased","The duty falls to 0% over the number of years stated."],
+  ["TR","Tariff reduction","The duty is cut, but not to zero, over the years stated."],
+  ["TRI","Tariff reduction immediate","The cut applied in full on 1 June 2026."],
+  ["EXC","Exclusion","No CEPA cut: the MFN duty still applies."],
+  ["Staging A, B, C","","Oman's categories: A is duty-free from 1 June 2026, B is phased out over 5 years, C over 10 years."],
+  ["Moratorium","","Years at the start of a phase-down in which the duty is not cut."],
+  ["TRQ","Tariff-rate quota","The CEPA rate applies only up to a set quantity a year. Imports above it pay the MFN rate."],
+  ["MIP","Minimum import price","The CEPA rate applies only if the goods are imported at or above this price."],
+  ["CIF","Cost, insurance and freight","The value of the goods at the importing port. Import duty is charged on it, and imported materials are valued at it."],
+  ["FOB","Free on board","The price of the goods loaded at the exporting port. Value addition is measured against it."],
+  ["Ex-works price","","The price at the factory gate, including all materials. It can be used instead of FOB, except for chapter 71 (jewellery and precious metals)."],
+  ["CVD","Countervailing duty","An extra duty on subsidised imports. Like anti-dumping and safeguard duties, the CEPA does not reduce it."],
+  ["IGST","Integrated GST","The tax India charges on imports, alongside customs duty. Oman charges VAT. The CEPA reduces neither."]]],
+ ["Rules of origin",[
+  ["Rule of origin","","The test goods must pass to count as made in the exporting country, and so get the CEPA rate."],
+  ["PSR","Product-specific rule","The rule of origin for a particular product, listed in Annex 3B."],
+  ["WO","Wholly obtained","Grown, born and raised, caught, fished, mined or extracted in the exporting country. Imported content of up to 10% of the price is tolerated (Art. 3.4, 3.5.2)."],
+  ["CC","Change of chapter","Every imported material must come from a different two-digit HS chapter from the finished product."],
+  ["CTH","Change of tariff heading","Every imported material must have a different four-digit HS code from the finished product."],
+  ["CTSH","Change of tariff subheading","Every imported material must have a different six-digit HS code from the finished product."],
+  ["VA","Value addition","The share of the price added in India or Oman. 'VA 40%' means at least 40% (Art. 3.3)."],
+  ["Build-down method","","Value addition = (FOB price − cost of imported materials) ÷ FOB price."],
+  ["Build-up method","","Value addition = (local materials + direct labour + direct overheads) ÷ FOB price. The threshold is five points lower (Annex 3B, Rule 1)."],
+  ["De minimis","","A 10% tolerance: imported materials that fail the HS-code test are allowed up to 10% of the price, or for textiles 10% of the weight (Art. 3.5)."],
+  ["Cumulation","","Materials made in the partner country count as local (Art. 3.7)."],
+  ["Minimal operations","","Packing, labelling, sorting, simple mixing and the like. On their own they never make goods local (Art. 3.6)."],
+  ["Melt and pour","","For most steel (headings 72.06 to 72.29): the steel must have been melted and first poured into shape in India or Oman."],
+  ["Good delivery bars","","Gold bars certified to the Oman or India good delivery standard: the only unwrought gold (7108.12) that qualifies."],
+  ["Indirect materials","","Fuel, tools, moulds, catalysts and similar inputs not built into the product. They count as local (Art. 3.10)."],
+  ["Direct consignment","","Shipping straight to the importing country, or through a third country only under customs control (Art. 3.12)."]]],
+ ["Documents and agencies",[
+  ["Certificate of origin","","The document, in the Annex 3C format, that proves origin. Issued by the exporting country's authority and valid for 12 months and one import."],
+  ["eCoO","Electronic certificate of origin","India issues CEPA certificates through DGFT's eCoO platform."],
+  ["Annex 3A information","","The minimum cost and materials information an exporter files to get a certificate of origin."],
+  ["Issuing authority","","The government body in the exporting country that issues certificates of origin."],
+  ["DGFT","Directorate General of Foreign Trade","India's foreign-trade body; it issues certificates of origin."],
+  ["CBIC","Central Board of Indirect Taxes and Customs","India's customs authority; it applies the CEPA rate at import."],
+  ["CAROTAR","Customs (Administration of Rules of Origin under Trade Agreements) Rules, 2020","India's rules for claiming a trade-agreement rate: the importer must hold the origin information."],
+  ["DGCI&S","Directorate General of Commercial Intelligence and Statistics","India's trade statistics office, the source of the trade figures in this tool."]]]
+];
+const GLK={};for(const [,g] of GL)for(const [t,f,d] of g)GLK[t]={f,d};
+const GLRE=/\b(CTSH|CTH|CC|VA|WO|MFN|FOB|CIF|TRQ|TEI|TEP|TRI|TR|EXC|MIP|PSR|CVD|IGST|eCoO|DGFT|CAROTAR)\b/g;
+const glTitle=k=>{const g=GLK[k];return `${k}: ${g.f?g.f.toLowerCase().replace(/^./,c=>c.toUpperCase())+". ":""}${g.d}`};
+const GLSKIP="a,button,input,textarea,select,option,summary,script,style,abbr,svg,.hero,header,nav,.fl,#sugg,#gltip,.dir,.chips,#glossary";
+function glossify(root){
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{GLRE.lastIndex=0;return !n.parentElement||n.parentElement.closest(GLSKIP)||!GLRE.test(n.nodeValue)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+ const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ for(const n of ns){
+  const f=document.createDocumentFragment();let last=0;const t=n.nodeValue;GLRE.lastIndex=0;let m;
+  while(m=GLRE.exec(t)){f.append(t.slice(last,m.index));const a=document.createElement("abbr");a.className="gl";a.textContent=m[1];a.title=glTitle(m[1]);f.append(a);last=m.index+m[1].length}
+  f.append(t.slice(last));n.replaceWith(f);
+ }
+}
+let glPending=false;
+new MutationObserver(()=>{if(glPending)return;glPending=true;requestAnimationFrame(()=>{glPending=false;glossify(document.querySelector("main"))})}).observe(document.querySelector("main"),{childList:true,subtree:true});
+// a tap or click shows the meaning too: phones have no hover
+const GT=$("#gltip");
+document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.closest("abbr.gl");if(!a){GT.hidden=true;return}
+ GT.textContent=a.title;GT.hidden=false;const r=a.getBoundingClientRect(),w=Math.min(320,innerWidth-24);GT.style.width=w+"px";
+ GT.style.left=Math.max(12,Math.min(r.left+scrollX,scrollX+innerWidth-w-12))+"px";GT.style.top=(r.bottom+scrollY+6)+"px"});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")GT.hidden=true});
+addEventListener("scroll",()=>{GT.hidden=true},{passive:true});
+function renderGlossary(){
+ $("#glossary").innerHTML=`<h2>Glossary</h2><p class="meta" style="max-width:62ch;font-size:16px;margin-top:10px">The terms and codes used in this tool, in plain English. Codes with a dotted underline elsewhere in the tool show their meaning when you hover over or tap them.</p>
+ ${GL.map(([h,g])=>`<h3>${esc(h)}</h3><dl class="gloss">${g.map(([t,f,d])=>`<div id="g-${esc(t.replace(/\W+/g,"-"))}"><dt>${esc(t)}${f?`<span>${esc(f)}</span>`:""}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>`).join("")}`;
+}
+const VIEWS=["products","origin","documents","data","glossary"];
 function route(scroll){
  const h=location.hash.slice(1);
  let view="home";
@@ -1472,6 +1681,7 @@ function route(scroll){
  if(view==="origin")renderOrigin();
  if(view==="documents")renderDocs();
  if(view==="data")renderData();
+ if(view==="glossary")renderGlossary();
  if(scroll===true)window.scrollTo(0,0);
 }
 function setDir(d){

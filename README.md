@@ -13,11 +13,12 @@ Type a product or an HS code. The tool returns the import duty with and without 
 ## What it does
 
 - **Search**: by product description, six-digit HS code or eight-digit national line, with suggestions as you type.
-- **Product page**: shows the duty headline (base rate → CEPA rate), a year-by-year chart for lines that phase down, and three key facts: rule of origin, proof of origin and tariff line. Collapsible rows hold the duty-saving calculator, the rule of origin in detail, every national line with its official modality and source, trade data, and a client brief.
-- **Origin check**: plain questions for the product you looked up (is it really made in the exporting country, does it use imported materials, and if so which, at what cost), with a live answer that updates as you type: likely qualifies or not, and why. It asks for any missing cost or HS code rather than assuming one, applies the 10% tolerance (by value, or for textiles of chapters 50–63 by weight), and accepts HS codes typed with dots or eight digits. The rule is stated in one plain sentence; the build-up method and the legal tests with article references sit in collapsible sections. The exporting country follows the direction switch, and each product keeps its own answers.
-- **Documents**: a step-by-step checklist for each direction, each step citing the article it comes from.
+- **Product page**: shows the duty headline (base rate → this year's CEPA rate, with the end rate and year beneath it on lines still phasing down; "this year" follows today's date), a year-by-year chart for lines that phase down, and three key facts: rule of origin, proof of origin and tariff line. Collapsible rows hold the duty-saving calculator, the rule of origin in detail, every national line with its official modality and source, trade data, and an export: a PDF report of the whole analysis (duty, rule of origin, origin-check answers and result, documents, sources), or a short version copied as text.
+- **Origin check**: plain questions for the product you looked up (is it really made in the exporting country, does it use imported materials, and if so which, at what cost), with a live answer that updates as you type: likely qualifies or not, and why. It asks for any missing cost or HS code rather than assuming one, applies the 10% tolerance (by value, or for textiles of chapters 50–63 by weight), and accepts HS codes typed with dots or eight digits. A count shows how many questions are answered, with a Reset beside it. The rule is stated in one plain sentence; the build-up method and the legal tests with article references sit in collapsible sections. The exporting country follows the direction switch, and each product keeps its own answers.
+- **Documents**: a step-by-step checklist for each direction, each step citing the article it comes from, with a count of steps done and a way to clear the ticks.
 - **Three tabs that follow the search**: Lookup, Origin check and Documents all use the product and direction chosen at the top. The reference pages below sit in the footer of every page, with the dark-mode switch.
 - **All products** (footer): all 157 products, ranked by two-way trade, with their treatment on both sides. An "ICAI top 100 exports" filter lists the products in the order of ICAI's list.
+- **Glossary** (footer): the codes and terms in plain English. Codes such as CTSH, VA, MFN or TRQ are underlined wherever they appear and show their meaning on hover or tap.
 - **Data & sources** (footer): what was verified and how, coverage, key dates, sources, limits and the disclaimer.
 - **Light by default**, with a small dark-mode switch (moon icon) in the footer. The choice is kept in the visitor's browser.
 - **AI** (when opened inside Claude): Claude classifies a free-text description to an HS code under the General Rules of Interpretation, using search tools over the dataset, and drafts a short client note from one line's data. The AI never supplies rates: every rate and rule shown comes from the official schedules in the dataset. Outside Claude the AI buttons are hidden and everything else works.
@@ -36,7 +37,7 @@ Type a product or an HS code. The tool returns the import duty with and without 
 | Base rates and staging categories, Oman | CEPA Annex 2B | Verified |
 | Product-specific rules of origin | CEPA Annex 3B | Verified |
 | Origin, certification and verification procedures | CEPA Chapter 3, Annexes 3A and 3C | Verified, with article references |
-| Current-year rate on lines that phase down (220 lines) | Derived from the official modality, assuming equal annual cuts | Indicative |
+| Current-year rate on lines that phase down (220 lines) | Derived from the official modality, assuming equal annual cuts | Projected |
 | Trade values | DGCI&S export–import data bank (tradestat.commerce.gov.in), FY 2025–26 | Official statistics |
 | Top-100 export list | ICAI Muscat Chapter, from DGCI&S (eight-digit, FY 2025–26) | As shared with participants |
 
@@ -44,13 +45,14 @@ Type a product or an HS code. The tool returns the import duty with and without 
 
 - **Two independent readings:** each national line was extracted from the annex PDFs as a table, with pdfplumber. It was then compared with a second, independent reading of the same pages as plain text, by `tests/check_against_annex.py`. All 1,063 lines agree.
 - **Rules of origin:** the product-specific rules were read from Annex 3B and encoded in full, so codes outside the sample also show their rule. Every row was checked against the annex, and the origin logic against Chapter 3 (Art. 3.3 value addition, 3.5 de minimis, 3.6 minimal operations, 3.7 cumulation, 3.10 indirect materials).
-- **Status labels:** every figure in the tool carries one: Verified, Indicative, Secondary source or Pending.
+- **Status labels:** every figure in the tool carries one: Verified, Projected (worked out from the official phase-down), Reported (named publication) or Set by notification.
 
 **Known limits**
 
-- **Current-year rates:** the binding year-by-year rates are set in Notification 20/2026-Customs (India) and Oman's implementing schedule, which are not loaded yet. Until they are, rates on phased lines are estimates and labelled Indicative.
+- **Current-year rates:** the binding year-by-year rates are set in Notification 20/2026-Customs (India) and Oman's implementing schedule, which are not loaded yet. Until they are, rates on phased lines are projected from the official schedule and labelled Projected.
 - **Origin notification:** India's Notification 48/2026-Customs (N.T.) gives the rules of origin legal effect and has not been cross-checked.
 - **Base rates:** these are the schedules' reference rates as on 1 April 2022. Today's applied MFN rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).
+- **PDF export:** uses the browser's Save as PDF. The claude.ai artifact viewer blocks printing, so there the button says so and points to the GitHub Pages copy; Copy as text works everywhere.
 - **Duty saving:** covers customs duty only. VAT, IGST, cesses, surcharges and trade-remedy duties are left out.
 
 ## Data confidentiality
@@ -99,6 +101,7 @@ node tests/origin_and_search.test.js   # origin-check scenarios and 8-digit sear
 node tests/navigation.test.js          # search, suggestions, tabs and deep links
 node tests/layout.test.js              # 4 widths × 2 themes × every view: overflow, errors, labels
 node tests/see_why.test.js             # phone: "See why" reaches the result, also right after typing
+node tests/features.test.js            # this year's rate, labels, counters and resets, glossary, PDF report
 node tests/ai_mock.test.js             # AI classification and client note with a simulated model
 python3 -I tests/check_against_annex.py sources   # 1,063 national lines against the annex text
 ```
