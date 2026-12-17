@@ -54,8 +54,14 @@ def n20_match(sched, n20):
     it carries one rate; a: renumbered into codes with different rates (left projected); m: not listed because the
     agreement gives no cut in year 1 (a moratorium). EXC lines get nothing."""
     N, out, st = n20['rows'], {}, {'x': 0, 'r': 0, 'a': 0, 'm': 0, 'none': 0, 'exc_listed': 0}
+    # a Table III quota can be shared by several tariff items: g is how many share it
+    share = {}
+    for k, rs in N.items():
+        for r in rs:
+            if r[4] == 'III':
+                share[r[0]] = share.get(r[0], 0) + 1
     ent = lambda rows, k, items: {'k': k, 'b': rows[0][2], 'a': rows[0][3], 't': rows[0][4], 's': sorted({r[0] for r in rows}),
-                                  'i': items, 'q': rows[0][5], 'c': rows[0][6]}
+                                  'i': items, 'q': rows[0][5], 'c': rows[0][6], 'g': share.get(rows[0][0]) if rows[0][4] == 'III' else None}
     for h, d in sched.items():
         mine = {r[1] for r in d['in']}
         by = {}

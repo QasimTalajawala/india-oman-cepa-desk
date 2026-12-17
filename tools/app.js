@@ -476,18 +476,32 @@ function heroHtml(l){
 const phasing=l=>l.yrs&&!l.nophase&&l.now!=null&&l.fin!=null&&l.now!==l.fin;
 const endText=l=>l.mor&&CY<=l.mor?`Cuts begin in CEPA year ${l.mor+1} (${cyYears(l.mor+1)}) and reach ${pct(l.fin)} by CEPA year ${l.yrs} (${cyYears(l.yrs)}).`:`Falls to ${pct(l.fin)} by CEPA year ${l.yrs} (${cyYears(l.yrs)}).`;
 const STG={A:"Duty-free from entry into force",B:"Phased out over 5 years",C:"Phased out over 10 years"};
+// quotas in plain words: "75 KT" is 75,000 tonnes, "3,04,34,909 KGS" about 30,435 tonnes
+const qtyPlain=q=>{let m;
+ if(m=q.match(/([\d.]+)\s*KT\b/i))return `${(+m[1]*1000).toLocaleString("en-GB")} tonnes`;
+ if(m=q.match(/([\d,]+)\s*KGS?\b/i)){const kg=+m[1].replace(/,/g,"");return kg>=1000?`${Math.round(kg/1000).toLocaleString("en-GB")} tonnes`:`${kg.toLocaleString("en-GB")} kg`}
+ if(m=q.match(/([\d,]+)\s*tonnes/i))return `${m[1]} tonnes`;
+ if(m=q.match(/([\d.]+)\s*million sq\.?\s*mtr/i))return `${m[1]} million square metres`;
+ return q};
+const condPlain=c=>c.replace(/^Goods with CIF value greater or equal to USD ([\d.]+) per MT$/i,"goods worth at least USD $1 a tonne (CIF)").replace(/^Goods with CIF value greater or equal to USD ([\d.]+) per sq mtr$/i,"goods worth at least USD $1 a square metre (CIF)");
+function quotaNote(l){
+ const N=l.n20;
+ if(N.q==="NIL")return "No quota is set for this line this year, so no imports get the CEPA rate on it yet.";
+ const grow=(l.q||"").match(/([\d.]+)\s*KTA?\b[^)"]*?phased over (\d+) years/i);
+ return `This year the CEPA rate applies only to a quota of ${qtyPlain(N.q)}${N.g>1?`, shared by ${N.g} tariff lines`:""}${N.c?`, for ${condPlain(N.c)}`:""}${grow?`, rising to ${(+grow[1]*1000).toLocaleString("en-GB")} tonnes over ${grow[2]} years`:""}. Imports beyond it pay the normal duty. DGFT allots the quota to importers.`;
+}
 function notesFor(l,p){
- const n=[];
+ const n=[],tq=notified(l)&&l.n20.t==="III";
  if(l.nophase&&!(notified(l)))n.push(`The schedule gives the end rate but no phase-in period for this reduction. Confirm the current rate in ${p.yr}.`);
  const N=l.n20;
  if(N&&N.k==="a")n.push(`India's current tariff has renumbered this line, and Notification 20/2026-Customs gives the new codes (${N.i.map(fh8).join(", ")}) different rates (${N.r.map(pct).join(", ")}). Check the current code before filing; the rate here is projected from the agreement.`);
  if(N&&N.k==="m")n.push(`Not listed in Notification 20/2026-Customs: the agreement gives no cut on this line until CEPA year ${l.mor+1} (${cyYears(l.mor+1)}), so the MFN rate applies until then.`);
- if(N&&N.k==="r"){const c=N.i.map(fh8);n.push(`In India's current tariff this line is ${c.length>1?`split into ${c.slice(0,-1).join(", ")} and ${c[c.length-1]}`:`now ${c[0]}`}; Notification 20/2026-Customs sets ${N.a?`${pct(N.b)} basic customs duty and ${pct(N.a)} AIDC`:pct(N.b)}${c.length>1?" for each":""}.`)}
- if(N&&N.k!=="a"&&N.a)n.push(l.aidcTop?`The notification also keeps ${pct(N.a)} AIDC (agriculture infrastructure and development cess) on this line, so ${pct(r2(N.b+N.a))} is payable this year.`:`Notified as ${pct(N.b)} basic customs duty plus ${pct(N.a)} AIDC (agriculture infrastructure and development cess).`);
+ if(N&&N.k==="r"){const c=N.i.map(fh8);n.push(`In India's current tariff this line is ${c.length>1?`split into ${c.slice(0,-1).join(", ")} and ${c[c.length-1]}`:`now ${c[0]}`}; Notification 20/2026-Customs gives ${c.length>1?"them":"it"} the rate shown here.`)}
+ if(N&&N.k!=="a"&&N.a)n.push(l.aidcTop?`A ${pct(N.a)} AIDC (agriculture infrastructure and development cess) is still charged on top, so ${pct(r2(N.b+N.a))} is payable this year.`:`This ${pct(r2(N.b+N.a))} is ${pct(N.b)} basic customs duty plus ${pct(N.a)} AIDC (agriculture infrastructure and development cess).`);
  if(N&&N.k!=="a"&&!l.aidcTop&&l.p1!=null&&l.nt!==l.p1)n.push(`The notification sets ${pct(l.nt)} for this year, ${l.nt<l.p1?"below":"above"} the ${pct(l.p1)} worked out from the agreement's 2022 base rate. The notified rate applies, and the later years shown are projected from it.`);
- if(N&&N.t==="III")n.push(N.q==="NIL"?"The notification sets this line's tariff-rate quota at NIL for this year, so no imports get the CEPA rate on it until a quota is allotted.":`Tariff-rate quota this year (Notification 20/2026-Customs, Table III): ${N.q}${N.c?`, for ${N.c.charAt(0).toLowerCase()+N.c.slice(1)}`:""}. DGFT allots it to importers; imports beyond it pay the MFN rate.`);
- if(l.q)n.push(l.q);
- if(l.cond)n.push(`Conditions in the schedule: ${l.cond}.`);
+ if(tq)n.unshift(quotaNote(l));
+ if(l.q&&!tq)n.push(l.q);
+ if(l.cond&&!tq)n.push(`Conditions in the schedule: ${l.cond}.`);
  if(l.btxt&&l.b!=null)n.push(`The base duty is "${l.btxt}". The figures use the ad valorem part only.`);
  else if(l.btxt)n.push(`The base duty is specific ("${l.btxt}"), so it cannot be shown as a percentage.`);
  if(l.k==="EXC")n.push(`This line is excluded from ${p.imp}'s tariff commitments. The MFN duty applies whatever the origin.`);
