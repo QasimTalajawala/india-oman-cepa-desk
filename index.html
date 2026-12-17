@@ -107,6 +107,9 @@ body.home .search{width:100%;justify-content:center;gap:12px}
 body.home .qbox{flex:1 1 100%}
 body.home .search .btn{min-width:9.5em}
 body.home .chips{justify-content:center;flex-wrap:wrap;white-space:normal;overflow:visible}
+/* short screens (a laptop, or the page inside a viewer's frame): the whole home page, scene and footer included, on one screen */
+@media(max-height:780px) and (min-width:601px){body.home header{padding-top:16px}body.home h1{font-size:clamp(36px,5vw,52px)}body.home .sub{margin-top:6px}body.home .tagf{margin-top:6px}body.home .ask{margin-top:14px}body.home .qbox{flex:1 1 auto}body.home .chips{margin-top:8px}body.home nav a{padding-block:4px}}
+@media(max-height:880px) and (max-width:600px){body.home header{padding-top:24px}}
 body:not(.home) header.band{padding-block:14px}
 body:not(.home) header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:center}
 body:not(.home) h1{font-size:clamp(19px,6.4vw,26px);white-space:nowrap}
@@ -809,6 +812,7 @@ const r2=v=>Math.round(v*100)/100;
 // CEPA year today: year 1 runs from 1 June 2026 to 31 May 2027, year 2 from 1 June 2027, and so on
 const CY=(()=>{const d=new Date();return Math.max(1,d.getFullYear()-(d.getMonth()<5?1:0)-2025)})();
 const cyYears=k=>`${2025+k}–${String(2026+k).slice(2)}`;
+const nw=h=>h.replace(/\b\d{4}–\d{2}\b/g,m=>`<span style="white-space:nowrap">${m}</span>`); // "2035–36" never splits at the dash
 // rate in CEPA year k on a phased line: no cut during a moratorium, then equal yearly cuts to the end rate
 const rateAt=(t,k)=>{const m=t.mor||0;
  if(t.nt!=null&&t.p1!=null&&t.nt!==t.p1&&t.yrs>1){const s=Math.max(1,m);return k>=t.yrs?t.fin:k<=s?t.nt:r2(t.nt-(t.nt-t.fin)*(k-s)/(t.yrs-s))}
@@ -1072,7 +1076,7 @@ function renderDetail(){
    <div>
     <p class="lab">Import duty in ${FLAG[p.imp]} ${p.imp}</p>
     ${heroHtml(l)}
-    <p class="treat">${esc(phasing(l)?endText(l):catText(l))}${(l.ns==="v"||phasing(l))&&l.k!=="PRO"?` ${badge("v")}`:""}</p>
+    <p class="treat">${nw(esc(phasing(l)?endText(l):catText(l)))}${(l.ns==="v"||phasing(l))&&l.k!=="PRO"?` ${badge("v")}`:""}</p>
     ${nowLine?`<p class="nowl">${nowLine}</p>`:""}
    </div>
    ${chart?`<div class="chart">${chart}</div>`:""}
@@ -1082,7 +1086,7 @@ function renderDetail(){
    <div><span>Proof of origin</span><b>Certificate of origin</b><small>Annex 3C form, valid 12 months · <button type="button" class="lnk" id="todocs">steps</button></small></div>
    <div><span>Tariff line${multi?"s":""}</span><b>${fh8(l.h8)}</b><small>${multi?`1 of ${L.length} with different rates · <button type="button" class="lnk" id="gochoose">choose yours</button>`:L.length>1?`${L.length} lines, same treatment`:esc(p.sch)}</small></div>
   </div>
-  ${notes.length?`<div class="notes">${notes.map(n=>`<div class="callout">${esc(n)}</div>`).join("")}</div>`:""}
+  ${notes.length?`<div class="notes">${notes.map(n=>`<div class="callout">${nw(esc(n))}</div>`).join("")}</div>`:""}
   <div class="more">
    ${sec("save","Duty saving on a shipment","",`<p class="meta">Customs duty only, on the assessable (CIF) value. Leaves out VAT/IGST, cesses, surcharges and any anti-dumping or safeguard duty. Rates are filled in from the line above: edit them to test today's applied rate.</p>
     <div class="calc">
@@ -1425,8 +1429,8 @@ function oResult(e,imp){
    <p class="lab">Result: ${FLAG[exp]} ${exp} → ${FLAG[imp]} ${imp}</p>
    <p class="ov">${head}</p>
    <p class="ovs">${sub}</p>
-   <ul class="orl">${R.map(r=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span>${esc(r.t)}</li>`).join("")}</ul>
-   ${otherWays?e.ways.map((w,i)=>`<p class="oway">Option ${i+1} of ${e.ways.length}</p><ul class="orl">${w.parts.map(([,r])=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span>${esc(r.t)}</li>`).join("")}</ul>`).join(""):""}
+   <ul class="orl">${R.map(r=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span><span>${esc(r.t)}</span></li>`).join("")}</ul>
+   ${otherWays?e.ways.map((w,i)=>`<p class="oway">Option ${i+1} of ${e.ways.length}</p><ul class="orl">${w.parts.map(([,r])=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span><span>${esc(r.t)}</span></li>`).join("")}</ul>`).join(""):""}
    ${e.v==="ok"&&e.win&&e.ways.length>1?`<p class="meta">This product has ${e.ways.length} ways to qualify; this one is met.</p>`:""}
    ${e.v==="ok"?`<p class="meta">Keep the cost sheet, bill of materials and supplier declarations for five years: the issuing authority can ask for them.</p>`:""}
    <p class="src">A self-check, not a ruling: the issuing authority decides.</p>
@@ -1536,7 +1540,7 @@ $("#copydocs").onclick=()=>copy(["IO","OI"].map(k=>DOCS[k].t+"\n"+DOCS[k].s.map(
 function n20Summary(){
  const L=ITEMS.flatMap(it=>it.in).filter(l=>l.k!=="EXC"),N=L.filter(notified),x=N.filter(l=>l.n20.k==="x").length,r=N.filter(l=>l.n20.k==="r").length,a=L.filter(l=>l.n20&&l.n20.k==="a").length,m=L.filter(l=>l.n20&&l.n20.k==="m").length;
  const ag=N.filter(l=>l.aidcTop||l.nt===l.p1).length,df=N.filter(l=>!l.aidcTop&&l.nt!==l.p1).length;
- return `Of the sample's ${L.length} Indian lines with a CEPA cut, ${x+r} are in Notification 20/2026-Customs (${r} under codes India has since renumbered) and ${ag} of those match the rate worked out from the agreement exactly. ${df?`${df} differ${df===1?"s":""}, and the tool shows the notified rate. `:""}${a?`${a} renumbered line${a===1?" has":"s have"} new codes at different rates and stay projected. `:""}${m?`The ${m} lines still in their agreed no-cut years are not listed, as expected. `:""}The ${ITEMS.flatMap(it=>it.in).filter(l=>l.k==="EXC").length} excluded lines are, as expected, not in it.`;
+ return `Of the sample's ${L.length} Indian lines with a CEPA cut, ${x+r} are in Notification 20/2026-Customs (${r} under codes India has since renumbered) and ${ag} of those match the rate worked out from the agreement exactly. ${df?`${df} differ${df===1?"s":""}, and the tool shows the notified rate. `:""}${a?`${a} renumbered line${a===1?" has":"s have"} new codes at different rates and stay projected. `:""}As expected, ${m?`the ${m} lines still in their agreed no-cut years and `:""}the ${ITEMS.flatMap(it=>it.in).filter(l=>l.k==="EXC").length} excluded lines are not listed.`;
 }
 function renderData(){
  const cnt={v:0,i:0,s:0,p:0};
@@ -1547,14 +1551,14 @@ function renderData(){
  const mixHtml=(t,n)=>mix(t).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/n*100}%"></i><span>${v}</span></div>`).join("");
  const phased=ITEMS.reduce((n,it)=>n+[...it.in,...it.om].filter(l=>l.ns==="i").length,0);
  $("#data").innerHTML=`
- <h2>${ITEMS.length} traded products, ${NL_IN+NL_OM} national tariff lines, checked against the official schedules</h2>
+ <h2>${ITEMS.length} traded products, ${(NL_IN+NL_OM).toLocaleString("en-GB")} national tariff lines, checked against the official schedules</h2>
  <p class="meta" style="max-width:74ch">Every base rate, modality and product-specific rule in the tool comes from the CEPA annexes published by India's Department of Commerce: Annex 2A (India), Annex 2B (Oman) and Annex 3B. India's rates for this year are checked against Notification 20/2026-Customs. Still open: Oman's implementing schedule, and India's rates from 1 June 2027, which later notifications set.</p>
  <p class="meta" style="max-width:74ch">${n20Summary()}</p>
  <div class="kpis">
-  <div class="kpi"><b>${usd(TRADE.exp[0]+TRADE.imp[0])}</b><span>India–Oman trade, FY ${FY} (DGCI&amp;S)</span></div>
+  <div class="kpi"><b>${usd(TRADE.exp[0]+TRADE.imp[0])}</b><span>India–Oman trade, FY <span style="white-space:nowrap">${FY}</span> (DGCI&amp;S)</span></div>
   <div class="kpi"><b>${COVER.bp.toFixed(1)}%</b><span>of that trade is in the sample's ${ITEMS.length} HS lines (DGCI&amp;S)</span></div>
   <div class="kpi"><b>${ICAI.rows.filter(r=>byH[r[1].slice(0,6)]).length} of ${ICAI.rows.length}</b><span>lines on ICAI's top-100 export list covered</span></div>
-  <div class="kpi"><b>${cnt.v}</b><span>fields verified against the CEPA text and India's notification</span></div>
+  <div class="kpi"><b>${cnt.v.toLocaleString("en-GB")}</b><span>fields verified against the CEPA text and India's notification</span></div>
   <div class="kpi"><b>${phased}</b><span>phased lines with a projected current-year rate</span></div>
  </div>
  <div class="stackbar" role="img" aria-label="Field verification status">${Object.keys(cnt).filter(k=>cnt[k]).map(k=>`<span style="width:${cnt[k]/tot*100}%;background:${col[k]}" title="${ST[k].l}: ${cnt[k]}"></span>`).join("")}</div>
@@ -1597,7 +1601,7 @@ function renderData(){
   <li>Base rates are MFN rates as on 1 April 2022, the schedules' reference date. Today's applied rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).</li>
   <li>National lines are HS 2022 lines as printed in the annexes. Later tariff transposition can renumber them (Art. 2.5).</li>
   <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.) gives them legal effect and has not been cross-checked.</li>
-  <li>The sample has ${ITEMS.length} HS six-digit products and ${NL_IN+NL_OM} national lines (${NL_IN} in India's schedule, ${NL_OM} in Oman's). ${Object.keys(ICAI_BY).length} of the products hold all ${ICAI.rows.length} lines on the ICAI Muscat Chapter's list of India's top 100 exports to Oman (eight-digit, FY ${FY}, ${usd(ICAI.rows.reduce((a,r)=>a+r[4],0))}). The rest were chosen from DGCI&amp;S data for two-way trade. Together they carry ${COVER.ep.toFixed(1)}% of India's recorded exports to Oman (${usd(COVER.e)} of ${usd(TRADE.exp[0])}) and ${COVER.ip.toFixed(1)}% of its imports from Oman (${usd(COVER.i)} of ${usd(TRADE.imp[0])}). ${TRADE.top100} of them are among the 100 largest six-digit lines by two-way value. A few smaller lines are kept because each shows a particular treatment or drives a worked example: aluminium profiles in the origin check, dates with India's quota, marble with a minimum import price.</li>
+  <li>The sample has ${ITEMS.length} HS six-digit products and ${(NL_IN+NL_OM).toLocaleString("en-GB")} national lines (${NL_IN} in India's schedule, ${NL_OM} in Oman's). ${Object.keys(ICAI_BY).length} of the products hold all ${ICAI.rows.length} lines on the ICAI Muscat Chapter's list of India's top 100 exports to Oman (eight-digit, FY ${FY}, ${usd(ICAI.rows.reduce((a,r)=>a+r[4],0))}). The rest were chosen from DGCI&amp;S data for two-way trade. Together they carry ${COVER.ep.toFixed(1)}% of India's recorded exports to Oman (${usd(COVER.e)} of ${usd(TRADE.exp[0])}) and ${COVER.ip.toFixed(1)}% of its imports from Oman (${usd(COVER.i)} of ${usd(TRADE.imp[0])}). ${TRADE.top100} of them are among the 100 largest six-digit lines by two-way value. A few smaller lines are kept because each shows a particular treatment or drives a worked example: aluminium profiles in the origin check, dates with India's quota, marble with a minimum import price.</li>
   <li>Duty saving covers customs duty only. VAT, IGST, cesses, surcharges and trade-remedy duties are left out.</li>
   <li>AI classification is a suggestion. Final classification is the declarant's responsibility.</li>
   <li>Built only from public sources. No confidential client or employer data was used.</li>

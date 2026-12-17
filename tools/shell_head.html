@@ -107,6 +107,9 @@ body.home .search{width:100%;justify-content:center;gap:12px}
 body.home .qbox{flex:1 1 100%}
 body.home .search .btn{min-width:9.5em}
 body.home .chips{justify-content:center;flex-wrap:wrap;white-space:normal;overflow:visible}
+/* short screens (a laptop, or the page inside a viewer's frame): the whole home page, scene and footer included, on one screen */
+@media(max-height:780px) and (min-width:601px){body.home header{padding-top:16px}body.home h1{font-size:clamp(36px,5vw,52px)}body.home .sub{margin-top:6px}body.home .tagf{margin-top:6px}body.home .ask{margin-top:14px}body.home .qbox{flex:1 1 auto}body.home .chips{margin-top:8px}body.home nav a{padding-block:4px}}
+@media(max-height:880px) and (max-width:600px){body.home header{padding-top:24px}}
 body:not(.home) header.band{padding-block:14px}
 body:not(.home) header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:center}
 body:not(.home) h1{font-size:clamp(19px,6.4vw,26px);white-space:nowrap}
