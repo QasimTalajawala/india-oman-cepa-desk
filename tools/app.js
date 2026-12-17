@@ -541,8 +541,10 @@ function renderDetail(){
   l.n20?["Notification 20/2026-Customs",l.n20.k==="m"?"Not listed: no cut this year":l.n20.k==="a"?"Renumbered":`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}`,l.n20.k==="m"?`No cut until CEPA year ${l.mor+1} ${badge("v")}`:l.n20.k==="a"?"Check the current tariff code":`${badge("v")} · cite on the Bill of Entry · ${srcl(["n20"])}`]:null
  ].filter(Boolean);
  $("#detail").innerHTML=`<article class="prod">
+  <div class="phead"><div>
   <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · ${FLAG[p.exp]} ${p.exp} → ${FLAG[p.imp]} ${p.imp}${ICAI_BY[it.h]?` · <span class="icai" title="Rank on the ICAI Muscat Chapter's list of India's top 100 exports to Oman, FY ${FY}">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
   <h2 class="title">${esc(it.d)}</h2>
+  </div><div class="pact"><button class="btn" type="button" id="pdftop">Export to PDF</button><span class="meta" id="pdftopmsg"></span></div></div>
   ${mism?`<p class="hint">Most trade in this product runs ${FLAG[p.imp]} ${p.imp} → ${FLAG[p.exp]} ${p.exp}. <button type="button" class="lnk" id="swdir">Switch direction</button></p>`:""}
   <div class="answer${chart?"":" solo"}">
    <div>
@@ -554,7 +556,7 @@ function renderDetail(){
    ${chart?`<div class="chart">${chart}</div>`:""}
   </div>
   <div class="facts">
-   <div><span>Rule of origin</span><b>${esc(psrCode(r)==="WO"?"Wholly obtained":psrCode(r))}</b><small>${badge("v")} · Annex 3B</small></div>
+   <div><span>Rule of origin</span><b>${esc(psrCode(r)==="WO"?"Wholly obtained":psrCode(r))}</b><small class="plain">${esc(ruleShort(r,p.exp))}</small><small>${badge("v")} · Annex 3B</small></div>
    <div><span>Proof of origin</span><b>Certificate of origin</b><small>Annex 3C form, valid 12 months · <button type="button" class="lnk" id="todocs">steps</button></small></div>
    <div><span>Tariff line${multi?"s":""}</span><b>${fh8(l.h8)}</b><small>${multi?`1 of ${L.length} with different rates · <button type="button" class="lnk" id="gochoose">choose yours</button>`:L.length>1?`${L.length} lines, same treatment`:esc(p.sch)}</small></div>
   </div>
@@ -578,13 +580,13 @@ function renderDetail(){
      </div>
      <dl class="cond">${C.map(([a,d,x])=>`<div><dt>${a}</dt><dd>${esc(d)} <em>${x}</em></dd></div>`).join("")}</dl>
     </div>`)}
-   ${sec("line","Tariff line, rates and sources",`${fh8(l.h8)} · ${esc(shortMod(l))}`,`<dl class="figs figs2">${figs.map(([a,v,x])=>`<div><dt>${a}</dt><dd>${v}</dd>${x?`<small>${x}</small>`:""}</div>`).join("")}</dl>
+   ${sec("line","Tariff line, rates and sources",`${fh8(l.h8)} · ${esc(shortMod(l))}`,`<dl class="figs figs2">${figs.map(([a,v,x])=>`<div${a==="National line"||a.startsWith("Notification")?' class="wide"':""}><dt>${a}</dt><dd>${v}</dd>${x?`<small>${x}</small>`:""}</div>`).join("")}</dl>
     ${l.ns==="i"?`<p class="meta" style="max-width:72ch">The binding year-by-year rates are set in ${esc(p.yr)}, which is not loaded yet. The chart assumes ${l.mor?`no cut in the first ${l.mor} years, then `:""}equal annual cuts from 1 June 2026: confirm the current rate before relying on it.</p>`:""}
     <p class="src">Where the applied MFN duty is lower than the CEPA rate, the importer may claim the lower rate (Art. 2.4.3); today's applied rate may differ from the 2022 base. ${srcl(["ch2"])}</p>
     ${L.length>1?`<div class="chooser" id="chooser">${nlTable(it,p)}</div>`:""}`)}
    ${sec("trade","Trade in this product",esc(tsum),`<p style="margin:0">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""}</p><p class="src">${srcl(["ts"])}</p>
     ${ICAI_BY[it.h]?`<p style="margin:16px 0 6px"><b>On ICAI's list of India's top 100 exports to Oman</b></p><div class="scroll"><table><thead><tr><th>Rank</th><th>Eight-digit line</th><th>Commodity (as listed)</th><th>FY 2024–25, US$ m</th><th>FY ${FY}, US$ m</th></tr></thead><tbody>${ICAI_BY[it.h].map(r=>`<tr><td>#${r[0]}</td><td class="hs">${fh8(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].toFixed(2)}</td><td>${r[4].toFixed(2)}</td></tr>`).join("")}</tbody></table></div><p class="src">${srcl(["icai"])}</p>`:""}`)}
-   ${sec("brief","Export to PDF","Report for a client or a file",`<p class="meta" style="max-width:68ch">One report of this product: the duty now and year by year, the rule of origin, your origin-check answers and result, and the documents to prepare. Or copy a short version as text${aiReady?", or let Claude draft a client note from this line's data only":""}.</p>
+   ${sec("brief","Export and share","PDF, text or a client note",`<p class="meta" style="max-width:68ch">One report of this product: the duty now and year by year, the rule of origin, your origin-check answers and result, and the documents to prepare. Or copy a short version as text${aiReady?", or let Claude draft a client note from this line's data only":""}.</p>
     <div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="pdfbtn">Export to PDF</button><button class="btn" type="button" id="copybrief">Copy as text</button>${aiReady?`<button class="btn" type="button" id="ainote">Draft client note with AI</button>`:""}<span class="meta" id="briefmsg"></span></div>
     <div id="noteout"></div>`)}
   </div>
@@ -602,6 +604,7 @@ function renderDetail(){
  $("#todocs").onclick=()=>{location.hash="documents"};
  $("#copybrief").onclick=()=>copy(brief(it),"#briefmsg");
  $("#pdfbtn").onclick=()=>exportPDF(it,"#briefmsg");
+ $("#pdftop").onclick=()=>exportPDF(it,"#pdftopmsg");
  if(aiReady)$("#ainote").onclick=()=>aiNote(it);
 }
 function calc(){
@@ -771,6 +774,24 @@ const pcDown=v=>(Math.floor(v*10+1e-9)/10).toLocaleString()+"%",pcUp=v=>(Math.ce
 const amt=x=>{const v=+x;return isFinite(v)&&v>0?v:0};
 const hs6=m=>String(m.h||"").replace(/\D/g,"").slice(0,6);
 const TEX=h=>+h.slice(0,2)>=50&&+h.slice(0,2)<=63;
+// the rule in a few words, for the facts row: "Imports change 6-digit code + 40% value added locally"
+function ruleShort(p,exp){
+ if(!p)return "";
+ if(p.wo)return `Must be grown, raised, caught or mined in ${exp}`;
+ if(p.mp)return "The steel must be melted and first poured in India or Oman";
+ if(p.gdb)return "Only certified good delivery gold bars";
+ const c={CTSH:"imports change 6-digit code",CTH:"imports change 4-digit heading",CC:"imports change chapter"};
+ if(p.jew){const v=p.jew.o.map(x=>x[1]);return `Imports change 6-digit code + ${Math.min(...v)}–${Math.max(...v)}% value added, by type`}
+ const one=a=>[a.ctc?c[a.ctc]+(a.ex?` (none from chapter ${a.ex.join(" or ")})`:""):null,a.va!=null?`${a.va}% value added locally`:null].filter(Boolean).join(" + ");
+ const t=p.alts.map(one).join(", or ");
+ return t[0].toUpperCase()+t.slice(1);
+}
+// each way to qualify as its own sentence, for rules with options
+function ruleAlts(p,exp){
+ if(p.wo||p.mp||p.gdb||p.jew||p.alts.length<2)return [ruleSimple(p,exp)];
+ const alt=a=>[a.va!=null?`at least ${a.va}% of its price must be value added in ${exp}`:null,a.ctc?`every imported material must have a different ${LV[a.ctc].w} from the finished product${a.ex?`, and none may come from chapter ${a.ex.join(" or ")}`:""}`:null].filter(Boolean).join(", and ");
+ return p.alts.map(a=>{const t=alt(a);return t[0].toUpperCase()+t.slice(1)+"."});
+}
 function ruleSimple(p,exp){
  if(p.wo)return `It must be wholly obtained in ${exp}: grown, born and raised, caught, fished, mined or extracted there. Imported content of up to 10% of the price is tolerated.`;
  if(p.mp)return "The steel must have been melted and first poured into shape in India or Oman.";
@@ -934,9 +955,8 @@ function renderOrigin(){
  <div class="ohead">
   <p class="kick"><span class="hs">HS ${fhs(it.h)}</span> · ${FLAG[exp]} ${exp} → ${FLAG[imp]} ${imp}${ICAI_BY[it.h]?` · <span class="icai">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
   <h3 class="otitle">${esc(it.d)}</h3>
-  <p class="meta" style="margin:6px 0 0">To check another product, search for it at the top. The direction switch sets the exporting country.</p>
  </div>
- <div class="orule"><p class="lab">The rule for this product</p><p class="ort">${esc(ruleSimple(p,exp))}</p></div>
+ <div class="orule"><p class="lab">The rule for this product${ruleAlts(p,exp).length>1?": either way qualifies":""}</p>${(A=>A.length>1?`<ol class="ort2">${A.map((t,i)=>`<li><b>Option ${i+1}</b>${esc(t)}</li>`).join("")}</ol>`:`<p class="ort">${esc(A[0])}</p>`)(ruleAlts(p,exp))}</div>
  <div class="ogrid">
   <div class="oqs">
    <div class="oprog"><span id="oprog">${progO(e)}</span><button class="lnk" id="oex" type="button">${it.h==="760429"?"Reset the example":"Reset"}</button></div>
@@ -1090,7 +1110,8 @@ function renderProducts(){
  const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
  const ir=i=>ICAI_BY[i.h]?ICAI_BY[i.h][0][0]:999;
  const L=ITEMS.filter(i=>(fl==="all"||(fl==="ICAI"?!!ICAI_BY[i.h]:(i.f===fl||i.f==="B")))&&(!hits||hits.has(i.h))).sort((a,b)=>fl==="ICAI"?ir(a)-ir(b):tv(b)-tv(a));
- const num=v=>v?(v>=10?v.toFixed(1):v.toFixed(2)):"–";
+ const num=v=>v?v.toLocaleString("en-GB",{minimumFractionDigits:v>=10?1:2,maximumFractionDigits:v>=10?1:2}):"–";
+ const brief=L=>{const g=groups(L);if(g.length===1)return g[0][0];const top=g.slice().sort((a,b)=>b[1]-a[1])[0],n=L.length-top[1];return `${top[0]} (+${n} line${n===1?"":"s"} at other rates)`};
  $("#prods").innerHTML=`<h2>The ${ITEMS.length} products in the sample</h2>
  <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">${fl==="ICAI"?`The ${Object.keys(ICAI_BY).length} six-digit products holding all 100 lines on ICAI's list of India's top 100 exports to Oman, in the list's order.`:`Ranked by two-way trade in FY ${FY} (DGCI&amp;S).`} Select an HS code to open its lookup.</p>
  <div class="filters" style="margin-top:18px">
@@ -1098,8 +1119,8 @@ function renderProducts(){
   <input id="pfind" type="search" placeholder="Filter by HS or word" value="${esc(fs)}" aria-label="Filter products">
   <span class="meta" style="align-self:center">${L.length} shown</span>
  </div>
- <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>ICAI top 100</th><th>FY ${FY}, US$ m: India → Oman · Oman → India</th><th>${FLAG.Oman} Oman: base → CEPA</th><th>${FLAG.India} India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
- ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td>${esc(i.d)}</td><td>${icaiRanks(i.h)}</td><td>${num(t[0])} · ${num(t[2])}</td><td>${esc(sumTxt(i.om))}</td><td>${esc(sumTxt(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
+ <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>ICAI top 100</th><th>India → Oman, FY ${FY}, US$ m</th><th>Oman → India, FY ${FY}, US$ m</th><th>${FLAG.Oman} Oman: base → CEPA</th><th>${FLAG.India} India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
+ ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td>${esc(i.d)}</td><td>${icaiRanks(i.h)}</td><td>${num(t[0])}</td><td>${num(t[2])}</td><td>${esc(brief(i.om))}</td><td>${esc(brief(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
  </tbody></table></div>
  <p class="src">Sources: ${srcl(["ts","icai","a2a","a2b","a3b"])}</p>`;
  $("#pflow").onchange=renderProducts;

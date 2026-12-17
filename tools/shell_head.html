@@ -162,7 +162,7 @@ body.home .foot{margin:0;border:0;background:var(--sea2);padding-block:4px 10px}
 .trade{margin:12px 0 0;font-size:14px;color:var(--mute);max-width:80ch}
 .trade a{color:var(--mute)}
 .prod{max-width:none}
-.answer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);margin-top:clamp(24px,3vw,36px);align-items:end}
+.answer{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);margin-top:clamp(24px,3vw,36px);align-items:center}
 .chart .path{margin-top:0;height:170px}
 .nowl{margin:8px 0 0;font-size:15px;color:var(--mute)}
 .hint{margin:10px 0 0;font-size:14px;color:var(--mute)}
@@ -171,6 +171,13 @@ body.home .foot{margin:0;border:0;background:var(--sea2);padding-block:4px 10px}
 .facts>div>span{display:block;font-size:13px;color:var(--mute)}
 .facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(20px,2vw,24px);line-height:1.2;margin:4px 0 4px}
 .facts small{font-size:13px;color:var(--mute)}
+.facts .plain{display:block;font-size:14px;color:var(--ink);opacity:.85;margin:0 0 4px;max-width:34ch}
+.phead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 32px;flex-wrap:wrap}
+.pact{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:30ch;text-align:right;padding-top:4px}
+@media(max-width:700px){.pact{align-items:flex-start;text-align:left;padding-top:0}}
+table abbr.gl{text-decoration:none}
+#cleardocs{min-height:44px;margin-left:8px}
+.figs2 .wide{grid-column:1/-1}
 @media(max-width:700px){.facts{grid-template-columns:minmax(0,1fr)}.facts>div{padding:12px 0;border-bottom:1px solid var(--line)}}
 .more{margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--rule)}
 details.sec2{border-bottom:1px solid var(--line)}
@@ -216,7 +223,7 @@ details.sec2>summary:hover .st2{color:var(--acc)}
 .figs small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .badge{font-size:13px;font-weight:600;white-space:nowrap;font-family:var(--sans)}
 .b-v{color:var(--teal)}.b-s{color:var(--blue)}.b-h{color:var(--mute)}.b-p{color:var(--red)}
-.b-i{color:var(--amber);text-decoration:underline dotted;text-underline-offset:3px}
+.b-i{color:var(--amber)}
 .notes{margin:24px 0 0;display:grid;gap:8px}
 .callout{background:var(--ambg);border-radius:3px;padding:10px 14px;font-size:15px;margin:10px 0;color:var(--ink)}
 .calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;margin-top:16px}
@@ -274,8 +281,10 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
 .no{background:var(--redbg);color:var(--red)}
 .na{background:var(--panel);color:var(--mute)}
 .ohead{padding-bottom:16px;border-bottom:1px solid var(--line)}
-.orule{margin:22px 0 0;max-width:70ch}
-.ort{font-family:var(--serif);font-size:clamp(19px,2vw,23px);line-height:1.4;margin:4px 0 0}
+.orule{margin:16px 0 0;max-width:70ch}
+.ort{font-family:var(--serif);font-size:clamp(18px,1.7vw,20px);line-height:1.4;margin:4px 0 0}
+.ort2{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:8px;font-family:var(--serif);font-size:clamp(17px,1.6vw,19px);line-height:1.4}
+.ort2 b{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--mute)}
 .ogrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(24px,3vw,36px)}
 @media(max-width:860px){.ogrid{grid-template-columns:minmax(0,1fr)}}
 .oqn{padding:16px 0;border-top:1px solid var(--line)}
@@ -401,7 +410,8 @@ ol.srcs{padding-left:22px}
 ol.srcs li{margin:6px 0;font-size:15px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .filters select,.filters input{width:auto;flex:0 1 260px}
-#data>h2,#v-origin h2,#v-documents h2{max-width:28ch}
+#data>h2,#v-documents h2{max-width:28ch}
+#v-origin h2{max-width:46ch}
 #data h3{margin-top:clamp(32px,4vw,48px)!important;padding-top:14px;border-top:2px solid var(--rule)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -450,14 +460,14 @@ ol.srcs li{margin:6px 0;font-size:15px}
 
   <section id="v-origin" class="band" hidden><div class="wrap">
     <h2>Does your product qualify for the CEPA rate?</h2>
-    <p class="meta" style="max-width:66ch;font-size:16px;margin-top:10px">The lower duty applies only to goods that count as made in the exporting country under the agreement's rules of origin. Answer a few questions to check.</p>
+    <p class="meta" style="max-width:66ch;font-size:16px;margin-top:8px">Only goods that count as made in the exporting country get the CEPA rate. Answer a few questions to check.</p>
     <div class="card" id="ocard"></div>
   </div></section>
 
   <section id="v-documents" class="band" hidden><div class="wrap">
     <h2>Documents and steps to claim the CEPA rate</h2>
     <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Tick steps as you go: ticks stay in this browser. Each step cites the article it comes from. Steps marked Reported or Set by notification describe procedures set outside the agreement text.</p>
-    <div class="row" style="margin:16px 0 22px"><button class="btn" id="copydocs" type="button">Copy checklist</button><button class="btn" id="cleardocs" type="button">Clear ticks</button><span class="meta" id="copydocsmsg"></span></div>
+    <div class="row" style="margin:16px 0 22px"><button class="btn" id="copydocs" type="button">Copy checklist</button><button class="lnk" id="cleardocs" type="button">Clear ticks</button><span class="meta" id="copydocsmsg"></span></div>
     <div class="cols" id="docs"></div>
   </div></section>
 
