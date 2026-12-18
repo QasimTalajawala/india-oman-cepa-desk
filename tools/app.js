@@ -300,7 +300,7 @@ function notify(t,n){
  return t;
 }
 function treat(side,base,mod){
- const t={base,mod,b:num(base),btxt:"",k:"?",now:null,ns:"v",fin:null,yrs:0,red:0,mor:0,q:"",cond:""};
+ const t={side,base,mod,b:num(base),btxt:"",k:"?",now:null,ns:"v",fin:null,yrs:0,red:0,mor:0,q:"",cond:""};
  if(t.b==null){const m=String(base).match(/^(\d+(?:\.\d+)?)%/);if(m)t.b=+m[1];t.btxt=base}
  const b=t.b;let m;
  if(side==="om"){
@@ -488,7 +488,7 @@ function pathHtml(l,p){
  const last=P.length-1;
  return `<div class="path" role="img" aria-label="Duty by CEPA year: ${P.map(x=>(x.b?"base ":"year "+x.y+" ")+pct(x.v)).join(", ")}">${P.map((x,i)=>`<div class="${x.b?"b":x.now?"now":i===last?"end":"mid"}"><span>${pct(x.v)}</span><i style="height:${x.v/mx*80}%"></i></div>`).join("")}</div>
  <div class="yrs">${P.map(x=>`<span>${x.b?"Base":x.y}</span>`).join("")}</div>
- <p class="cap">${notified(l)?`Year 1 as notified (Notification 20/2026-Customs); later years projected: ${l.mor?`no cut until year ${l.mor+1}, then `:""}equal yearly cuts.`:l.mor&&CY<=l.mor?`No cut until year ${l.mor+1}, as the agreement sets; later years projected: equal yearly cuts.`:l.ns==="i"?`Projected: ${l.mor?`no cut for ${l.mor} years, then `:""}equal yearly cuts assumed.`:"Duty by CEPA year."} Year 1 starts 1 June 2026.</p>`;
+ <p class="cap">${notified(l)?`Year 1 as notified (Notification 20/2026-Customs); later years projected: ${l.mor?`no cut until year ${l.mor+1}, then `:""}equal yearly cuts.`:l.mor&&CY<=l.mor?`No cut until year ${l.mor+1}, as the agreement sets; later years projected: equal yearly cuts.`:l.ns==="i"?(l.side==="om"?`Projected: Oman hasn't published its year-by-year rates, so equal yearly cuts are assumed${l.mor?` after a ${l.mor}-year wait`:""}.`:`Projected: ${l.mor?`no cut for ${l.mor} years, then `:""}equal yearly cuts assumed.`):"Duty by CEPA year."} Year 1 starts 1 June 2026.</p>`;
 }
 function heroHtml(l){
  if(l.k==="PRO")return `<p class="hero">Prohibited</p>`;
@@ -609,7 +609,7 @@ function renderDetail(){
      <dl class="cond">${C.map(([a,d,x])=>`<div><dt>${a}</dt><dd>${esc(d)} <em>${x}</em></dd></div>`).join("")}</dl>
     </div>`)}
    ${sec("line","Tariff line, rates and sources",`${fh8(l.h8)} · ${esc(shortMod(l))}`,`<dl class="figs figs2">${figs.map(([a,v,x])=>`<div${a==="National line"||a.startsWith("Notification")?' class="wide"':""}><dt>${a}</dt><dd>${v}</dd>${x?`<small>${x}</small>`:""}</div>`).join("")}</dl>
-    ${l.ns==="i"?`<p class="meta" style="max-width:72ch">The binding year-by-year rates are set in ${esc(p.yr)}, which is not loaded yet. The chart assumes ${l.mor?`no cut in the first ${l.mor} years, then `:""}equal annual cuts from 1 June 2026: confirm the current rate before relying on it.</p>`:""}
+    ${l.ns==="i"&&l.side==="om"?`<p class="meta" style="max-width:72ch">Oman hasn't published its year-by-year rates for this line: the agreement gives only the start rate and the end year. The chart assumes equal annual cuts from 1 June 2026, so confirm the rate charged today with Oman's customs or an Omani importer before relying on it.</p>`:l.ns==="i"?`<p class="meta" style="max-width:72ch">The binding year-by-year rates are set in ${esc(p.yr)}, which is not loaded yet. The chart assumes ${l.mor?`no cut in the first ${l.mor} years, then `:""}equal annual cuts from 1 June 2026: confirm the current rate before relying on it.</p>`:""}
     <p class="src">Where the applied MFN duty is lower than the CEPA rate, the importer may claim the lower rate (Art. 2.4.3); today's applied rate may differ from the 2022 base. ${srcl(["ch2"])}</p>
     ${L.length>1?`<div class="chooser" id="chooser">${nlTable(it,p)}</div>`:""}`)}
    ${sec("trade","Trade in this product",esc(tsum),`<p style="margin:0">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""}</p><p class="src">${srcl(["ts"])}</p>
@@ -697,7 +697,7 @@ function reportHTML(it){
   ["Official modality",esc(l.mod)+(p.t==="om"&&STG[l.mod]?` (staging ${l.mod}: ${STG[l.mod].toLowerCase()})`:"")],
   ...notesFor(l,p).map(n=>["Note",esc(n)]),
   save?["Duty saving",esc(save)]:null].filter(Boolean);
- const path=P&&P.length>2?`<table class="rp-yr"><tr><th>CEPA year</th>${P.map(x=>`<td>${x.b?"Base":x.y}</td>`).join("")}</tr><tr><th>Rate</th>${P.map(x=>`<td${x.now?' class="now"':""}>${pct(x.v)}</td>`).join("")}</tr></table><p class="rp-s">${l.ns==="i"?"Projected: equal yearly cuts from 1 June 2026. ":""}Year 1 runs from 1 June 2026 to 31 May 2027.</p>`:"";
+ const path=P&&P.length>2?`<table class="rp-yr"><tr><th>CEPA year</th>${P.map(x=>`<td>${x.b?"Base":x.y}</td>`).join("")}</tr><tr><th>Rate</th>${P.map(x=>`<td${x.now?' class="now"':""}>${pct(x.v)}</td>`).join("")}</tr></table><p class="rp-s">${l.ns==="i"?(l.side==="om"?"Projected: Oman hasn't published its year-by-year rates, so equal yearly cuts from 1 June 2026 are assumed. ":"Projected: equal yearly cuts from 1 June 2026. "):""}Year 1 runs from 1 June 2026 to 31 May 2027.</p>`:"";
  const k=S.dir,docs=DOCS[k].s.map((x,i)=>`<li><b>${checks[k+i]?"☑":"☐"} ${esc(x[1])}</b> <span class="rp-s">(${esc(x[0])})</span><br>${esc(x[2])} ${badge(x[3])}</li>`).join("");
  const keys=[...new Set([p.src,"a3b","ch3","a3a","a3c",...DOCS[k].s.flatMap(x=>x[4]),"ts"])].filter(x=>SRC[x]);
  const now=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
@@ -1117,7 +1117,7 @@ function renderData(){
 
  <h3 style="margin-top:28px">Limits of this prototype</h3>
  <ul class="req">
-  <li>India's rates for CEPA year 1 come from Notification 20/2026-Customs of 31 May 2026 (G.S.R. 423(E)), the first tranche of concessions, read in full from the copies published by TaxGuru. Later years, and Oman's phased lines, are projected with equal yearly cuts until their notifications are loaded. Both annexes say the ten-year schedules were to be added before publication.</li>
+  <li>India's rates for CEPA year 1 come from Notification 20/2026-Customs of 31 May 2026 (G.S.R. 423(E)), the first tranche of concessions, read in full from the copies published by TaxGuru. India's later years are projected with equal yearly cuts until the next notifications are loaded. Oman's phased lines (${ITEMS.flatMap(it=>it.om).filter(l=>l.ns==="i").length} in the sample) are projected the same way: Oman hasn't published its year-by-year rates, and the agreement gives only the start rate and the end year. Both annexes say the ten-year schedules were to be added before publication.</li>
   <li>Base rates are MFN rates as on 1 April 2022, the schedules' reference date. Today's applied rate may be lower, and the importer may claim the lower rate (Art. 2.4.3).</li>
   <li>National lines are HS 2022 lines as printed in the annexes. Later tariff transposition can renumber them (Art. 2.5).</li>
   <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.) gives them legal effect and has not been cross-checked.</li>
