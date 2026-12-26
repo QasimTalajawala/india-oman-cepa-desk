@@ -71,6 +71,7 @@ body.home .tagf{justify-content:center}
 .dir button[aria-pressed=true] small{opacity:1}
 .search{display:flex;gap:8px;flex-wrap:wrap}
 .qbox{position:relative;flex:1 1 200px}
+.qbox input:placeholder-shown{text-overflow:ellipsis}
 .qbox input{width:100%;min-height:52px;border-radius:4px;border:1px solid var(--rule);padding:0 16px;background:var(--bg);font-size:17px}
 #sugg{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--bg);border:1px solid var(--rule);border-radius:4px;box-shadow:0 10px 28px light-dark(#14161a26,#0008);max-height:min(60vh,440px);overflow-y:auto;text-align:left}
 #sugg button{display:grid;grid-template-columns:18px 4.6em minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 14px;min-height:44px}
@@ -82,9 +83,10 @@ body.home .tagf{justify-content:center}
 .grp{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500;vertical-align:bottom}
 .pnm{display:flex;gap:8px;align-items:flex-start}.pnm>span:first-child{flex:none;display:inline-flex;margin-top:3px}
 .nw{white-space:nowrap}
+#sugg .sgm{margin:0;padding:12px 16px;font-size:15px;color:var(--mute)}
 #sugg .d{font-size:15px;line-height:1.35}
 #sugg .fl{display:block;font-size:13px;color:var(--mute)}
-#sugg .sgf{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:4px 18px;padding:8px 14px;background:var(--panel);border-top:1px solid var(--line)}
+#sugg .sgf{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:4px 18px;padding:8px 14px;background:var(--bg);border-top:1px solid var(--line)}
 #sugg .sgf button{display:inline;width:auto;min-height:36px;padding:0;border:0;background:none;color:var(--acc);font-weight:500;text-decoration:underline;text-underline-offset:2px}
 #sugg .sgf button:hover,#sugg .sgf button:focus-visible{background:none;text-decoration-thickness:2px}
 .btn{min-height:44px;border-radius:4px;border:1px solid var(--rule);background:var(--bg);padding:8px 16px;font-weight:600}
@@ -159,6 +161,11 @@ body.home .foot{margin:0;border:0;background:var(--sea2);padding-block:4px 10px}
 .src{font-size:13px;color:var(--mute)}
 .src a{color:var(--mute)}
 .empty{color:var(--mute);padding:18px 0}
+.miss{max-width:66ch;padding:14px 0}.miss p{margin:0 0 10px}.miss .also{border:0;padding:0}
+body.home .miss{margin-inline:auto;text-align:center}body.home .miss .also{justify-content:center}
+body:not(.home) .ask{align-items:start}
+.mnote{margin:0 0 18px}
+.oacts{display:inline-flex;gap:18px}
 
 .kick{margin:0 0 8px;color:var(--mute);font-size:14px}
 .kick .hs{color:var(--ink)}
@@ -225,7 +232,7 @@ details.sec2>summary:hover .st2{color:var(--acc)}
 .figs dt{font-size:13px;color:var(--mute)}
 .figs dd{margin:2px 0 0;font-family:var(--serif);font-size:26px;line-height:1.15}
 .figs dd.sm{font-family:var(--sans);font-size:15px;line-height:1.4}
-.figs small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.figs small{display:block;font-family:var(--sans);line-height:1.5;font-size:13px;color:var(--mute);margin-top:2px}
 .badge{font-size:13px;font-weight:600;white-space:nowrap;font-family:var(--sans)}
 .b-v{color:var(--teal)}.b-s{color:var(--blue)}.b-h{color:var(--mute)}.b-p{color:var(--red)}
 .b-i{color:var(--amber)}
@@ -438,8 +445,8 @@ ol.srcs li{margin:6px 0;font-size:15px}
     </div>
     <form class="search" id="sform" role="search">
       <div class="qbox">
-        <input id="q" type="search" autocomplete="off" placeholder="Product or HS code, e.g. basmati rice, 7604.29, 0804.10.10" aria-label="Product description or HS code" aria-controls="sugg" aria-autocomplete="list">
-        <div id="sugg" role="listbox" aria-label="Matching products" hidden></div>
+        <input id="q" type="search" autocomplete="off" placeholder="Product or HS code, e.g. basmati rice, 7604.29, 0804.10.10" aria-label="Product description or HS code" aria-controls="sugg">
+        <div id="sugg" role="group" aria-label="Matching products" hidden></div>
       </div>
       <button class="btn pri" type="submit">Search</button>
       <button class="btn" type="button" id="aibtn" hidden>Classify with AI</button>
@@ -471,7 +478,7 @@ ol.srcs li{margin:6px 0;font-size:15px}
 
   <section id="v-documents" class="band" hidden><div class="wrap">
     <h2>Documents and steps to claim the CEPA rate</h2>
-    <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Tick steps as you go: ticks stay in this browser. Each step cites the article it comes from. Steps marked Reported or Set by notification describe procedures set outside the agreement text.</p>
+    <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Tick steps as you go: ticks stay in this browser, and one checklist serves all products. Each step cites the article it comes from. Steps marked Reported or Set by notification describe procedures set outside the agreement text.</p>
     <div class="row" style="margin:16px 0 22px"><button class="btn" id="copydocs" type="button">Copy checklist</button><button class="lnk" id="cleardocs" type="button">Clear ticks</button><span class="meta" id="copydocsmsg"></span></div>
     <div class="cols" id="docs"></div>
   </div></section>
