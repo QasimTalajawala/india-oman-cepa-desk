@@ -48,7 +48,13 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
   ok(/In CEPA year 1 \(2026–27\) the CEPA rate applied only to a quota of 75,000/.test(n)&&/Check the notification for the current year/.test(n)&&!/This year the CEPA rate/.test(n),'year 2 quota wording: '+n.slice(0,220));
   const q=await page({at:'2027-05-31T09:00:00',h:'#hs-390110'});await q.click('#d-OI');await q.waitForTimeout(150);ok(/This year the CEPA rate applies/.test(await q.txt('.notes')),'last day of year 1')};
 
- const res=await Promise.allSettled([search(),excluded(),ai(),example(),later()]);for(const r of res)if(r.status==='rejected')fails.push('crash: '+r.reason.message.split('\n')[0]);
+ const n48=async()=>{const p=await page({h:'#hs-760429'}),N=/48\/2026-Customs \(N\.T\.\)/,all=async()=>{await p.evaluate(()=>{window.__c='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:t=>{window.__c=t;return Promise.resolve()}}});document.querySelector('details[data-k=brief]').open=true;document.querySelector('#copybrief').click()});await p.waitForTimeout(80);return p.evaluate(()=>[document.querySelector('#detail').textContent,window.__c])};
+  await p.click('#d-OI');await p.waitForTimeout(150);let [d,b]=await all();ok(N.test(d)&&/Annexure-B of Notification 48\/2026/.test(b),'imports into India cite Notification 48/2026');
+  await p.evaluate(()=>{location.hash='documents'});await p.waitForTimeout(150);const t=await p.evaluate(()=>document.querySelector('#docs').textContent);ok(/Rule 21\(1\) of Notification 48/.test(t)&&/period Indian law sets \(Rule 21\(3\)\)/.test(t),'documents cite the notified rules');
+  await p.evaluate(()=>{location.hash='hs-760429'});await p.waitForTimeout(150);await p.click('#d-IO');await p.waitForTimeout(150);[d,b]=await all();ok(/Rule of origin, Annex 3B: /.test(b)&&!N.test(d)&&!N.test(b),'exports to Oman should not cite the Indian notification');
+  ok(!/not (yet )?(been )?cross-checked/.test(await p.evaluate(()=>document.documentElement.innerHTML)),'old caveat still there')};
+
+ const res=await Promise.allSettled([search(),excluded(),ai(),example(),later(),n48()]);for(const r of res)if(r.status==='rejected')fails.push('crash: '+r.reason.message.split('\n')[0]);
  if(errs.length)fails.push('errors: '+errs.join('; '));
  console.log(fails.length?'FAIL\n'+fails.join('\n'):'OK review');await b.close();process.exit(fails.length?1:0);
 })();

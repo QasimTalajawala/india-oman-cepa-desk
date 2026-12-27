@@ -560,7 +560,7 @@ const SRC={
  a3b:{t:"Annex 3B: Product Specific Rules (official CEPA text)",u:F+"9.-Annex-3B-Product-Specific-Rules.pdf"},
  a3c:{t:"Annex 3C: Certificate of Origin template and notes (official CEPA text)",u:F+"10.-Annex-3C-Certificate-of-Origin-Template.pdf"},
  n20:{t:"Notification No. 20/2026-Customs: the first tranche of India's CEPA concessions, Tables I to III (dated 31 May 2026, G.S.R. 423(E), in force 1 June 2026; F. No. CBIC-190354/222/2023-TRU), read from the copies published by TaxGuru",u:"https://taxinformation.cbic.gov.in/"},
- n48:{t:"Notification No. 48/2026-Customs (N.T.), 29 May 2026: the origin rules as notified in India (not yet cross-checked against the agreement text)",u:"https://taxinformation.cbic.gov.in/"},
+ n48:{t:"Notification No. 48/2026-Customs (N.T.), 29 May 2026: the origin rules as notified in India. They match Chapter 3 and Annex 3B; each rule number is one higher than the article (Art. 3.5 is Rule 6)",u:"https://taxinformation.cbic.gov.in/"},
  car:{t:"CAROTAR 2020: Customs (Administration of Rules of Origin under Trade Agreements) Rules, Notification No. 81/2020-Customs (N.T.)",u:"https://taxinformation.cbic.gov.in/"},
  knn:{t:"KNN India: CEPA takes effect 1 June; Oman zero duty on 98.08% of lines (99.38% of India's exports); India liberalises 77.79% of lines (94.81% of imports from Oman)",u:"https://knnindia.co.in/news/newsdetails/global/indiaoman-cepa-takes-effect-june-1-nearly-all-exports-get-duty-free-access"},
  adda:{t:"Adda247: India notifies TRQ allocation procedure under India–Oman CEPA (DGFT, July 2026)",u:"https://currentaffairs.adda247.com/india-notifies-trq-allocation-procedure-under-india-oman-cepa/"},
@@ -920,6 +920,8 @@ const fhs=h=>h.slice(0,4)+"."+h.slice(4,6);
 const fh8=h=>h.slice(0,4)+"."+h.slice(4,6)+"."+h.slice(6,8);
 const pct=v=>v==null?"—":(Math.round(v*100)/100)+"%";
 const badge=s=>`<span class="badge b-${s}" title="${esc(ST[s].d)}">${esc(ST[s].l)}</span>`;
+// imports into India follow the notified rules, whose product table is Annexure-B
+const psrSrc=imp=>"Annex 3B"+(imp==="India"?" (Annexure-B of Notification 48/2026-Customs (N.T.))":"");
 const srcl=ids=>(ids||[]).map(id=>SRC[id]?`<a href="${esc(SRC[id].u)}" target="_blank" rel="noopener">${esc(SRC[id].t.split(":")[0])}</a>`:"").join(" · ");
 const store={get(k,d){try{const v=localStorage.getItem("cepa."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("cepa."+k,JSON.stringify(v))}catch(e){}}};
 /* ---------- product-group icons: one line drawing per group of HS chapters, in the style of the home scene ---------- */
@@ -1189,7 +1191,7 @@ function renderDetail(){
      <div>
       <p class="psr">${esc(psrCode(r))}</p>
       <p style="margin:0 0 10px">${esc(psrPlain(r))}</p>
-      <p class="src">Annex 3B, ${esc(r.ref)}${r.note?`: ${esc(r.note)}`:""} · ${badge("v")} · ${srcl(["a3b","ch3"])}. The rules are due for review within two years of entry into force (Annex 3B, Rule 2).</p>
+      <p class="src">Annex 3B, ${esc(r.ref)}${r.note?`: ${esc(r.note)}`:""} · ${badge("v")} · ${srcl(["a3b","ch3",p.imp==="India"?"n48":""].filter(Boolean))}. The rules are due for review within two years of entry into force (Annex 3B, Rule 2).</p>
       <div class="row" style="margin-top:14px"><button class="btn" type="button" id="toorigin">Run origin check for ${fhs(it.h)}</button></div>
      </div>
      <dl class="cond">${C.map(([a,d,x])=>`<div><dt>${a}</dt><dd>${esc(d)} <em>${x}</em></dd></div>`).join("")}</dl>
@@ -1236,7 +1238,7 @@ function lineData(it){
  return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:treatText(l),cepa_rate_now:mfnOnly(l)?`no CEPA rate: the MFN duty applies (${baseTxt(l)} on 1 April 2022; check today's rate)`:l.now==null?"set by notification":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal annual cuts; confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",notes:notesFor(l,p),notification:notified(l)?`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}${l.n20.a?`: ${l.n20.b}% basic customs duty plus ${l.n20.a}% AIDC`:""}${l.n20.t==="III"?`, tariff-rate quota ${l.n20.q}`:""}`:"",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:l.now===0?"":"Art. 2.4.3: importer may claim the applied MFN rate where it is lower",certificate:"Certificate of origin per Annex 3C, valid 12 months from issue, for one import declaration; issued before shipment or within 5 working days after",claim_route:S.dir==="OI"?"Bill of Entry citing Notification 20/2026-Customs and its serial number; CAROTAR 2020 declaration; certificate of origin from Oman's issuing authority; DGFT TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (reported: DGFT eCoO platform); Omani importer submits it with the import declaration"}};
 }
 function brief(it){
- const {data:d}=lineData(it);
+ const {p,data:d}=lineData(it);
  return [`India–Oman CEPA: HS ${d.hs6}, ${d.description}`,
  `Direction: ${d.direction} (${d.schedule})`,
  `National line: ${d.national_line}, ${d.national_description}`,
@@ -1246,10 +1248,10 @@ function brief(it){
  ...d.notes.map(n=>"Note: "+n),
  d.notification?`Notification 20/2026-Customs: ${d.notification} (cite on the Bill of Entry)`:null,
  d.lower_mfn_rule?`Lower MFN: ${d.lower_mfn_rule}`:null,
- `Rule of origin (Annex 3B): ${d.psr}. ${d.psr_meaning}`,
+ `Rule of origin, ${psrSrc(p.imp)}: ${d.psr}. ${d.psr_meaning}`,
  `Certificate: ${d.certificate}`,
  `Claim: ${d.claim_route}`,
- `Sources: CEPA Annex 2A/2B, Chapter 3, Annex 3B (Department of Commerce).`,
+ `Sources: CEPA Annex 2A/2B, Chapter 3, Annex 3B (Department of Commerce)${p.imp==="India"?"; Notifications 20/2026-Customs and 48/2026-Customs (N.T.)":""}.`,
  `Prototype output for demonstration only: not legal, tax or customs advice.`].filter(Boolean).join("\n");
 }
 /* ---------- export to PDF: a print layout of the whole analysis for one product ---------- */
@@ -1289,7 +1291,7 @@ function reportHTML(it){
  return `<header class="rp-h"><p class="rp-s">India–Oman CEPA Desk · product report · ${esc(now)}</p>
   <h1>${esc(it.d)}</h1><p>HS ${fhs(it.h)} · ${esc(exp)} → ${esc(imp)} (import duty in ${esc(imp)})${ICAI_BY[it.h]?` · ICAI top 100: ${esc(icaiRanks(it.h))}`:""}</p></header>
  <h2>1. Import duty in ${esc(imp)}</h2><table class="rp-t">${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table>${path}
- <h2>2. Rule of origin</h2><p><b>${esc(psrCode(ps)==="WO"?"Wholly obtained (WO)":psrCode(ps))}</b> · Annex 3B, ${esc(ps.ref)} ${badge("v")}</p><p>${esc(ruleSimple(ps,exp))}</p><p class="rp-s">${esc(psrPlain(ps))}</p>
+ <h2>2. Rule of origin</h2><p><b>${esc(psrCode(ps)==="WO"?"Wholly obtained (WO)":psrCode(ps))}</b> · ${esc(psrSrc(imp))}, ${esc(ps.ref)} ${badge("v")}</p><p>${esc(ruleSimple(ps,exp))}</p><p class="rp-s">${esc(psrPlain(ps))}</p>
  <h2>3. Origin check</h2>${answered?`${ex?"<p><b>Worked example:</b> the answers and costs below are the tool's invented figures, not yours. Enter your own on the Origin check tab, then export again.</p>":""}<div class="rp-o">${r.res}</div><table class="rp-t">${qa.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table>
   ${mats.length?`<table class="rp-t rp-m"><tr><th>Imported material</th><th>HS code</th><th>Cost</th></tr>${mats.map(m=>`<tr><td>${esc((m.n||"").trim()||"—")}</td><td>${esc(hs6(m)||m.h||"—")}</td><td>${amt(m.v)?amt(m.v).toLocaleString():"—"}</td></tr>`).join("")}</table>`:""}`:`<p>Not answered yet. The Origin check tab tests the goods against this rule.</p>`}
  <h2>4. Documents and steps: ${esc(DOCS[k].t)}</h2><ol class="rp-d">${docs}</ol>
@@ -1639,16 +1641,16 @@ const DOCS={
   ["Exporter","Check the certificate against Annex 3C","In English. Box 8: six-digit HS code. Box 10: 'WO' or 'PSR'. Box 5: cumulation Yes or No. Box 7: invoice number and date, plus the third party's name, address and country if a third party invoices (Art. 3.15). All boxes except 2 and 4 are mandatory. No erasures or overwriting.","v",["a3c","ch3"]],
   ["Exporter","Ship directly to Oman","Ship direct, or through a third country only under customs control with no operations beyond unloading, reloading or keeping the goods in good condition. Keep the bill of lading or air waybill. A transit customs certificate may be requested (Art. 3.12).","v",["ch3"]],
   ["Exporter","Send the certificate to the buyer","The certificate is valid for 12 months from issue and for one import declaration, which may cover several products (Art. 3.13.2, 3.14.5). Customs may ask for the original if it was issued on paper.","v",["ch3"]],
-  ["Importer","Claim the CEPA rate in Oman","Submit the certificate with the import declaration. Without the original, customs may refuse the preference or take a guarantee. If the preference was not claimed at import, a refund can be sought within 1 year of importation (Art. 3.20).","v",["ch3"]],
+  ["Importer","Claim the CEPA rate in Oman","Submit the certificate with the import declaration. Without the original, customs may refuse the preference or take a guarantee. If the rate was not given at import, a refund can be sought within 1 year of importation or the period Omani law sets (Art. 3.20).","v",["ch3"]],
   ["Both","Keep records and answer verification","Keep the Annex 3A information and cost records for at least 5 years, and do not refuse an agreed verification visit. India's authority must answer Oman within 15 days (authenticity), 30 days (minimum information) or 90 days (origin), extendable by 60 (Art. 3.19, 3.22).","v",["ch3"]]]},
  OI:{t:"Oman → India: Omani exporter, Indian importer",s:[
   ["Importer","Find India's concession for the line","Find the 8-digit line and its serial number in Annex 2A: TEI, TEP, TR, TRI, TRQ or EXC. Some codes carry several lines with different rates, for example new and second-hand vehicles.","v",["a2a"]],
   ["Importer","Check this year's rate","The rates for CEPA year 1 (1 June 2026 to 31 May 2027) are in Notification 20/2026-Customs: Table I for most lines, Table II where AIDC also applies, Table III for tariff-rate quotas. The lookup shows each line's table and serial number. If today's applied MFN rate is lower, claim that instead (Art. 2.4.3).","v",["n20","ch2"]],
   ["Importer","Quota lines: secure the TRQ allocation","Dates (up to 2,000 tonnes), polyethylene, polypropylene, PET, aluminium and marble are among the lines with tariff-rate quotas (Notification 20/2026-Customs, Table III). DGFT allots the quota under the Handbook of Procedure 2023 and sends the authorisation electronically to Indian Customs (ICES); each import is debited against it.","v",["n20","a2a"]],
-  ["Exporter","Obtain the certificate of origin in Oman","From Oman's issuing authority (the competent authority is the Ministry of Commerce, Industry and Investment Promotion), before shipment or within 5 working days after, with the Annex 3A information.","v",["ch3","a3a"]],
-  ["Exporter","Ship directly to India","Ship direct, or through a third country only under customs control with no operations beyond unloading, reloading or keeping the goods in good condition (Art. 3.12).","v",["ch3"]],
-  ["Importer","File the Bill of Entry claiming the CEPA rate","Cite Notification 20/2026-Customs and the serial number shown in the lookup. The concession applies only if you prove Omani origin to the Deputy or Assistant Commissioner of Customs under CAROTAR 2020: make its origin declaration and hold the origin information before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1).","v",["n20","car","ch3"]],
-  ["Importer","Answer verification promptly","If customs suspects the claim it writes to the importer first. Reply within 10 working days. Customs may release the goods against a guarantee meanwhile. Duty paid in excess is refunded if the goods are found to qualify (Art. 3.22, 3.23, 3.26).","v",["ch3"]],
+  ["Exporter","Obtain the certificate of origin in Oman","From Oman's issuing authority (the competent authority is the Ministry of Commerce, Industry and Investment Promotion), before shipment or within 5 working days after, with the Annex 3A information (Art. 3.14.11, 3.17; Rules 15(11), 18).","v",["ch3","a3a","n48"]],
+  ["Exporter","Ship directly to India","Ship direct, or through a third country only under customs control with no operations beyond unloading, reloading or keeping the goods in good condition (Art. 3.12; Rule 13).","v",["ch3","n48"]],
+  ["Importer","File the Bill of Entry claiming the CEPA rate","Cite Notification 20/2026-Customs and the serial number shown in the lookup. The concession applies only if you prove Omani origin to the Deputy or Assistant Commissioner of Customs under CAROTAR 2020: make its origin declaration and hold the origin information before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1; Rule 21(1) of Notification 48/2026-Customs (N.T.)). If the rate was not given at import, a refund can be sought within 1 year of importation or the period Indian law sets (Rule 21(3)).","v",["n20","n48","car","ch3"]],
+  ["Importer","Answer verification promptly","If customs suspects the claim it writes to the importer first. Reply within 10 working days. Customs may release the goods against a guarantee meanwhile. Duty paid in excess is refunded if the goods are found to qualify (Art. 3.22, 3.23, 3.26; Rules 23, 24, 27).","v",["ch3","n48"]],
   ["Importer","Pay the other levies","The concession covers customs duty only. Internal taxes such as IGST, and anti-dumping, countervailing or safeguard duties, fall outside the agreement's definition of customs duty and still apply (Art. 2.2).","v",["ch2"]]]}
 };
 let checks=store.get("docs2",{});
@@ -1725,7 +1727,7 @@ function renderData(){
   <li>India's rates for CEPA year 1 come from Notification 20/2026-Customs of 31 May 2026 (G.S.R. 423(E)), the first tranche of concessions, read in full from the copies published by TaxGuru. India's later years are projected with equal yearly cuts until the next notifications are loaded. Oman's phased lines (${ITEMS.flatMap(it=>it.om).filter(l=>l.ns==="i").length} in the sample) are projected the same way: Oman hasn't published its year-by-year rates, and the agreement gives only the start rate and the end year. Both annexes say the ten-year schedules were to be added before publication.</li>
   <li>Base rates are MFN rates as on 1 April 2022, the schedules' reference date. Today's applied rate may be lower, and the importer may claim the lower rate (Art. 2.4.3). Excluded lines have no CEPA rate at all: for these the tool shows the 2022 MFN duty, dated as such, so check the current tariff.</li>
   <li>National lines are HS 2022 lines as printed in the annexes. Later tariff transposition can renumber them (Art. 2.5).</li>
-  <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.) gives them legal effect and has not been cross-checked.</li>
+  <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.), which gives them legal effect, was compared with Annex 3B and Chapter 3 and matches. Its rule numbers are one higher than the articles: Art. 3.5 is Rule 6.</li>
   <li>The sample has ${ITEMS.length} HS six-digit products and ${(NL_IN+NL_OM).toLocaleString("en-GB")} national lines (${NL_IN} in India's schedule, ${NL_OM} in Oman's). ${Object.keys(ICAI_BY).length} of the products hold all ${ICAI.rows.length} lines on the ICAI Muscat Chapter's list of India's top 100 exports to Oman (eight-digit, FY ${FY}, ${usd(ICAI.rows.reduce((a,r)=>a+r[4],0))}). The rest were chosen from DGCI&amp;S data for two-way trade. Together they carry ${COVER.ep.toFixed(1)}% of India's recorded exports to Oman (${usd(COVER.e)} of ${usd(TRADE.exp[0])}) and ${COVER.ip.toFixed(1)}% of its imports from Oman (${usd(COVER.i)} of ${usd(TRADE.imp[0])}). ${TRADE.top100} of them are among the 100 largest six-digit lines by two-way value. A few smaller lines are kept because each shows a particular treatment or drives a worked example: aluminium profiles in the origin check, dates with India's quota, marble with a minimum import price.</li>
   <li>Duty saving covers customs duty only. VAT, IGST, cesses, surcharges and trade-remedy duties are left out.</li>
   <li>AI classification is a suggestion. Final classification is the declarant's responsibility.</li>

@@ -36,7 +36,7 @@ Type a product or an HS code. The tool returns the import duty with and without 
 |---|---|---|
 | Base rates (MFN as on 1 Apr 2022) and modalities, India | CEPA Annex 2A (Department of Commerce) | Verified |
 | Base rates and staging categories, Oman | CEPA Annex 2B | Verified |
-| Product-specific rules of origin | CEPA Annex 3B | Verified |
+| Product-specific rules of origin | CEPA Annex 3B, and Annexure-B of India's Notification No. 48/2026-Customs (N.T.) | Verified |
 | Origin, certification and verification procedures | CEPA Chapter 3, Annexes 3A and 3C | Verified, with article references |
 | India's rates for CEPA year 1 (from 1 June 2026) | Notification No. 20/2026-Customs, Tables I to III, matched line by line | Verified |
 | Later years, and Oman's phased lines | Worked out from the official modality, assuming equal yearly cuts | Projected |
@@ -47,13 +47,13 @@ Type a product or an HS code. The tool returns the import duty with and without 
 
 - **Two independent readings:** each national line was extracted from the annex PDFs as a table, with pdfplumber. It was then compared with a second, independent reading of the same pages as plain text, by `tests/check_against_annex.py`. All 1,063 lines agree.
 - **Rules of origin:** the product-specific rules were read from Annex 3B and encoded in full, so codes outside the sample also show their rule. Every row was checked against the annex, and the origin logic against Chapter 3 (Art. 3.3 value addition, 3.5 de minimis, 3.6 minimal operations, 3.7 cumulation, 3.10 indirect materials).
+- **India's origin notification:** Notification No. 48/2026-Customs (N.T.) of 29 May 2026 gives the origin rules legal effect in India. Its product table (170 codes) was read separately by `tools/parse_n48.py` and matches the tool's rules with no differences (`tests/check_against_n48.py`). Its 35 rules and the certificate form were compared with the text of Chapter 3 and Annex 3C: the conditions, percentages and time limits are the same. Each rule number is one higher than the article, so Art. 3.5 is Rule 6.
 - **India's notification:** every Indian line in the sample was matched to Notification No. 20/2026-Customs by `tools/n20.py` and the build. Of 464 lines with a CEPA cut, 449 are listed under the same code and 10 under codes India has since renumbered; 458 of these 459 match the year-1 rate worked out from the agreement exactly, and one (prawn and shrimp feed) is notified lower, so the notified rate is shown. The 5 lines still in their agreed no-cut years and the 236 excluded lines are, as expected, not listed. Where the notification splits a rate into basic customs duty and AIDC, or sets a tariff-rate quota, the tool says so.
 - **Status labels:** every figure in the tool carries one: Verified, Projected (worked out from the official phase-down), Reported (named publication) or Set by notification.
 
 **Known limits**
 
 - **Current-year rates:** India's rates for CEPA year 1 come from Notification No. 20/2026-Customs, dated 31 May 2026 (G.S.R. 423(E), the first tranche of concessions), read in full from the copies published by TaxGuru. The concession applies only where the importer proves Omani origin under CAROTAR 2020. India's rates from 1 June 2027 and Oman's phased rates are projected with equal yearly cuts until their notifications are loaded.
-- **Origin notification:** India's Notification 48/2026-Customs (N.T.) gives the rules of origin legal effect and has not been cross-checked.
 - **Base rates:** these are the schedules' reference rates as on 1 April 2022. Today's applied MFN rate may be lower, and the importer may claim the lower rate (Art. 2.4.3). Excluded lines have no CEPA rate, so the tool shows their 2022 MFN duty with its date and points to the current tariff.
 - **PDF export:** uses the browser's Save as PDF. The claude.ai artifact viewer blocks printing, so there the button says so and points to the GitHub Pages copy; Copy as text works everywhere.
 - **Duty saving:** covers customs duty only. VAT, IGST, cesses, surcharges and trade-remedy duties are left out.
@@ -75,12 +75,14 @@ tools/tradestat.py          fetches India–Oman trade by HS six-digit line from
 tools/trade.py              turns that into data/trade.json for the sample
 tools/icai.py               converts ICAI's top-100 list (.xls) into data/icai_top100.json
 tools/n20.py                reads Notification 20/2026-Customs (India's first-year rates) into data/n20.json
+tools/parse_n48.py          reads the product rules of Notification 48/2026-Customs (N.T.) into data/psr_n48.json
 data/hs6.txt                the 157 HS codes in the sample
 data/sched.json             national lines for those codes, from the annexes
 data/trade.json             FY 2025–26 trade values and ranks
 data/icai_top100.json       ICAI's list of India's top 100 exports to Oman
 data/n20.json               Notification 20/2026-Customs: every tariff item with its rate, AIDC and quota
-tests/                      browser tests and the annex cross-check
+data/psr_n48.json           Notification 48/2026-Customs (N.T.), Annexure-B: product rules as notified in India
+tests/                      browser tests, the annex cross-check and the origin-notification cross-check
 ```
 
 ## Build
@@ -109,8 +111,9 @@ node tests/layout.test.js              # 4 widths × 2 themes × every view: ove
 node tests/see_why.test.js             # phone: "See why" reaches the result, also right after typing
 node tests/features.test.js            # this year's rate, labels, counters and resets, glossary, PDF report
 node tests/ai_mock.test.js             # AI classification and client note with a simulated model
-node tests/review.test.js              # codes outside the sample, excluded lines, stale or malformed AI, the worked example, later CEPA years
+node tests/review.test.js              # codes outside the sample, excluded lines, stale or malformed AI, the worked example, later CEPA years, the origin notification
 python3 -I tests/check_against_annex.py sources   # 1,063 national lines against the annex text
+python3 -I tests/check_against_n48.py             # product rules against India's origin notification (needs Node.js)
 ```
 
 ## Disclaimer
