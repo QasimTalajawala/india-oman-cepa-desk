@@ -3,7 +3,7 @@ const path=require('path');
 const URL='file://'+path.resolve(__dirname,'../index.html');
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1280,height:900}});
 const errs=[];pg.on('pageerror',e=>errs.push(e.message));
-const show=async lbl=>console.log(lbl,'::',(await pg.evaluate(()=>document.querySelector('#ores').innerText)).replace(/\s+/g,' ').replace(/ A self-check.*/,'').slice(0,330));
+const show=async lbl=>console.log(lbl,'::',(await pg.evaluate(()=>document.querySelector('#ores').innerText)).replace(/\s+/g,' ').replace(/ This is only a self-check.*/,'').slice(0,330));
 const pick=async h=>{await pg.evaluate(h=>{location.hash='hs-'+h},h);await pg.waitForTimeout(80);await pg.evaluate(()=>{location.hash='origin'});await pg.waitForTimeout(80)};
 const yes=async(q,v='y')=>{await pg.click(`[data-q=${q}][data-v=${v}]`);await pg.waitForTimeout(40)};
 const setRow=async(i,vals)=>{for(const [k,v] of Object.entries(vals)){const sel=`#mt tr[data-i="${i}"] [data-k="${k}"]`;await pg.fill(sel,String(v));await pg.dispatchEvent(sel,'change');await pg.waitForTimeout(30)}};

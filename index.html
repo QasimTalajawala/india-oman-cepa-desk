@@ -57,11 +57,8 @@ code{overflow-wrap:anywhere}
 header{position:relative;z-index:10;border-bottom:2px solid var(--rule)}
 .brand{color:inherit;text-decoration:none}
 .sub{font-family:var(--serif);font-style:italic;color:var(--ink);opacity:.82;max-width:34em;margin:12px 0 0;font-size:clamp(19px,2.1vw,23px);line-height:1.35}
-.tagf{margin:12px 0 0;font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;row-gap:2px}
-body.home .tagf{justify-content:center}
-.tagf b{font-weight:400;white-space:nowrap}
-.tagf span{margin:0 .6em;opacity:.6}
-@media(max-width:480px){.tagf span:nth-of-type(2){display:none}.tagf b:last-child{flex-basis:100%;text-align:center}}
+.tagf{margin:12px 0 0;font-size:13px;color:var(--mute);text-wrap:balance}
+body.home .tagf{text-align:center}
 .ask{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin-top:26px;align-items:stretch}
 .dir{display:flex;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
 .dir button{flex:1 1 0;min-height:52px;border:0;background:var(--bg);color:var(--ink);padding:6px 18px;font-weight:600;text-align:left;line-height:1.25;white-space:nowrap}
@@ -435,8 +432,8 @@ ol.srcs li{margin:6px 0;font-size:15px}
 <header class="band"><div class="wrap">
   <div>
     <a href="#" class="brand" id="brand"><h1><svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 21 C10 29 29 29 37 21 L39 18 C29 23 12 23 1 19Z" fill="currentColor"/><path d="M10 2 L33 16 C27 19 21 20 15 21 C13 14 12 8 10 2Z" fill="currentColor" opacity=".55"/><path d="M8 1 L35 17 M20 22 L19 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>India–Oman CEPA Desk</h1></a>
-    <p class="sub">Import duty, rules of origin and documents, in one search.</p>
-    <p class="tagf"><b>157 products</b><span aria-hidden="true">·</span><b>Official CEPA schedules</b><span aria-hidden="true">·</span><b>In force since 1 June 2026</b></p>
+    <p class="sub">Import duty, rules of origin and documents for India-Oman trade</p>
+    <p class="tagf">The tool covers 157 products and uses the official CEPA schedules in force since 1 June 2026.</p>
   </div>
   <div class="ask">
     <div class="dir" role="group" aria-label="Direction of trade">
@@ -445,7 +442,7 @@ ol.srcs li{margin:6px 0;font-size:15px}
     </div>
     <form class="search" id="sform" role="search">
       <div class="qbox">
-        <input id="q" type="search" autocomplete="off" placeholder="Product or HS code, e.g. basmati rice, 7604.29, 0804.10.10" aria-label="Product description or HS code" aria-controls="sugg">
+        <input id="q" type="search" autocomplete="off" placeholder="Product or HS code, e.g. 7604.29" aria-label="Product description or HS code" aria-controls="sugg">
         <div id="sugg" role="group" aria-label="Matching products" hidden></div>
       </div>
       <button class="btn pri" type="submit">Search</button>
@@ -471,14 +468,14 @@ ol.srcs li{margin:6px 0;font-size:15px}
   <section id="v-products" class="band" hidden><div class="wrap" id="prods"></div></section>
 
   <section id="v-origin" class="band" hidden><div class="wrap">
-    <h2>Does your product qualify for the CEPA rate?</h2>
-    <p class="meta" style="max-width:66ch;font-size:16px;margin-top:8px">Only goods that count as made in the exporting country get the CEPA rate. Answer a few questions to check.</p>
+    <h2>Check if your product qualifies for the CEPA rate</h2>
+    <p class="meta" style="max-width:66ch;font-size:16px;margin-top:8px">The CEPA rate is only for goods that are treated as made in the exporting country. Please answer the questions below to check your product.</p>
     <div class="card" id="ocard"></div>
   </div></section>
 
   <section id="v-documents" class="band" hidden><div class="wrap">
     <h2>Documents and steps to claim the CEPA rate</h2>
-    <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Tick steps as you go: ticks stay in this browser, and one checklist serves all products. Each step cites the article it comes from. Steps marked Reported or Set by notification describe procedures set outside the agreement text.</p>
+    <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">Please tick each step once it is done. The ticks are saved only in your browser, and the same checklist is used for all products. Each step gives the article or notification it is based on. A step marked Reported is based on published reports, as it is not in the agreement text.</p>
     <div class="row" style="margin:16px 0 22px"><button class="btn" id="copydocs" type="button">Copy checklist</button><button class="lnk" id="cleardocs" type="button">Clear ticks</button><span class="meta" id="copydocsmsg"></span></div>
     <div class="cols" id="docs"></div>
   </div></section>
@@ -544,7 +541,7 @@ ol.srcs li{margin:6px 0;font-size:15px}
 </svg></div>
 <div id="gltip" role="tooltip" hidden></div>
 <div id="report"></div>
-<footer class="foot"><div class="wrap"><p class="fl"><a href="#products" data-t="products">All products</a><a href="#data" data-t="data">Data &amp; sources</a><a href="#glossary" data-t="glossary">Glossary</a></p><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></div></footer>
+<footer class="foot"><div class="wrap"><p class="fl"><a href="#products" data-t="products">All products</a><a href="#data" data-t="data">Data and sources</a><a href="#glossary" data-t="glossary">Glossary</a></p><button type="button" id="themebtn" class="themebtn" aria-label="Dark mode" aria-pressed="false"></button></div></footer>
 
 
 <script>
@@ -560,20 +557,20 @@ const SRC={
  a3b:{t:"Annex 3B: Product Specific Rules (official CEPA text)",u:F+"9.-Annex-3B-Product-Specific-Rules.pdf"},
  a3c:{t:"Annex 3C: Certificate of Origin template and notes (official CEPA text)",u:F+"10.-Annex-3C-Certificate-of-Origin-Template.pdf"},
  n20:{t:"Notification No. 20/2026-Customs: the first tranche of India's CEPA concessions, Tables I to III (dated 31 May 2026, G.S.R. 423(E), in force 1 June 2026; F. No. CBIC-190354/222/2023-TRU), read from the copies published by TaxGuru",u:"https://taxinformation.cbic.gov.in/"},
- n48:{t:"Notification No. 48/2026-Customs (N.T.), 29 May 2026: the origin rules as notified in India. They match Chapter 3 and Annex 3B; each rule number is one higher than the article (Art. 3.5 is Rule 6)",u:"https://taxinformation.cbic.gov.in/"},
+ n48:{t:"Notification No. 48/2026-Customs (N.T.), 29 May 2026: the rules of origin as notified in India. They match Chapter 3 and Annex 3B, and each rule number is one higher than the article (Art. 3.5 is Rule 6)",u:"https://taxinformation.cbic.gov.in/"},
  car:{t:"CAROTAR 2020: Customs (Administration of Rules of Origin under Trade Agreements) Rules, Notification No. 81/2020-Customs (N.T.)",u:"https://taxinformation.cbic.gov.in/"},
- knn:{t:"KNN India: CEPA takes effect 1 June; Oman zero duty on 98.08% of lines (99.38% of India's exports); India liberalises 77.79% of lines (94.81% of imports from Oman)",u:"https://knnindia.co.in/news/newsdetails/global/indiaoman-cepa-takes-effect-june-1-nearly-all-exports-get-duty-free-access"},
- adda:{t:"Adda247: India notifies TRQ allocation procedure under India–Oman CEPA (DGFT, July 2026)",u:"https://currentaffairs.adda247.com/india-notifies-trq-allocation-procedure-under-india-oman-cepa/"},
- ib:{t:"India Briefing: India–Oman CEPA goes live (certificates of origin through DGFT's eCoO platform, Trade Notice 06/2026-27)",u:"https://www.india-briefing.com/news/india-oman-cepa-2026-tariff-benefits-trade-opportunities-45308.html"},
- ts:{t:"DGCI&S export-import data bank (tradestat.commerce.gov.in): India's exports to and imports from Oman by HS six-digit line, FY 2025–26, US$ million",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
- icai:{t:"ICAI Muscat Chapter: India's Export of Top 100 items to Oman (eight-digit lines, FY 2025–26, from DGCI&S), shared with hackathon participants",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
- moc:{t:"Department of Commerce: India–Oman CEPA page (all chapters and annexes)",u:"https://www.commerce.gov.in/?p=21780"}
+ knn:{t:"KNN India: CEPA takes effect on 1 June, with zero duty in Oman on 98.08% of lines (99.38% of India's exports) and 77.79% of lines liberalised in India (94.81% of imports from Oman)",u:"https://knnindia.co.in/news/newsdetails/global/indiaoman-cepa-takes-effect-june-1-nearly-all-exports-get-duty-free-access"},
+ adda:{t:"Adda247: India notifies TRQ allocation procedure under India-Oman CEPA (DGFT, July 2026)",u:"https://currentaffairs.adda247.com/india-notifies-trq-allocation-procedure-under-india-oman-cepa/"},
+ ib:{t:"India Briefing: India-Oman CEPA goes live (certificates of origin through DGFT's eCoO platform, Trade Notice 06/2026-27)",u:"https://www.india-briefing.com/news/india-oman-cepa-2026-tariff-benefits-trade-opportunities-45308.html"},
+ ts:{t:"DGCI&S export-import data bank (tradestat.commerce.gov.in): India's exports to and imports from Oman by HS six-digit line, FY 2025-26, US$ million",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
+ icai:{t:"ICAI Muscat Chapter: India's Export of Top 100 items to Oman (eight-digit lines, FY 2025-26, from DGCI&S), shared with hackathon participants",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
+ moc:{t:"Department of Commerce: India-Oman CEPA page (all chapters and annexes)",u:"https://www.commerce.gov.in/?p=21780"}
 };
 const ST={
- v:{l:"Verified",d:"Checked against the official CEPA text"},
- i:{l:"Projected",d:"Worked out from the official phase-down schedule, assuming equal yearly cuts. The binding rate is set in the implementing notification"},
- s:{l:"Reported",d:"Reported by a named publication; not in the agreement text"},
- p:{l:"Set by notification",d:"Set by an implementing notification, outside the agreement text"}
+ v:{l:"Verified",d:"Checked against the official CEPA text or India's notification"},
+ i:{l:"Projected",d:"Calculated from the official schedule, assuming equal reductions every year. Please confirm the rate in the implementing notification"},
+ s:{l:"Reported",d:"Based on a published report, as it is not in the agreement text"},
+ p:{l:"Set by notification",d:"Set by a separate notification, outside the agreement text"}
 };
 
 /* ---------- official national lines (Annex 2A India, Annex 2B Oman), generated by tools/build.py ---------- */
@@ -622,9 +619,9 @@ const RAW=[
  ["848180","Taps, cocks, valves and similar appliances (other)","valve industrial valves tap cock","IO"],
  ["850440","Static converters (rectifiers, inverters, UPS)","inverter ups rectifier converter power supply","IO"],
  ["854449","Insulated electric conductors, ≤ 1,000 V (other)","cable cables wire electric insulated power cable","IO"],
- ["870323","Motor cars, spark-ignition, 1,500–3,000 cc","car cars passenger vehicle sedan suv petrol automobile","IO"],
+ ["870323","Motor cars, spark-ignition, 1,500 to 3,000 cc","car cars passenger vehicle sedan suv petrol automobile","IO"],
  ["870421","Goods vehicles, compression-ignition, GVW ≤ 5 t","truck pickup light commercial vehicle lcv diesel","IO"],
- ["871120","Motorcycles and scooters, 50–250 cc","motorcycle two wheeler bike scooter","IO"],
+ ["871120","Motorcycles and scooters, 50 to 250 cc","motorcycle two wheeler bike scooter","IO"],
  ["880730","Other parts of aeroplanes and helicopters","aircraft parts aerospace aeroplane airplane components","B"],
  ["711319","Jewellery of other precious metal (gold etc.)","gold jewellery jewelry ornaments necklace","IO"],
  ["940360","Wooden furniture (other)","furniture wooden table chair cabinet","IO"],
@@ -655,7 +652,7 @@ const RAW=[
  ["330499","Beauty, make-up and skin-care preparations (other)","cosmetics beauty face cream skin care lotion moisturiser moisturizer make-up makeup sunscreen nail polish bindi kumkum sindoor","IO"],
  ["270750","Aromatic hydrocarbon mixtures, 65% or more distilling at 250 °C","aromatic hydrocarbon mixture solvent naphtha aromatics distillate","IO"],
  ["730820","Towers and lattice masts of iron or steel","transmission tower lattice mast steel structure telecom tower","IO"],
- ["870322","Motor cars, spark-ignition, 1,000–1,500 cc","car cars passenger vehicle hatchback compact sedan petrol automobile small car","IO"],
+ ["870322","Motor cars, spark-ignition, 1,000 to 1,500 cc","car cars passenger vehicle hatchback compact sedan petrol automobile small car","IO"],
  ["270119","Other coal (coking or steam coal), not agglomerated","coal steam coal coking coal thermal coal","IO"],
  ["850490","Parts of transformers, static converters and inductors","transformer parts converter parts inductor parts charger pcba","IO"],
  ["040711","Fertilised eggs of fowls, for incubation (hatching eggs)","hatching eggs fertilised fertilized eggs poultry chicken incubation","IO"],
@@ -798,7 +795,7 @@ function psrFor(h){
  else if(code==="GDB")p.gdb=true;
  else if(JEW[code]){p.jew=JEW[code];p.alts=[{ctc:"CTSH",va:null}]}
  else p.alts=code.split("|").map(parseAlt);
- p.ref=key.length===2?`Chapter ${+key}`:key.length===9?`headings ${key.replace("-","–")}`:key.length===4?`heading ${key.slice(0,2)}.${key.slice(2)}`:`subheading ${key.slice(0,4)}.${key.slice(4)}`;
+ p.ref=key.length===2?`Chapter ${+key}`:key.length===9?`headings ${key.replace("-"," to ")}`:key.length===4?`heading ${key.slice(0,2)}.${key.slice(2)}`:`subheading ${key.slice(0,4)}.${key.slice(4)}`;
  return p;
 }
 const altCode=a=>a.ctc==="CC"&&a.ex?`CC except chapter ${a.ex.join(" & ")}`:[a.ctc,a.va!=null?`VA ${a.va}%`:null].filter(Boolean).join(" + ");
@@ -811,19 +808,19 @@ function psrCode(p){
  return p.alts.length>1?p.alts.map(a=>`(${altCode(a)})`).join(" or "):altCode(p.alts[0]);
 }
 const ctcWords={CTSH:"a different six-digit subheading",CTH:"a different four-digit heading",CC:"a different chapter"};
-function buTxt(va){return va>5?`${va-5}% under the build-up method`:`the build-up method's five-point reduction leaves no clear minimum here: confirm with the issuing authority`}
+function buTxt(va){return va>5?`${va-5}% under the build-up method`:`the build-up method does not give a clear minimum here, so please confirm with the issuing authority`}
 function altPlain(a){
  const parts=[];
- if(a.ctc)parts.push(`every non-originating material is classified in ${ctcWords[a.ctc]} from the product${a.ex?` and none comes from chapter ${a.ex.join(" or ")}`:""}`);
- if(a.va!=null)parts.push(`value addition is at least ${a.va}% under the build-down method (${buTxt(a.va)})`);
+ if(a.ctc)parts.push(`every non-originating material must fall in ${ctcWords[a.ctc]} from the product${a.ex?` and none may come from chapter ${a.ex.join(" or ")}`:""}`);
+ if(a.va!=null)parts.push(`value addition must be at least ${a.va}% under the build-down method (${buTxt(a.va)})`);
  return parts.join(", and ");
 }
 function psrPlain(p){
  if(!p)return "";
- if(p.wo)return "The goods must be wholly obtained in the exporting country: grown, born and raised, caught or extracted there. Non-originating materials up to 10% of the FOB or ex-works value are tolerated (Art. 3.5.2).";
+ if(p.wo)return "The goods must be wholly obtained in the exporting country, which means grown, born and raised, caught or extracted there. Non-originating materials of up to 10% of the FOB or ex-works value are allowed (Art. 3.5.2).";
  if(p.mp)return "The steel must have been melted in a furnace and poured into its first solid shape in India or Oman (Annex 3B, Rule 1).";
  if(p.gdb)return "Only gold bars certified as Oman or India good delivery bars qualify.";
- if(p.jew)return `Every non-originating material changes subheading, and value addition (on FOB value) reaches the threshold for the type: ${p.jew.o.map(x=>`${x[0].toLowerCase()} ${x[1]}%`).join("; ")}.`;
+ if(p.jew)return `Every non-originating material must change subheading, and the value addition (on FOB value) must reach the minimum for the type of article. The minimums are: ${p.jew.o.map(x=>`${x[0].toLowerCase()} ${x[1]}%`).join("; ")}.`;
  const t=(p.alts.length>1?"Either ":"")+p.alts.map(altPlain).join("; or ")+".";
  return t[0].toUpperCase()+t.slice(1);
 }
@@ -833,13 +830,13 @@ const num=s=>{const m=String(s).match(/^\s*(\d+(?:\.\d+)?)\s*%?\s*$/);return m?+
 const r2=v=>Math.round(v*100)/100;
 // CEPA year today: year 1 runs from 1 June 2026 to 31 May 2027, year 2 from 1 June 2027, and so on
 const CY=(()=>{const d=new Date();return Math.max(1,d.getFullYear()-(d.getMonth()<5?1:0)-2025)})();
-const cyYears=k=>`${2025+k}–${String(2026+k).slice(2)}`;
-const nw=h=>h.replace(/\b\d{4}–\d{2}\b/g,m=>`<span style="white-space:nowrap">${m}</span>`); // "2035–36" never splits at the dash
+const cyYears=k=>`${2025+k}-${String(2026+k).slice(2)}`;
+const nw=h=>h.replace(/\b\d{4}-\d{2}\b/g,m=>`<span style="white-space:nowrap">${m}</span>`); // "2035-36" never splits at the hyphen
 // rate in CEPA year k on a phased line: no cut during a moratorium, then equal yearly cuts to the end rate
 const rateAt=(t,k)=>{const m=t.mor||0;
  if(t.nt!=null&&t.p1!=null&&t.nt!==t.p1&&t.yrs>1){const s=Math.max(1,m);return k>=t.yrs?t.fin:k<=s?t.nt:r2(t.nt-(t.nt-t.fin)*(k-s)/(t.yrs-s))}
  return k>=t.yrs?t.fin:k<=m?t.b:r2(t.b-(t.b-t.fin)*(k-m)/(t.yrs-m))};
-const Y1=CY===1,YR1="CEPA year 1 (2026–27)";
+const Y1=CY===1,YR1="CEPA year 1 (2026-27)";
 const notified=l=>!!l.n20&&(l.n20.k==="x"||l.n20.k==="r");
 // India's notified year-1 rate replaces the projection; AIDC kept on top of a lower base (urea) is shown as a note
 function notify(t,n){
@@ -876,18 +873,18 @@ function treat(side,base,mod){
 }
 // a line that was at 0% before the CEPA: nothing is eliminated and nothing is saved
 const wasFree=l=>l.b===0&&l.now===0&&!mfnOnly(l)&&l.k!=="PRO";
-const treatText=l=>wasFree(l)?"The CEPA fixes the rate at 0%: no new saving":catText(l);
+const treatText=l=>wasFree(l)?"The duty was already 0% and the CEPA keeps it at 0%, so there is no new saving":catText(l);
 function catText(t){
- return {TEI:"Duty eliminated from entry into force (1 Jun 2026)",
-  TEP:`Duty phased out to 0% over ${t.yrs} years${t.mor?`, after a ${t.mor}-year moratorium`:""}`,
-  TR:t.red?`Duty reduced by ${t.red}% over ${t.yrs} years, to ${pct(t.fin)}${t.mor?`, after a ${t.mor}-year moratorium`:""}`:`Duty reduced to ${pct(t.fin)} over ${t.yrs} years`,
-  TRI:t.red?`Duty cut by ${t.red}% from entry into force`:`Duty cut to ${pct(t.now)} from entry into force`,
-  TRC:`Duty reduced to ${pct(t.fin)}, with conditions`,
-  EXC:"Excluded: no concession, MFN duty applies",
-  NC:"No concession in Oman's schedule: MFN duty applies",
-  PRO:"Import prohibited"}[t.k]||"See the official modality";
+ return {TEI:"The duty is 0% from 1 June 2026, when the CEPA came into force",
+  TEP:`The duty reduces to 0% over ${t.yrs} years${t.mor?`, with no reduction in the first ${t.mor} years`:""}`,
+  TR:t.red?`The duty reduces by ${t.red}% over ${t.yrs} years, to ${pct(t.fin)}${t.mor?`, with no reduction in the first ${t.mor} years`:""}`:`The duty reduces to ${pct(t.fin)} over ${t.yrs} years`,
+  TRI:t.red?`The duty is reduced by ${t.red}% from 1 June 2026, when the CEPA came into force`:`The duty is reduced to ${pct(t.now)} from 1 June 2026, when the CEPA came into force`,
+  TRC:`The duty is reduced to ${pct(t.fin)}, with conditions`,
+  EXC:"This line is excluded from the tariff reductions, so the normal (MFN) duty applies",
+  NC:"Oman has not given a concession on this line, so the normal (MFN) duty applies",
+  PRO:"Import of these goods is prohibited"}[t.k]||"Please see the official schedule";
 }
-const shortMod=t=>({TEI:"0% now",TEP:`0% over ${t.yrs} yrs`,TR:`${pct(t.fin)} over ${t.yrs} yrs`,TRI:`${pct(t.now)} now`,TRC:`${pct(t.fin)}, conditions`,EXC:"excluded",NC:"no concession",PRO:"prohibited"}[t.k]||t.mod)+(t.q?" (quota)":"");
+const shortMod=t=>({TEI:"0% now",TEP:`0% over ${t.yrs} years`,TR:`${pct(t.fin)} over ${t.yrs} years`,TRI:`${pct(t.now)} now`,TRC:`${pct(t.fin)} with conditions`,EXC:"excluded",NC:"no concession",PRO:"prohibited"}[t.k]||t.mod)+(t.q?" (quota)":"");
 const baseTxt=t=>t.btxt||pct(t.b);
 // no CEPA rate exists on these lines: the only figure the agreement gives is the MFN rate on 1 April 2022, which may not be today's
 const mfnOnly=l=>l.k==="EXC"||l.k==="NC";
@@ -903,12 +900,13 @@ const ITEMS=RAW.map(r=>{
  return {h:r[0],d:r[1],dw:ownWords(r[1]),nm:[...ownWords(r[1]),...ownWords(r[2]+" "+(ICAI_BY[r[0]]||[]).map(x=>x[2]).join(" "))],k:(r[2]+" "+[...inn,...om].map(l=>l.d).join(" ")+" "+(ICAI_BY[r[0]]||[]).map(x=>x[2]).join(" ")).toLowerCase(),f:r[3],tr:r[4]||"",ch:+r[0].slice(0,2),om,in:inn,psr:psrFor(r[0])};
 });
 const byH=Object.fromEntries(ITEMS.map(i=>[i.h,i]));
-const FY=TRADE.fy.replace("-","–");
+const FY=TRADE.fy;
 const usd=v=>"US$"+(v>=1000?(v/1000).toFixed(2)+" bn":(v>=10?v.toFixed(1):v.toFixed(2))+" m");
 function tradeTxt(h){
- const t=TRADE.rows[h]||[],part=(v,r,lab,n)=>v?`${lab} ${usd(v)} (#${r} of ${n.toLocaleString("en-IN")} lines)`:`${lab}: none above US$0.01 m`;
- if(!t[0]&&!t[2])return `FY ${FY}: no trade above US$0.01 m recorded in either direction.`;
- return `FY ${FY}: `+part(t[0],t[1],"India → Oman",TRADE.exp[1])+"; "+part(t[2],t[3],"Oman → India",TRADE.imp[1])+".";
+ const t=TRADE.rows[h]||[],rk=(r,n)=>` (rank ${r.toLocaleString("en-GB")} of ${n.toLocaleString("en-GB")} lines)`;
+ const ex=t[0]&&`exported ${usd(t[0])} to Oman${rk(t[1],TRADE.exp[1])}`,im=t[2]&&`imported ${usd(t[2])} from Oman${rk(t[3],TRADE.imp[1])}`;
+ if(!ex&&!im)return `In FY ${FY}, no trade above US$0.01 m was recorded in either direction.`;
+ return `In FY ${FY}, India ${ex&&im?`${ex} and ${im}`:ex?`${ex}. No imports above US$0.01 m were recorded`:`${im}. No exports above US$0.01 m were recorded`}.`;
 }
 const COVER=(()=>{let e=0,i=0;for(const it of ITEMS){const t=TRADE.rows[it.h]||[];e+=t[0]||0;i+=t[2]||0}return {e,i,ep:e/TRADE.exp[0]*100,ip:i/TRADE.imp[0]*100,bp:(e+i)/(TRADE.exp[0]+TRADE.imp[0])*100}})();
 const NL_IN=ITEMS.reduce((n,i)=>n+i.in.length,0),NL_OM=ITEMS.reduce((n,i)=>n+i.om.length,0);
@@ -918,11 +916,11 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fhs=h=>h.slice(0,4)+"."+h.slice(4,6);
 const fh8=h=>h.slice(0,4)+"."+h.slice(4,6)+"."+h.slice(6,8);
-const pct=v=>v==null?"—":(Math.round(v*100)/100)+"%";
+const pct=v=>v==null?"-":(Math.round(v*100)/100)+"%";
 const badge=s=>`<span class="badge b-${s}" title="${esc(ST[s].d)}">${esc(ST[s].l)}</span>`;
 // imports into India follow the notified rules, whose product table is Annexure-B
 const psrSrc=imp=>"Annex 3B"+(imp==="India"?" (Annexure-B of Notification 48/2026-Customs (N.T.))":"");
-const srcl=ids=>(ids||[]).map(id=>SRC[id]?`<a href="${esc(SRC[id].u)}" target="_blank" rel="noopener">${esc(SRC[id].t.split(":")[0])}</a>`:"").join(" · ");
+const srcl=ids=>(ids||[]).map(id=>SRC[id]?`<a href="${esc(SRC[id].u)}" target="_blank" rel="noopener">${esc(SRC[id].t.split(":")[0])}</a>`:"").join(", ");
 const store={get(k,d){try{const v=localStorage.getItem("cepa."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("cepa."+k,JSON.stringify(v))}catch(e){}}};
 /* ---------- product-group icons: one line drawing per group of HS chapters, in the style of the home scene ---------- */
 const IC={
@@ -1016,13 +1014,13 @@ function pickNational(q){
 }
 /* nothing in the sample: say so, give the code's rule of origin (Annex 3B is held in full) and the nearest codes */
 function missHtml(q){
- const d=codeOf(q),all=`<a href="#products">Browse all ${ITEMS.length} products</a>`;
- if(!d)return `<div class="miss"><p>No product in the sample matches “${esc(q)}”.</p><p class="meta">Try a broader word or the first four digits of the HS code${aiReady?", use Classify with AI":""}, or ${all.replace("Browse","browse")}.</p></div>`;
+ const d=codeOf(q),all=`<a href="#products">See all ${ITEMS.length} products</a>`;
+ if(!d)return `<div class="miss"><p>The tool does not have a product matching “${esc(q)}”.</p><p class="meta">Please try a simpler word or the first four digits of the HS code${aiReady?", or use Classify with AI":""}. You can also ${all.replace("See","see")}.</p></div>`;
  const f=d.length===7?"0"+d:d,h=f.slice(0,6),lab=h.length===6?"HS "+fhs(h):h.length===2?"Chapter "+h:"HS "+h,r=h.length===6?psrFor(h):null;
  const by=n=>ITEMS.filter(i=>i.h.startsWith(h.slice(0,n))),near=h.length>=4&&by(4).length?by(4):by(2),at=h.length>=4&&by(4).length?"heading "+h.slice(0,4):"chapter "+h.slice(0,2);
- return `<div class="miss"><p><b>${esc(lab)} isn't in the ${ITEMS.length}-product sample</b>, so the tool can't show its duty.</p>
-  ${r?`<p>Its rule of origin is in the agreement: <b>${esc(psrCode(r)==="WO"?"Wholly obtained":psrCode(r))}</b>. ${esc(ruleShort(r,party(S.dir).exp))}. <span class="meta">Annex 3B, ${esc(r.ref)} ${badge("v")}</span></p>`:""}
-  ${near.length?`<p class="meta">In the sample under ${at}:</p><p class="also">${near.slice(0,6).map(i=>`<a href="#hs-${i.h}"><span class="hs">${fhs(i.h)}</span>${esc(short(i.d))}</a>`).join("")}</p>`:""}<p class="meta">${all}</p></div>`;
+ return `<div class="miss"><p><b>${esc(lab)} is not one of the ${ITEMS.length} products covered</b>, so the tool cannot show its duty.</p>
+  ${r?`<p>The rule of origin for this code is <b>${esc(psrCode(r)==="WO"?"Wholly obtained":psrCode(r))}</b>. ${esc(ruleShort(r,party(S.dir).exp))}. <span class="meta">Annex 3B, ${esc(r.ref)} ${badge("v")}</span></p>`:""}
+  ${near.length?`<p class="meta">Products covered under ${at}:</p><p class="also">${near.slice(0,6).map(i=>`<a href="#hs-${i.h}"><span class="hs">${fhs(i.h)}</span>${esc(short(i.d))}</a>`).join("")}</p>`:""}<p class="meta">${all}</p></div>`;
 }
 /* the search landed on a product that may not be the one meant: say why */
 function matchNote(q){
@@ -1030,35 +1028,35 @@ function matchNote(q){
  const box=h=>`<p class="callout mnote" role="status">${h}</p>`;
  if(d.length>=7){
   const c=d.padStart(8,"0"),i=it.in.some(l=>lineHas(l,c)),o=it.om.some(l=>lineHas(l,c)),p=party(S.dir);
-  if(!i&&!o)return box(`${fh8(c)} isn't a line in either country's schedule. This page shows HS ${fhs(it.h)}: choose the tariff line that matches the goods.`);
-  if(p.t==="om"?!o:!i)return box(`${fh8(c)} is a line in ${i?"India's":"Oman's"} tariff. This page shows the import duty in ${p.imp}, under ${p.imp}'s own lines. <button type="button" class="lnk" id="mnsw">Switch direction</button>`);
+  if(!i&&!o)return box(`${fh8(c)} is not a line in either country's schedule. This page shows HS ${fhs(it.h)}, so please choose the tariff line that matches your goods.`);
+  if(p.t==="om"?!o:!i)return box(`${fh8(c)} is a line in ${i?"India's":"Oman's"} tariff. This page shows the import duty in ${p.imp}, which uses ${p.imp}'s own tariff lines. <button type="button" class="lnk" id="mnsw">Switch direction</button>`);
   return "";
  }
- return !d&&fit(q,it)<0.6?box(`“${esc(q)}” isn't a product name in the sample. This is the closest match by wording: check that it fits before using the figures${aiReady?", or use Classify with AI":""}.`):"";
+ return !d&&fit(q,it)<0.6?box(`The tool does not have a product named “${esc(q)}”. This is the closest match, so please check that it is the right product before using the figures${aiReady?", or use Classify with AI":""}.`):"";
 }
 
 /* ---------- lookup ---------- */
 const short=(d,n=44)=>d.length>n?d.slice(0,d.lastIndexOf(" ",n)>20?d.lastIndexOf(" ",n):n).replace(/[,;(]+$/,"")+"…":d;
-const sumShort=(i,p)=>{const t=sumTxt(i[p.t]);return t.length>48?"varies by national line":t};
+const sumShort=(i,p)=>{const t=sumTxt(i[p.t]);return t.length>48?"rate depends on the national line":t};
 function renderLookup(){
  if(S.view==="home"){
   $("#res").innerHTML=S.miss?missHtml(S.miss):"";
   $("#detail").innerHTML="";return;
  }
  const q=S.q.trim(),r=q?search(S.q):[],others=r.filter(i=>i.h!==S.sel);
- $("#res").innerHTML=matchNote(q)+(others.length?`<details class="alsod"><summary>Not this one? ${others.length} other match${others.length===1?"":"es"} for “${esc(q)}”</summary><p class="also">${others.slice(0,8).map(i=>`<a href="#hs-${i.h}"><span class="hs">${fhs(i.h)}</span>${esc(short(i.d))}</a>`).join("")}${others.length>8?`<a href="#products" id="allm">all ${r.length} matches</a>`:""}</p></details>`:"");
+ $("#res").innerHTML=matchNote(q)+(others.length?`<details class="alsod"><summary>See ${others.length} other product${others.length===1?"":"s"} matching “${esc(q)}”</summary><p class="also">${others.slice(0,8).map(i=>`<a href="#hs-${i.h}"><span class="hs">${fhs(i.h)}</span>${esc(short(i.d))}</a>`).join("")}${others.length>8?`<a href="#products" id="allm">See all ${r.length} matches</a>`:""}</p></details>`:"");
  if($("#mnsw"))$("#mnsw").onclick=()=>setDir(S.dir==="IO"?"OI":"IO");
  if($("#allm"))$("#allm").onclick=()=>{S.pf=q};
  renderDetail();
 }
 function nlTable(it,p){
  const L=it[p.t],[,si]=selLine(it,p.t);
- const rows=L.map((l,i)=>`<tr data-nl="${i}" aria-selected="${i===si}"><td><input type="radio" name="nl" aria-label="Use line ${fh8(l.h8)}${l.sno?`, serial ${l.sno}`:""}" ${i===si?"checked":""}></td><td><span class="hs">${fh8(l.h8)}</span>${l.sno?`<br><span class="meta">S.No ${l.sno}</span>`:""}</td><td>${esc(l.d)}</td><td>${esc(baseTxt(l))}</td><td>${esc(l.mod)}</td><td><b>${mfnOnly(l)?"no cut":l.now==null?"—":pct(l.now)}</b> ${l.ns!=="v"?badge(l.ns):""}</td></tr>`).join("");
+ const rows=L.map((l,i)=>`<tr data-nl="${i}" aria-selected="${i===si}"><td><input type="radio" name="nl" aria-label="Use line ${fh8(l.h8)}${l.sno?`, serial ${l.sno}`:""}" ${i===si?"checked":""}></td><td><span class="hs">${fh8(l.h8)}</span>${l.sno?`<br><span class="meta">S.No ${l.sno}</span>`:""}</td><td>${esc(l.d)}</td><td>${esc(baseTxt(l))}</td><td>${esc(l.mod)}</td><td><b>${mfnOnly(l)?"No CEPA rate":l.now==null?"-":pct(l.now)}</b> ${l.ns!=="v"?badge(l.ns):""}</td></tr>`).join("");
  const long=L.length>8;
- const tbl=`${long?`<div class="row" style="margin:8px 0"><input id="nlf" type="search" placeholder="Filter ${L.length} lines by code or word" aria-label="Filter national lines" style="flex:1 1 260px"><span class="meta" id="nlc"></span></div>`:""}<div class="scroll${long?" nlbox":""}"><table class="stack nl" id="nlt"><thead><tr><th></th><th>National line</th><th>Description (official)</th><th>Base rate</th><th>Modality (official)</th><th>CEPA now</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ const tbl=`${long?`<div class="row" style="margin:8px 0"><input id="nlf" type="search" placeholder="Search these ${L.length} lines by code or word" aria-label="Search national lines" style="flex:1 1 260px"><span class="meta" id="nlc"></span></div>`:""}<div class="scroll${long?" nlbox":""}"><table class="stack nl" id="nlt"><thead><tr><th></th><th>National line</th><th>Description (official)</th><th>Base rate</th><th>Modality (official)</th><th>CEPA rate now</th></tr></thead><tbody>${rows}</tbody></table></div>`;
  if(L.length===1)return "";
  const uniform=groups(L).length===1;
- return uniform?`<details class="nld"><summary>${L.length} national lines under ${fhs(it.h)}, all with the same treatment</summary>${tbl}</details>`:`<p><b>${L.length} national lines sit under ${fhs(it.h)} in ${esc(p.sch)}, with different treatment.</b> Pick the line that matches the goods: the figures above follow your choice.</p>${tbl}`;
+ return uniform?`<details class="nld"><summary>See the ${L.length} national lines under ${fhs(it.h)}, which all have the same rates</summary>${tbl}</details>`:`<p><b>There are ${L.length} national lines under ${fhs(it.h)} in ${esc(p.sch)}, and their rates are different.</b> Please select the line that matches your goods. The figures above will then change to that line.</p>${tbl}`;
 }
 function pathPts(l){
  if(l.b==null||l.k==="PRO")return null;
@@ -1074,23 +1072,30 @@ function pathHtml(l,p){
  const last=P.length-1;
  return `<div class="path" role="img" aria-label="Duty by CEPA year: ${P.map(x=>(x.b?"base ":"year "+x.y+" ")+pct(x.v)).join(", ")}">${P.map((x,i)=>`<div class="${x.b?"b":x.now?"now":i===last?"end":"mid"}"><span>${pct(x.v)}</span><i style="height:${x.v/mx*80}%"></i></div>`).join("")}</div>
  <div class="yrs">${P.map(x=>`<span>${x.b?"Base":x.y}</span>`).join("")}</div>
- <p class="cap">${notified(l)?`Year 1 as notified (Notification 20/2026-Customs); later years projected: ${l.mor?`no cut until year ${l.mor+1}, then `:""}equal yearly cuts.`:l.mor&&CY<=l.mor?`No cut until year ${l.mor+1}, as the agreement sets; later years projected: equal yearly cuts.`:l.ns==="i"?(l.side==="om"?`Projected: Oman hasn't published its year-by-year rates, so equal yearly cuts are assumed${l.mor?` after a ${l.mor}-year wait`:""}.`:`Projected: ${l.mor?`no cut for ${l.mor} years, then `:""}equal yearly cuts assumed.`):"Duty by CEPA year."} Year 1 starts 1 June 2026.</p>`;
+ <p class="cap">${capTxt(l)} Year 1 started on 1 June 2026.</p>`;
+}
+// how the year-by-year rates were arrived at, under the chart and in the PDF
+function capTxt(l){
+ if(notified(l))return `The year 1 rate is from Notification 20/2026-Customs. The later years are projected, assuming ${l.mor?`no reduction until year ${l.mor+1} and then `:""}equal reductions every year.`;
+ if(l.mor&&CY<=l.mor)return `The agreement gives no reduction until year ${l.mor+1}. The later years are projected, assuming equal reductions every year.`;
+ if(l.ns!=="i")return "This is the duty for each CEPA year.";
+ return l.side==="om"?`Oman has not published its year-by-year rates. These rates are projected, assuming ${l.mor?`no reduction for ${l.mor} years and then `:""}equal reductions every year.`:`These rates are projected, assuming ${l.mor?`no reduction for ${l.mor} years and then `:""}equal reductions every year.`;
 }
 function heroHtml(l){
  if(l.k==="PRO")return `<p class="hero">Prohibited</p>`;
  if(l.b==null)return `<p class="hero" style="font-size:clamp(28px,3vw,36px)">${esc(l.btxt)}</p>`;
- if(l.k==="EXC"||l.k==="NC")return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">MFN duty on 1 April 2022: no CEPA cut</span></p>`;
+ if(l.k==="EXC"||l.k==="NC")return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">MFN duty on 1 April 2022, as there is no CEPA rate</span></p>`;
  const end=l.fin??l.now;
- if(end==null)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">CEPA rate set by notification</span></p>`;
+ if(end==null)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">the CEPA rate is set by notification</span></p>`;
  if(l.aidcTop)return `<p class="hero"><span>${pct(l.nt)}</span><span class="hw">basic customs duty, plus ${pct(l.n20.a)} AIDC</span></p>`;
- if(l.b===end)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">already duty-free</span></p>`;
- if(phasing(l))return l.now===l.b?`<p class="hero ph"><span class="to">${pct(l.now)}</span><span class="hw">this year: no cut yet ${badge(l.ns)}</span></p>`:`<p class="hero ph"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(l.now)}</span><span class="hw">this year ${badge(l.ns)}</span></p>`;
+ if(l.b===end)return `<p class="hero"><span>${pct(l.b)}</span></p>`;
+ if(phasing(l))return l.now===l.b?`<p class="hero ph"><span class="to">${pct(l.now)}</span><span class="hw">this year, with no reduction yet ${badge(l.ns)}</span></p>`:`<p class="hero ph"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(l.now)}</span><span class="hw">this year ${badge(l.ns)}</span></p>`;
  return `<p class="hero"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(end)}</span></p>`;
 }
 // a line whose rate is still on its way down: the headline shows this year's rate, the line below the end rate
 const phasing=l=>l.yrs&&!l.nophase&&l.now!=null&&l.fin!=null&&l.now!==l.fin;
-const endText=l=>l.mor&&CY<=l.mor?`Cuts begin in CEPA year ${l.mor+1} (${cyYears(l.mor+1)}) and reach ${pct(l.fin)} by CEPA year ${l.yrs} (${cyYears(l.yrs)}).`:`Falls to ${pct(l.fin)} by CEPA year ${l.yrs} (${cyYears(l.yrs)}).`;
-const STG={A:"Duty-free from entry into force",B:"Phased out over 5 years",C:"Phased out over 10 years"};
+const endText=l=>l.mor&&CY<=l.mor?`The reduction starts in CEPA year ${l.mor+1} (${cyYears(l.mor+1)}) and the duty reaches ${pct(l.fin)} by CEPA year ${l.yrs} (${cyYears(l.yrs)}).`:`The duty reduces to ${pct(l.fin)} by CEPA year ${l.yrs} (${cyYears(l.yrs)}).`;
+const STG={A:"No duty from 1 June 2026",B:"Duty phased out over 5 years",C:"Duty phased out over 10 years"};
 // quotas in plain words: "75 KT" is 75,000 tonnes, "3,04,34,909 KGS" about 30,435 tonnes
 const qtyPlain=q=>{let m;
  if(m=q.match(/([\d.]+)\s*KT\b/i))return `${(+m[1]*1000).toLocaleString("en-GB")} tonnes`;
@@ -1101,28 +1106,28 @@ const qtyPlain=q=>{let m;
 const condPlain=c=>c.replace(/^Goods with CIF value greater or equal to USD ([\d.]+) per MT$/i,"goods worth at least USD $1 a tonne (CIF)").replace(/^Goods with CIF value greater or equal to USD ([\d.]+) per sq mtr$/i,"goods worth at least USD $1 a square metre (CIF)");
 function quotaNote(l){
  const N=l.n20;
- if(N.q==="NIL")return `No quota ${Y1?"is set for this line this year":`was set for this line in ${YR1}`}, so no imports get the CEPA rate on it yet.`;
+ if(N.q==="NIL")return `No quota ${Y1?"has been set for this line this year":`was set for this line in ${YR1}`}, so imports under it cannot get the CEPA rate yet.`;
  const grow=(l.q||"").match(/([\d.]+)\s*KTA?\b[^)"]*?phased over (\d+) years/i);
- return `${Y1?"This year":"In "+YR1} the CEPA rate ${Y1?"applies":"applied"} only to a quota of ${qtyPlain(N.q)}${N.g>1?`, shared by ${N.g} tariff lines`:""}${N.c?`, for ${condPlain(N.c)}`:""}${grow?`, rising to ${(+grow[1]*1000).toLocaleString("en-GB")} tonnes over ${grow[2]} years`:""}. Imports beyond it pay the normal duty. DGFT allots the quota to importers.${Y1?"":" Check this year's quota in the current notification."}`;
+ return `${Y1?"This year":"In "+YR1} the CEPA rate ${Y1?"applies":"applied"} only to a quota of ${qtyPlain(N.q)}${N.g>1?`, shared by ${N.g} tariff lines`:""}${N.c?`, for ${condPlain(N.c)}`:""}${grow?`, rising to ${(+grow[1]*1000).toLocaleString("en-GB")} tonnes over ${grow[2]} years`:""}. Imports above the quota pay the normal duty. DGFT allots the quota to importers.${Y1?"":" Please check this year's quota in the current notification."}`;
 }
-const mfnDate=(l,p)=>`The ${baseTxt(l)} shown is the MFN rate on 1 April 2022, the agreement's reference date: check ${p.imp}'s current tariff for the rate charged today.`;
+const mfnDate=(l,p)=>`The ${baseTxt(l)} shown is the MFN rate on 1 April 2022, which is the reference date in the agreement. Please check ${p.imp}'s current tariff for today's rate.`;
 function notesFor(l,p){
  const n=[],tq=notified(l)&&l.n20.t==="III";
- if(l.nophase&&!(notified(l)))n.push(`The schedule gives the end rate but no phase-in period for this reduction. Confirm the current rate in ${p.yr}.`);
+ if(l.nophase&&!(notified(l)))n.push(`The schedule gives the final rate but does not say over how many years the duty reduces. Please confirm the current rate in ${p.yr}.`);
  const N=l.n20;
- if(N&&N.k==="a")n.push(`India's current tariff has renumbered this line, and Notification 20/2026-Customs gives the new codes (${N.i.map(fh8).join(", ")}) different rates (${N.r.map(pct).join(", ")}). Check the current code before filing; the rate here is projected from the agreement.`);
- if(N&&N.k==="m")n.push(`Not listed in Notification 20/2026-Customs: the agreement gives no cut on this line until CEPA year ${l.mor+1} (${cyYears(l.mor+1)}), so the MFN rate applies until then.`);
- if(N&&N.k==="r"){const c=N.i.map(fh8);n.push(`In India's current tariff this line is ${c.length>1?`split into ${c.slice(0,-1).join(", ")} and ${c[c.length-1]}`:`now ${c[0]}`}; Notification 20/2026-Customs gives ${c.length>1?"them":"it"} the rate shown here.`)}
- if(N&&N.k!=="a"&&N.a)n.push(l.aidcTop?`A ${pct(N.a)} AIDC (agriculture infrastructure and development cess) is still charged on top, so ${pct(r2(N.b+N.a))} ${Y1?"is payable this year":`was payable in ${YR1}`}.`:`This ${pct(r2(N.b+N.a))} is ${pct(N.b)} basic customs duty plus ${pct(N.a)} AIDC (agriculture infrastructure and development cess).`);
- if(N&&N.k!=="a"&&!l.aidcTop&&l.p1!=null&&l.nt!==l.p1)n.push(`The notification sets ${pct(l.nt)} for ${Y1?"this year":YR1}, ${l.nt<l.p1?"below":"above"} the ${pct(l.p1)} worked out from the agreement's 2022 base rate. The notified rate applies, and the later years shown are projected from it.`);
+ if(N&&N.k==="a")n.push(`India has renumbered this line in its current tariff, and Notification 20/2026-Customs gives the new codes (${N.i.map(fh8).join(", ")}) different rates (${N.r.map(pct).join(", ")}). Please check the current code before filing. The rate shown here is projected from the agreement.`);
+ if(N&&N.k==="m")n.push(`This line is not listed in Notification 20/2026-Customs. The agreement gives no reduction on it until CEPA year ${l.mor+1} (${cyYears(l.mor+1)}), so the MFN rate applies until then.`);
+ if(N&&N.k==="r"){const c=N.i.map(fh8);n.push(`In India's current tariff, ${c.length>1?`this line is split into ${c.slice(0,-1).join(", ")} and ${c[c.length-1]}`:`the code for this line is now ${c[0]}`}. Notification 20/2026-Customs gives ${c.length>1?"these codes":"this code"} the rate shown here.`)}
+ if(N&&N.k!=="a"&&N.a)n.push(l.aidcTop?`A ${pct(N.a)} AIDC (agriculture infrastructure and development cess) is still charged in addition, so a total of ${pct(r2(N.b+N.a))} ${Y1?"is payable this year":`was payable in ${YR1}`}.`:`This ${pct(r2(N.b+N.a))} is made up of ${pct(N.b)} basic customs duty and ${pct(N.a)} AIDC (agriculture infrastructure and development cess).`);
+ if(N&&N.k!=="a"&&!l.aidcTop&&l.p1!=null&&l.nt!==l.p1)n.push(`The notification sets ${pct(l.nt)} for ${Y1?"this year":YR1}, which is ${l.nt<l.p1?"below":"above"} the ${pct(l.p1)} calculated from the agreement's 2022 base rate. The notified rate applies, and the later years shown are projected from it.`);
  if(tq)n.unshift(quotaNote(l));
- if(!Y1&&N)n.unshift(`These figures come from India's notification for ${YR1}. Check the notification for the current year before relying on them.`);
+ if(!Y1&&N)n.unshift(`These figures are from India's notification for ${YR1}. Please check the notification for the current year before relying on them.`);
  if(l.q&&!tq)n.push(l.q);
  if(l.cond&&!tq)n.push(`Conditions in the schedule: ${l.cond}.`);
- if(l.btxt&&l.b!=null)n.push(`The base duty is "${l.btxt}". The figures use the ad valorem part only.`);
- else if(l.btxt)n.push(`The base duty is specific ("${l.btxt}"), so it cannot be shown as a percentage.`);
- if(l.k==="EXC")n.push(`This line is excluded from ${p.imp}'s tariff commitments, so the MFN duty applies whatever the origin. ${mfnDate(l,p)}`);
- if(l.k==="NC")n.push("Oman's schedule repeats the MFN rate in the modality column, so no CEPA reduction is committed for this line. "+mfnDate(l,p));
+ if(l.btxt&&l.b!=null)n.push(`The base duty is "${l.btxt}". The figures here use only the ad valorem (percentage) part.`);
+ else if(l.btxt)n.push(`The base duty is a specific amount ("${l.btxt}"), so it cannot be shown as a percentage.`);
+ if(l.k==="EXC")n.push(`${p.imp} has excluded this line from its tariff commitments, so the MFN duty applies whatever the origin of the goods. ${mfnDate(l,p)}`);
+ if(l.k==="NC")n.push("Oman's schedule repeats the MFN rate in the modality column, so there is no commitment to reduce the duty on this line. "+mfnDate(l,p));
  return n;
 }
 const S_OPEN=new Set();
@@ -1134,34 +1139,34 @@ function renderDetail(){
  const multi=L.length>1&&groups(L).length>1;
  const mism=it.f!=="B"&&it.f!==S.dir;
  const r=it.psr,notes=notesFor(l,p);
- const nowLine=l.k==="PRO"?"":l.now==null?`Current rate set by notification ${badge("p")}`:l.ns==="i"&&!phasing(l)?`${pct(l.now)} this year ${badge("i")}`:"";
+ const nowLine=l.k==="PRO"?"":l.now==null?`The current rate is set by notification ${badge("p")}`:l.ns==="i"&&!phasing(l)?`${pct(l.now)} this year ${badge("i")}`:"";
  const chart=pathHtml(l,p);
  const tr=TRADE.rows[it.h]||[];
- const tsum=[tr[0]?`${usd(tr[0])} India → Oman`:"",tr[2]?`${usd(tr[2])} Oman → India`:""].filter(Boolean).join(" · ")||"Little recorded trade";
+ const tsum=[tr[0]?`${usd(tr[0])} from India to Oman`:"",tr[2]?`${usd(tr[2])} from Oman to India`:""].filter(Boolean).join(", ")||"Little recorded trade";
  const tx=r&&r.alts.some(a=>a.ctc)&&it.ch>=50&&it.ch<=63;
  const C=[
-  ["Wholly obtained",`Goods wholly obtained in ${p.exp} always qualify, whatever the rule.`,"Art. 3.3, 3.4"],
-  r.alts.some(a=>a.ctc)?["De minimis",`Non-originating materials that fail the change of classification are allowed up to 10% of the FOB or ex-works value${tx?", or for textiles of chapters 50–63 under 10% of the weight of all materials":""}. Their value still counts in the value addition.`,"Art. 3.5"]:null,
-  r.alts.some(a=>a.va!=null)||r.jew?["Value addition",`Build-down: (FOB − non-originating materials) ÷ FOB. Build-up: (originating materials + direct labour + direct overheads) ÷ FOB, with a threshold five points lower${it.ch===71?". In chapter 71 value addition is on FOB value":""}.`,"Art. 3.3, Annex 3B Rule 1"]:null,
-  ["Cumulation",`Materials originating in ${p.imp} count as originating, if the last process in ${p.exp} goes beyond minimal operations.`,"Art. 3.7"],
-  ["Not enough alone",`Packing, labelling, sorting, simple mixing, simple cutting, dilution, simple assembly, slaughter and similar minimal operations. The final manufacture must take place in ${p.exp}.`,"Art. 3.6, 3.3.5"],
-  ["Indirect materials","Fuel, tools, dies, catalysts and safety gear count as originating; retail packaging and standard accessories count in the value addition.","Art. 3.8–3.10"],
-  ["Direct consignment","Ship directly, or through a third country only under customs control with no operations beyond unloading, reloading and keeping the goods in good condition.","Art. 3.12"]
+  ["Wholly obtained",`Goods wholly obtained in ${p.exp} always qualify, whatever the rule for the product.`,"Art. 3.3, 3.4"],
+  r.alts.some(a=>a.ctc)?["De minimis",`Non-originating materials that do not meet the change of classification are allowed up to 10% of the FOB or ex-works value${tx?", or for textiles of chapters 50 to 63 under 10% of the weight of all materials":""}. They are still counted as non-originating when the value addition is calculated.`,"Art. 3.5"]:null,
+  r.alts.some(a=>a.va!=null)||r.jew?["Value addition",`Build-down method: (FOB − non-originating materials) ÷ FOB. Build-up method: (originating materials + direct labour + direct overheads) ÷ FOB, where the minimum is five points lower${it.ch===71?". For chapter 71 the value addition is calculated on the FOB value":""}.`,"Art. 3.3, Annex 3B Rule 1"]:null,
+  ["Cumulation",`Materials originating in ${p.imp} are treated as originating, if the last process in ${p.exp} is more than minimal operations.`,"Art. 3.7"],
+  ["Minimal operations",`Packing, labelling, sorting, simple mixing, simple cutting, dilution, simple assembly, slaughter and similar operations are not enough on their own. The final manufacture must take place in ${p.exp}.`,"Art. 3.6, 3.3.5"],
+  ["Indirect materials","Fuel, tools, dies, catalysts and safety gear are treated as originating. Retail packaging and standard accessories are counted in the value addition.","Art. 3.8 to 3.10"],
+  ["Direct consignment","The goods must be shipped directly, or through a third country only under customs control, with no operations other than unloading, reloading and keeping the goods in good condition.","Art. 3.12"]
  ].filter(Boolean);
  const figs=[
-  ["Base rate · MFN as on 1 Apr 2022",esc(baseTxt(l)),`${badge("v")} · ${srcl([p.src])}`],
+  ["Base rate (MFN on 1 April 2022)",esc(baseTxt(l)),`${badge("v")} ${srcl([p.src])}`],
   mfnOnly(l)?["CEPA duty now","No CEPA rate",`The MFN duty applies ${badge("v")}`]:["CEPA duty now",esc(l.k==="PRO"?"Prohibited":l.now==null?"Set by notification":pct(l.now)),badge(l.ns)],
-  (l.k==="TEP"||l.k==="TR")&&l.fin!=null?["End rate",pct(l.fin),`in CEPA year ${l.yrs}${l.mor?`, after a ${l.mor}-year moratorium`:""}`]:null,
+  (l.k==="TEP"||l.k==="TR")&&l.fin!=null?["Final rate",pct(l.fin),`in CEPA year ${l.yrs}${l.mor?`, with no reduction in the first ${l.mor} years`:""}`]:null,
   ["Official modality",esc(l.mod),p.t==="om"&&STG[l.mod]?esc("Staging "+l.mod+": "+STG[l.mod]):""],
-  ["National line",`${fh8(l.h8)}${l.sno?` · S.No ${l.sno}`:""}`,esc(l.d)],
-  l.n20?["Notification 20/2026-Customs",l.n20.k==="m"?"Not listed: no cut this year":l.n20.k==="a"?"Renumbered":`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}`,l.n20.k==="m"?`No cut until CEPA year ${l.mor+1} ${badge("v")}`:l.n20.k==="a"?"Check the current tariff code":`${badge("v")} · cite on the Bill of Entry · ${srcl(["n20"])}`]:null
+  ["National line",`${fh8(l.h8)}${l.sno?` (S.No ${l.sno})`:""}`,esc(l.d)],
+  l.n20?["Notification 20/2026-Customs",l.n20.k==="m"?"Not listed, as there is no reduction this year":l.n20.k==="a"?"Renumbered":`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}`,l.n20.k==="m"?`No reduction until CEPA year ${l.mor+1} ${badge("v")}`:l.n20.k==="a"?"Please check the current tariff code":`${badge("v")} Please quote this on the Bill of Entry. ${srcl(["n20"])}`]:null
  ].filter(Boolean);
  $("#detail").innerHTML=`<article class="prod">
   <div class="phead"><div>
   <p class="kick">${gTag(it.ch)}<span class="hs">HS ${fhs(it.h)}</span> · <span class="nw">${FLAG[p.exp]} ${p.exp} → ${FLAG[p.imp]} ${p.imp}</span>${ICAI_BY[it.h]?` · <span class="icai" title="Rank on the ICAI Muscat Chapter's list of India's top 100 exports to Oman, FY ${FY}">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
   <h2 class="title">${esc(it.d)}</h2>
   </div><div class="pact"><button class="btn" type="button" id="pdftop">Export to PDF</button><span class="meta" id="pdftopmsg"></span></div></div>
-  ${mism?`<p class="hint">Most trade in this product runs ${FLAG[p.imp]} ${p.imp} → ${FLAG[p.exp]} ${p.exp}. <button type="button" class="lnk" id="swdir">Switch direction</button></p>`:""}
+  ${mism?`<p class="hint">Most trade in this product is from ${FLAG[p.imp]} ${p.imp} to ${FLAG[p.exp]} ${p.exp}. <button type="button" class="lnk" id="swdir">Switch direction</button></p>`:""}
   <div class="answer${chart?"":" solo"}">
    <div>
     <p class="lab">Import duty in ${FLAG[p.imp]} ${p.imp}</p>
@@ -1172,13 +1177,13 @@ function renderDetail(){
    ${chart?`<div class="chart">${chart}</div>`:""}
   </div>
   <div class="facts">
-   <div><span>Rule of origin</span><b>${esc(psrCode(r)==="WO"?"Wholly obtained":psrCode(r))}</b><small class="plain">${esc(ruleShort(r,p.exp))}</small><small>${badge("v")} · Annex 3B</small></div>
-   <div><span>Proof of origin</span><b>Certificate of origin</b><small>Annex 3C form, valid 12 months · <button type="button" class="lnk" id="todocs">steps</button></small></div>
-   <div><span>Tariff line${multi?"s":""}</span><b>${fh8(l.h8)}</b><small>${multi?`1 of ${L.length} with different rates · <button type="button" class="lnk" id="gochoose">choose yours</button>`:L.length>1?`${L.length} lines, same treatment`:esc(p.sch)}</small></div>
+   <div><span>Rule of origin</span><b>${esc(psrCode(r)==="WO"?"Wholly obtained":psrCode(r))}</b><small class="plain">${esc(ruleShort(r,p.exp))}</small><small>${badge("v")} Annex 3B</small></div>
+   <div><span>Proof of origin</span><b>Certificate of origin</b><small>Annex 3C form, valid for 12 months. <button type="button" class="lnk" id="todocs">See the steps</button></small></div>
+   <div><span>Tariff line${multi?"s":""}</span><b>${fh8(l.h8)}</b><small>${multi?`One of ${L.length} lines with different rates. <button type="button" class="lnk" id="gochoose">Choose your line</button>`:L.length>1?`${L.length} lines, all with the same rates`:esc(p.sch)}</small></div>
   </div>
   ${notes.length?`<div class="notes">${notes.map(n=>`<div class="callout">${nw(esc(n))}</div>`).join("")}</div>`:""}
   <div class="more">
-   ${sec("save","Duty saving on a shipment","",`<p class="meta">Customs duty only, on the assessable (CIF) value. Leaves out VAT/IGST, cesses, surcharges and any anti-dumping or safeguard duty. Rates are filled in from the line above: edit them to test today's applied rate.${l.q||(l.n20&&l.n20.t==="III")?" The saving applies only to imports within the quota.":""}</p>
+   ${sec("save","Duty saving on a shipment","",`<p class="meta">This covers only the customs duty on the assessable (CIF) value. VAT, IGST, cesses, surcharges and any anti-dumping or safeguard duty are not included. The rates are taken from the line above, and you can change them to today's rates.${l.q||(l.n20&&l.n20.t==="III")?" The saving applies only to imports within the quota.":""}</p>
     <div class="calc">
      <div><label for="cv">Shipment value (CIF)</label><input id="cv" type="number" min="0" step="any" value="${store.get("cv",100000)}"></div>
      <div><label for="cc">Currency</label><select id="cc">${["USD","OMR","INR"].map(c=>`<option ${store.get("cc","USD")===c?"selected":""}>${c}</option>`).join("")}</select></div>
@@ -1191,18 +1196,18 @@ function renderDetail(){
      <div>
       <p class="psr">${esc(psrCode(r))}</p>
       <p style="margin:0 0 10px">${esc(psrPlain(r))}</p>
-      <p class="src">Annex 3B, ${esc(r.ref)}${r.note?`: ${esc(r.note)}`:""} · ${badge("v")} · ${srcl(["a3b","ch3",p.imp==="India"?"n48":""].filter(Boolean))}. The rules are due for review within two years of entry into force (Annex 3B, Rule 2).</p>
-      <div class="row" style="margin-top:14px"><button class="btn" type="button" id="toorigin">Run origin check for ${fhs(it.h)}</button></div>
+      <p class="src">Annex 3B, ${esc(r.ref)}${r.note?` (${esc(r.note)})`:""} ${badge("v")} ${srcl(["a3b","ch3",p.imp==="India"?"n48":""].filter(Boolean))}. The rules are to be reviewed within two years of the CEPA coming into force (Annex 3B, Rule 2).</p>
+      <div class="row" style="margin-top:14px"><button class="btn" type="button" id="toorigin">Check the origin for ${fhs(it.h)}</button></div>
      </div>
      <dl class="cond">${C.map(([a,d,x])=>`<div><dt>${a}</dt><dd>${esc(d)} <em>${x}</em></dd></div>`).join("")}</dl>
     </div>`)}
-   ${sec("line","Tariff line, rates and sources",`${fh8(l.h8)} · ${esc(shortMod(l))}`,`<dl class="figs figs2">${figs.map(([a,v,x])=>`<div${a==="National line"||a.startsWith("Notification")?' class="wide"':""}><dt>${a}</dt><dd>${v}${x?`<small>${x}</small>`:""}</dd></div>`).join("")}</dl>
-    ${l.ns==="i"&&l.side==="om"?`<p class="meta" style="max-width:72ch">Oman hasn't published its year-by-year rates for this line: the agreement gives only the start rate and the end year. The chart assumes equal annual cuts from 1 June 2026, so confirm the rate charged today with Oman's customs or an Omani importer before relying on it.</p>`:l.ns==="i"?`<p class="meta" style="max-width:72ch">The binding year-by-year rates are set in ${esc(p.yr)}, which is not loaded yet. The chart assumes ${l.mor?`no cut in the first ${l.mor} years, then `:""}equal annual cuts from 1 June 2026: confirm the current rate before relying on it.</p>`:""}
-    <p class="src">Where the applied MFN duty is lower than the CEPA rate, the importer may claim the lower rate (Art. 2.4.3); today's applied rate may differ from the 2022 base. ${srcl(["ch2"])}</p>
+   ${sec("line","Tariff line, rates and sources",`${fh8(l.h8)}, ${esc(shortMod(l))}`,`<dl class="figs figs2">${figs.map(([a,v,x])=>`<div${a==="National line"||a.startsWith("Notification")?' class="wide"':""}><dt>${a}</dt><dd>${v}${x?`<small>${x}</small>`:""}</dd></div>`).join("")}</dl>
+    ${l.ns==="i"&&l.side==="om"?`<p class="meta" style="max-width:72ch">Oman has not published its year-by-year rates for this line. The agreement gives only the starting rate and the final year. The chart assumes equal reductions every year from 1 June 2026, so please confirm today's rate with Oman's customs or an Omani importer before relying on it.</p>`:l.ns==="i"?`<p class="meta" style="max-width:72ch">The year-by-year rates are set by India's notifications. The chart assumes ${l.mor?`no reduction in the first ${l.mor} years and then `:""}equal reductions every year from 1 June 2026, so please confirm the current rate before relying on it.</p>`:""}
+    <p class="src">If today's MFN rate is lower than the CEPA rate, the importer may claim the lower rate (Art. 2.4.3). Today's MFN rate may be different from the 2022 base rate. ${srcl(["ch2"])}</p>
     ${L.length>1?`<div class="chooser" id="chooser">${nlTable(it,p)}</div>`:""}`)}
    ${sec("trade","Trade in this product",esc(tsum),`<p style="margin:0">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""}</p><p class="src">${srcl(["ts"])}</p>
-    ${ICAI_BY[it.h]?`<p style="margin:16px 0 6px"><b>On ICAI's list of India's top 100 exports to Oman</b></p><div class="scroll"><table><thead><tr><th>Rank</th><th>Eight-digit line</th><th>Commodity (as listed)</th><th>FY 2024–25, US$ m</th><th>FY ${FY}, US$ m</th></tr></thead><tbody>${ICAI_BY[it.h].map(r=>`<tr><td>#${r[0]}</td><td class="hs">${fh8(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].toFixed(2)}</td><td>${r[4].toFixed(2)}</td></tr>`).join("")}</tbody></table></div><p class="src">${srcl(["icai"])}</p>`:""}`)}
-   ${sec("brief","Export and share","PDF, text or a client note",`<p class="meta" style="max-width:68ch">One report of this product: the duty now and year by year, the rule of origin, your origin-check answers and result, and the documents to prepare. Or copy a short version as text${aiReady?", or let Claude draft a client note from this line's data only":""}.</p>
+    ${ICAI_BY[it.h]?`<p style="margin:16px 0 6px"><b>This product is on ICAI's list of India's top 100 exports to Oman</b></p><div class="scroll"><table><thead><tr><th>Rank</th><th>Eight-digit line</th><th>Commodity (as listed)</th><th>FY 2024-25, US$ m</th><th>FY ${FY}, US$ m</th></tr></thead><tbody>${ICAI_BY[it.h].map(r=>`<tr><td>#${r[0]}</td><td class="hs">${fh8(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].toFixed(2)}</td><td>${r[4].toFixed(2)}</td></tr>`).join("")}</tbody></table></div><p class="src">${srcl(["icai"])}</p>`:""}`)}
+   ${sec("brief","Download or copy the details",aiReady?"PDF, text or client note":"PDF or text",`<p class="meta" style="max-width:68ch">The PDF report has the duty for each year, the rule of origin, your origin check answers and result, and the documents to prepare. You can also copy a short version as text${aiReady?", or ask Claude to draft a client note using only the data for this line":""}.</p>
     <div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="pdfbtn">Export to PDF</button><button class="btn" type="button" id="copybrief">Copy as text</button>${aiReady?`<button class="btn" type="button" id="ainote">Draft client note with AI</button>`:""}<span class="meta" id="briefmsg"></span></div>
     <div id="noteout"></div>`)}
   </div>
@@ -1228,31 +1233,31 @@ function calc(){
  store.set("cv",v);store.set("cc",cur);
  const f=n=>cur+" "+n.toLocaleString(undefined,{maximumFractionDigits:cur==="OMR"?3:0});
  const sm=$("#sum-save");
- if(m===""||c===""){$("#calcout").innerHTML=`<div style="grid-column:1/-1" class="meta">Enter both rates to see the saving.</div>`;if(sm)sm.textContent="Enter the rates";return}
+ if(m===""||c===""){$("#calcout").innerHTML=`<div style="grid-column:1/-1" class="meta">Please enter both rates to see the saving.</div>`;if(sm)sm.textContent="Enter the rates";return}
  const dm=v*m/100,dc=v*Math.min(+c,+m)/100;
- $("#calcout").innerHTML=`<div><span class="meta">Duty at MFN</span><b>${esc(f(dm))}</b></div><div><span class="meta">Duty under CEPA</span><b>${esc(f(dc))}</b></div><div class="save"><span class="meta">Saving</span><b>${esc(f(dm-dc))}</b></div>${+c>+m?`<div style="grid-column:1/-1" class="meta">The MFN rate entered is lower than the CEPA rate, so the lower MFN rate is used (Art. 2.4.3).</div>`:""}`;
- if(sm)sm.textContent=dm-dc>0?`Saves ${f(dm-dc)} on ${f(v)}`:"No saving at these rates";
+ $("#calcout").innerHTML=`<div><span class="meta">Duty at the MFN rate</span><b>${esc(f(dm))}</b></div><div><span class="meta">Duty at the CEPA rate</span><b>${esc(f(dc))}</b></div><div class="save"><span class="meta">Saving</span><b>${esc(f(dm-dc))}</b></div>${+c>+m?`<div style="grid-column:1/-1" class="meta">The MFN rate entered is lower than the CEPA rate, so the tool uses the MFN rate (Art. 2.4.3).</div>`:""}`;
+ if(sm)sm.textContent=dm-dc>0?`Saving of ${f(dm-dc)} on ${f(v)}`:"No saving at these rates";
 }
 function lineData(it){
  const p=party(S.dir),[l]=selLine(it,p.t);
- return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:treatText(l),cepa_rate_now:mfnOnly(l)?`no CEPA rate: the MFN duty applies (${baseTxt(l)} on 1 April 2022; check today's rate)`:l.now==null?"set by notification":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal annual cuts; confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",notes:notesFor(l,p),notification:notified(l)?`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}${l.n20.a?`: ${l.n20.b}% basic customs duty plus ${l.n20.a}% AIDC`:""}${l.n20.t==="III"?`, tariff-rate quota ${l.n20.q}`:""}`:"",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:l.now===0?"":"Art. 2.4.3: importer may claim the applied MFN rate where it is lower",certificate:"Certificate of origin per Annex 3C, valid 12 months from issue, for one import declaration; issued before shipment or within 5 working days after",claim_route:S.dir==="OI"?"Bill of Entry citing Notification 20/2026-Customs and its serial number; CAROTAR 2020 declaration; certificate of origin from Oman's issuing authority; DGFT TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (reported: DGFT eCoO platform); Omani importer submits it with the import declaration"}};
+ return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:treatText(l),cepa_rate_now:mfnOnly(l)?`no CEPA rate, so the MFN duty applies (${baseTxt(l)} on 1 April 2022, please check today's rate)`:l.now==null?"set by notification":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal reductions every year, please confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",notes:notesFor(l,p),notification:notified(l)?`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}${l.n20.a?`: ${l.n20.b}% basic customs duty plus ${l.n20.a}% AIDC`:""}${l.n20.t==="III"?`, tariff-rate quota ${l.n20.q}`:""}`:"",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:l.now===0?"":"the importer may claim today's MFN rate if it is lower (Art. 2.4.3)",certificate:"Certificate of origin as per Annex 3C, issued before shipment or within 5 working days after it, and valid for 12 months from issue and for one import declaration",claim_route:S.dir==="OI"?"Bill of Entry quoting Notification 20/2026-Customs and its serial number, CAROTAR 2020 declaration, certificate of origin from Oman's issuing authority, and DGFT's TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (through DGFT's eCoO platform, as per published reports), which the Omani importer submits with the import declaration"}};
 }
 function brief(it){
  const {p,data:d}=lineData(it);
- return [`India–Oman CEPA: HS ${d.hs6}, ${d.description}`,
+ return [`India-Oman CEPA, HS ${d.hs6}: ${d.description}`,
  `Direction: ${d.direction} (${d.schedule})`,
  `National line: ${d.national_line}, ${d.national_description}`,
- `Base rate (MFN as on 1 Apr 2022): ${d.base_rate_mfn_1apr2022} [Verified]`,
- `Official modality: ${d.official_modality} → ${d.treatment}`,
+ `Base rate (MFN on 1 April 2022): ${d.base_rate_mfn_1apr2022} [Verified]`,
+ `Official modality: ${d.official_modality}. ${d.treatment}.`,
  `CEPA duty now: ${d.cepa_rate_now} [${d.cepa_rate_status}]`,
  ...d.notes.map(n=>"Note: "+n),
- d.notification?`Notification 20/2026-Customs: ${d.notification} (cite on the Bill of Entry)`:null,
- d.lower_mfn_rule?`Lower MFN: ${d.lower_mfn_rule}`:null,
+ d.notification?`Notification 20/2026-Customs: ${d.notification}. Please quote this on the Bill of Entry.`:null,
+ d.lower_mfn_rule?`Lower MFN rate: ${d.lower_mfn_rule}`:null,
  `Rule of origin, ${psrSrc(p.imp)}: ${d.psr}. ${d.psr_meaning}`,
  `Certificate: ${d.certificate}`,
- `Claim: ${d.claim_route}`,
- `Sources: CEPA Annex 2A/2B, Chapter 3, Annex 3B (Department of Commerce)${p.imp==="India"?"; Notifications 20/2026-Customs and 48/2026-Customs (N.T.)":""}.`,
- `Prototype output for demonstration only: not legal, tax or customs advice.`].filter(Boolean).join("\n");
+ `Documents for the claim: ${d.claim_route}`,
+ `Sources: CEPA Annex 2A/2B, Chapter 3, Annex 3B (Department of Commerce)${p.imp==="India"?", and Notifications 20/2026-Customs and 48/2026-Customs (N.T.)":""}.`,
+ `This is a prototype for demonstration only and is not legal, tax or customs advice.`].filter(Boolean).join("\n");
 }
 /* ---------- export to PDF: a print layout of the whole analysis for one product ---------- */
 const PAGES="https://qasimtalajawala.github.io/india-oman-cepa-desk/";
@@ -1261,43 +1266,43 @@ function reportHTML(it){
  const keep=O.hs;loadO(it.h);O.exp=exp;const e=evalO(),r=oResult(e,imp,true),ps=it.psr,ex=isEx();
  const yn=v=>v==="y"?"Yes":v==="n"?"No":"Not answered";
  const qa=[];
- if(ps.wo)qa.push([`Wholly obtained in ${exp}?`,yn(O.wo)]);else qa.push([`Made or processed in ${exp}, not just packed?`,yn(O.ops)]);
- if(ps.mp)qa.push(["Steel melted and first poured in India or Oman?",yn(O.mp)]);
- if(ps.gdb)qa.push(["Certified good delivery bars?",yn(O.gdb)]);
+ if(ps.wo)qa.push([`Is it wholly obtained in ${exp}?`,yn(O.wo)]);else qa.push([`Is it actually made or processed in ${exp}?`,yn(O.ops)]);
+ if(ps.mp)qa.push(["Was the steel melted and first poured in India or Oman?",yn(O.mp)]);
+ if(ps.gdb)qa.push(["Are the bars certified good delivery bars?",yn(O.gdb)]);
  if(ps.jew)qa.push(["Type of article",ps.jew.o[O.jew|0][0]]);
  const impQ=ps.wo?O.wo==="n":!ps.mp&&!ps.gdb;
- if(impQ)qa.push(["Contains imported materials?",yn(O.imp)]);
+ if(impQ)qa.push(["Does it contain imported materials?",yn(O.imp)]);
  const mats=impQ&&O.imp==="y"?O.mats.filter(m=>(m.n||"").trim()||hs6(m)||String(m.v??"").trim()):[];
  if(impQ&&O.imp==="y")qa.push(["Selling price (FOB)",amt(O.fob)?amt(O.fob).toLocaleString():"Not given"]);
- if(e.wtQ)qa.push([`${e.wtQ} under 10% of the weight of all materials?`,yn(O.wt)]);
- if(O.meth==="up")qa.push(["Build-up method: local materials, labour, overheads",[O.vom,O.lab,O.ovh].map(x=>amt(x).toLocaleString()).join(" · ")]);
+ if(e.wtQ)qa.push([`Does ${e.wtQ} weigh less than 10% of all the materials used?`,yn(O.wt)]);
+ if(O.meth==="up")qa.push(["Local materials, labour and overheads (build-up method)",[O.vom,O.lab,O.ovh].map(x=>amt(x).toLocaleString()).join(" + ")]);
  const answered=O.ops!=null||O.wo!=null||O.mp!=null||O.gdb!=null;
  if(keep&&keep!==it.h)loadO(keep);
  const cv=+store.get("cv",100000)||100000,cur=store.get("cc","USD"),f=n=>cur+" "+n.toLocaleString(undefined,{maximumFractionDigits:cur==="OMR"?3:0});
- const save=!mfnOnly(l)&&l.b!=null&&l.now!=null?`On a shipment of ${f(cv)} (CIF): duty at the MFN rate ${f(cv*l.b/100)}, under the CEPA ${f(cv*Math.min(l.now,l.b)/100)}, a saving of ${f(cv*(l.b-Math.min(l.now,l.b))/100)}.`:"";
+ const save=!mfnOnly(l)&&l.b!=null&&l.now!=null?`On a shipment of ${f(cv)} (CIF), the duty is ${f(cv*l.b/100)} at the MFN rate and ${f(cv*Math.min(l.now,l.b)/100)} at the CEPA rate, which is a saving of ${f(cv*(l.b-Math.min(l.now,l.b))/100)}.`:"";
  const rows=[
   ["National line",`${fh8(l.h8)}${l.sno?` (S.No ${l.sno})`:""}: ${esc(l.d)}`],
   ["Base rate (MFN, 1 April 2022)",`${esc(baseTxt(l))} ${badge("v")}`],
-  notified(l)?["Notification 20/2026-Customs",`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}: cite it on the Bill of Entry ${badge("v")}`]:null,
-  ["CEPA rate this year",mfnOnly(l)?`None: ${esc(imp)}'s MFN duty applies ${badge("v")}`:l.k==="PRO"?"Prohibited":l.now==null?`Set by notification ${badge("p")}`:`${pct(l.now)} in CEPA year ${CY} (${cyYears(CY)}) ${badge(l.ns)}`],
-  phasing(l)?["End rate",`${esc(endText(l))} ${badge("v")}`]:["Treatment",`${esc(treatText(l))} ${badge("v")}`],
-  ["Official modality",esc(l.mod)+(p.t==="om"&&STG[l.mod]?` (staging ${l.mod}: ${STG[l.mod].toLowerCase()})`:"")],
+  notified(l)?["Notification 20/2026-Customs",`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}. Please quote this on the Bill of Entry. ${badge("v")}`]:null,
+  ["CEPA rate this year",mfnOnly(l)?`There is no CEPA rate, so ${esc(imp)}'s MFN duty applies ${badge("v")}`:l.k==="PRO"?"Prohibited":l.now==null?`Set by notification ${badge("p")}`:`${pct(l.now)} in CEPA year ${CY} (${cyYears(CY)}) ${badge(l.ns)}`],
+  phasing(l)?["Final rate",`${esc(endText(l))} ${badge("v")}`]:["CEPA treatment",`${esc(treatText(l))} ${badge("v")}`],
+  ["Official modality",esc(l.mod)+(p.t==="om"&&STG[l.mod]?` (staging ${l.mod}, ${STG[l.mod].replace(/^./,c=>c.toLowerCase())})`:"")],
   ...notesFor(l,p).map(n=>["Note",esc(n)]),
   save?["Duty saving",esc(save)]:null].filter(Boolean);
- const path=P&&P.length>2?`<table class="rp-yr"><tr><th>CEPA year</th>${P.map(x=>`<td>${x.b?"Base":x.y}</td>`).join("")}</tr><tr><th>Rate</th>${P.map(x=>`<td${x.now?' class="now"':""}>${pct(x.v)}</td>`).join("")}</tr></table><p class="rp-s">${l.ns==="i"?(l.side==="om"?"Projected: Oman hasn't published its year-by-year rates, so equal yearly cuts from 1 June 2026 are assumed. ":"Projected: equal yearly cuts from 1 June 2026. "):""}Year 1 runs from 1 June 2026 to 31 May 2027.</p>`:"";
+ const path=P&&P.length>2?`<table class="rp-yr"><tr><th>CEPA year</th>${P.map(x=>`<td>${x.b?"Base":x.y}</td>`).join("")}</tr><tr><th>Rate</th>${P.map(x=>`<td${x.now?' class="now"':""}>${pct(x.v)}</td>`).join("")}</tr></table><p class="rp-s">${esc(capTxt(l))} Year 1 is from 1 June 2026 to 31 May 2027.</p>`:"";
  const k=S.dir,docs=DOCS[k].s.map((x,i)=>`<li><b>${checks[k+i]?"☑":"☐"} ${esc(x[1])}</b> <span class="rp-s">(${esc(x[0])})</span><br>${esc(x[2])} ${badge(x[3])}</li>`).join("");
  const keys=[...new Set([p.src,"a3b","ch3","a3a","a3c",...DOCS[k].s.flatMap(x=>x[4]),"ts"])].filter(x=>SRC[x]);
  const now=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
- return `<header class="rp-h"><p class="rp-s">India–Oman CEPA Desk · product report · ${esc(now)}</p>
-  <h1>${esc(it.d)}</h1><p>HS ${fhs(it.h)} · ${esc(exp)} → ${esc(imp)} (import duty in ${esc(imp)})${ICAI_BY[it.h]?` · ICAI top 100: ${esc(icaiRanks(it.h))}`:""}</p></header>
+ return `<header class="rp-h"><p class="rp-s">India–Oman CEPA Desk, product report dated ${esc(now)}</p>
+  <h1>${esc(it.d)}</h1><p>HS ${fhs(it.h)}, from ${esc(exp)} to ${esc(imp)} (import duty in ${esc(imp)})${ICAI_BY[it.h]?`, ICAI top 100: ${esc(icaiRanks(it.h))}`:""}</p></header>
  <h2>1. Import duty in ${esc(imp)}</h2><table class="rp-t">${rows.map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</table>${path}
- <h2>2. Rule of origin</h2><p><b>${esc(psrCode(ps)==="WO"?"Wholly obtained (WO)":psrCode(ps))}</b> · ${esc(psrSrc(imp))}, ${esc(ps.ref)} ${badge("v")}</p><p>${esc(ruleSimple(ps,exp))}</p><p class="rp-s">${esc(psrPlain(ps))}</p>
- <h2>3. Origin check</h2>${answered?`${ex?"<p><b>Worked example:</b> the answers and costs below are the tool's invented figures, not yours. Enter your own on the Origin check tab, then export again.</p>":""}<div class="rp-o">${r.res}</div><table class="rp-t">${qa.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table>
-  ${mats.length?`<table class="rp-t rp-m"><tr><th>Imported material</th><th>HS code</th><th>Cost</th></tr>${mats.map(m=>`<tr><td>${esc((m.n||"").trim()||"—")}</td><td>${esc(hs6(m)||m.h||"—")}</td><td>${amt(m.v)?amt(m.v).toLocaleString():"—"}</td></tr>`).join("")}</table>`:""}`:`<p>Not answered yet. The Origin check tab tests the goods against this rule.</p>`}
+ <h2>2. Rule of origin</h2><p><b>${esc(psrCode(ps)==="WO"?"Wholly obtained (WO)":psrCode(ps))}</b> (${esc(psrSrc(imp))}, ${esc(ps.ref)}) ${badge("v")}</p><p>${esc(ruleSimple(ps,exp))}</p><p class="rp-s">${esc(psrPlain(ps))}</p>
+ <h2>3. Origin check</h2>${answered?`${ex?"<p><b>This is a worked example.</b> The answers and costs below are made up figures. Please enter your own figures on the Origin check tab and export again.</p>":""}<div class="rp-o">${r.res}</div><table class="rp-t">${qa.map(([a,b])=>`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table>
+  ${mats.length?`<table class="rp-t rp-m"><tr><th>Imported material</th><th>HS code</th><th>Cost</th></tr>${mats.map(m=>`<tr><td>${esc((m.n||"").trim()||"-")}</td><td>${esc(hs6(m)||m.h||"-")}</td><td>${amt(m.v)?amt(m.v).toLocaleString():"-"}</td></tr>`).join("")}</table>`:""}`:`<p>The origin check has not been answered yet. You can answer it on the Origin check tab and export again.</p>`}
  <h2>4. Documents and steps: ${esc(DOCS[k].t)}</h2><ol class="rp-d">${docs}</ol>
  <h2>5. Sources</h2><ol class="rp-src">${keys.map(x=>`<li>${esc(SRC[x].t)}<br><span class="rp-s">${esc(SRC[x].u)}</span></li>`).join("")}</ol>
- <p class="rp-s">Status labels: ${Object.values(ST).map(x=>`${esc(x.l)}: ${esc(x.d)}`).join(". ")}.</p>
- <p class="rp-s">Prototype for demonstration and evaluation only: not legal, tax or customs advice. The origin check is a self-check, not a ruling: the issuing authority decides. Built only from public sources. ${PAGES}</p>`;
+ <p class="rp-s">Meaning of the labels: ${Object.values(ST).map(x=>`<b>${esc(x.l)}</b>: ${esc(x.d)}`).join(". ")}.</p>
+ <p class="rp-s">This is a prototype for demonstration and evaluation only. It is not legal, tax or customs advice. The origin check is only a self-check, and the issuing authority takes the final decision. The tool uses only public sources. ${PAGES}</p>`;
 }
 function exportPDF(it,msg){
  $("#report").innerHTML=reportHTML(it);
@@ -1306,10 +1311,10 @@ function exportPDF(it,msg){
  try{window.print()}catch(e){}
  // the claude.ai viewer ignores print: say so, and point to the copy that can save a PDF
  setTimeout(()=>{removeEventListener("beforeprint",on);document.title=t;
-  if(!opened&&$(msg))$(msg).innerHTML=`This viewer can't save PDFs. Open <a href="${PAGES}#hs-${it.h}">the tool on GitHub Pages</a> to export, or use Copy as text.`},500);
+  if(!opened&&$(msg))$(msg).innerHTML=`PDFs cannot be saved from this page. Please open <a href="${PAGES}#hs-${it.h}">the tool on GitHub Pages</a> to export, or use Copy as text.`},500);
 }
 async function copy(txt,msg){
- try{await navigator.clipboard.writeText(txt);$(msg).textContent="Copied."}catch(e){$(msg).textContent="Copy was blocked by the browser: select the text manually."}
+ try{await navigator.clipboard.writeText(txt);$(msg).textContent="Copied."}catch(e){$(msg).textContent="The browser did not allow copying. Please try again."}
 }
 
 /* ---------- AI (Claude via artifact sample capability; hidden when unavailable) ---------- */
@@ -1324,24 +1329,24 @@ const aiCatalogue=()=>ITEMS.map(i=>`${i.h} ${i.d}`).join("\n");
 const aiLines=q=>search(q).slice(0,12).map(i=>`${i.h}\n${i.in.map(l=>` India ${l.h8} ${l.d}`).join("\n")}\n${i.om.map(l=>` Oman ${l.h8} ${l.d}`).join("\n")}`).join("\n");
 // every way a call can fail, in words the user can act on; the code is shown so a report can be traced
 const aiFail=e=>{const c=String(e&&e.code||"error");
- const t=e&&e.own?e.own:c==="not_granted"?"Claude wasn't allowed to run on this page. Reload the page, try again and choose Allow."
-  :c==="rate_limited"?(e.reason==="usage_limit"?"This Claude account has reached its usage limit: try again once it resets.":"Too many requests just now: try again in a minute.")
-  :c==="session_expired"?"The Claude session has ended: sign in to claude.ai again, then reload this page."
-  :c==="refused"?"Claude declined this text: reword it and try again."
-  :c==="empty_completion"?"Claude sent back an empty answer: try again with a little more detail."
-  :/^(sampling_disabled|capability_disabled|capability_removed|not_declared)$/.test(c)?"Claude isn't available to this account in this view. Open the page in a web browser, signed in to claude.ai."
-  :"The request to Claude failed: try again.";
+ const t=e&&e.own?e.own:c==="not_granted"?"Claude was not allowed to run on this page. Please reload the page, try again and choose Allow."
+  :c==="rate_limited"?(e.reason==="usage_limit"?"This Claude account has reached its usage limit. Please try again once it resets.":"There are too many requests at the moment. Please try again in a minute.")
+  :c==="session_expired"?"Your Claude login has expired. Please log in to claude.ai again and reload this page."
+  :c==="refused"?"Claude did not accept this text. Please reword it and try again."
+  :c==="empty_completion"?"Claude sent back an empty answer. Please add a little more detail and try again."
+  :/^(sampling_disabled|capability_disabled|capability_removed|not_declared)$/.test(c)?"Claude is not available to this account in this view. Please log in to claude.ai and open the page in a web browser."
+  :"The request to Claude failed. Please try again.";
  return {t,c:e&&e.own?"":c}};
 async function aiClassify(){
  const q=$("#q").value.trim();
  if(!q){$("#q").focus();return}
  const box=$("#aiout");
- box.innerHTML=`<div class="ai"><b>Classifying…</b><p class="meta" id="aist">Claude is reading the description. This can take up to a minute. If Claude asks for permission, choose Allow.</p></div>`;
+ box.innerHTML=`<div class="ai"><b>Classifying…</b><p class="meta" id="aist">Claude is reading the description. This can take up to a minute. If Claude asks for permission, please choose Allow.</p></div>`;
  const show=()=>box.scrollIntoView({block:"nearest"});show();
- const prompt=`You are an HS classification assistant inside a prototype for the India–Oman CEPA. Classify the product below to an HS 2022 six-digit subheading, applying the General Rules of Interpretation (GRI 1 first, then GRI 3 if needed). The SAMPLE below lists the six-digit codes the app covers; the NATIONAL LINES list the 8-digit lines of the likeliest ones. When the right six-digit code is in the sample and its national lines are listed, pick the India and Oman lines that fit, if the description settles it. If the right subheading is not in the sample, still give your best HS 2022 six-digit code and set in_sample to false: never force a product onto a sample code. Alternatives must be six-digit codes other than your answer: put a doubt between 8-digit lines of the same code under questions. Write codes with dots in the text, as in 1006.30.90. Never state tariff rates: the app looks those up itself.
+ const prompt=`You are an HS classification assistant inside a prototype for the India-Oman CEPA. Classify the product below to an HS 2022 six-digit subheading, applying the General Rules of Interpretation (GRI 1 first, then GRI 3 if needed). The SAMPLE below lists the six-digit codes the app covers; the NATIONAL LINES list the 8-digit lines of the likeliest ones. When the right six-digit code is in the sample and its national lines are listed, pick the India and Oman lines that fit, if the description settles it. If the right subheading is not in the sample, still give your best HS 2022 six-digit code and set in_sample to false: never force a product onto a sample code. Alternatives must be six-digit codes other than your answer: put a doubt between 8-digit lines of the same code under questions. Write codes with dots in the text, as in 1006.30.90. Never state tariff rates: the app looks those up itself.
 Product description: """${q.slice(0,600)}"""
 Answer with JSON only, no prose, in this shape:
-{"hs6":"######","in_sample":true,"hs8_india":"######## or empty","hs8_oman":"######## or empty","confidence":"high|medium|low","reasoning":"max 60 words, cite the heading text and GRI used","alternatives":[{"hs6":"######","why":"max 20 words"}],"questions":["one short question that would settle classification, if any"]}
+{"hs6":"######","in_sample":true,"hs8_india":"######## or empty","hs8_oman":"######## or empty","confidence":"high|medium|low","reasoning":"max 60 words in short, plain, complete sentences without dashes, cite the heading text and GRI used","alternatives":[{"hs6":"######","why":"max 20 words"}],"questions":["one short question that would settle classification, if any"]}
 SAMPLE
 ${aiCatalogue()}
 NATIONAL LINES
@@ -1351,7 +1356,7 @@ ${aiLines(q)||"none listed"}`;
   const m=(r.text||"").match(/\{[\s\S]*\}/);let j=null;
   try{j=m&&JSON.parse(m[0])}catch(e){}
   const hs=String(j&&j.hs6||"").replace(/\D/g,"").slice(0,6);
-  if(!/^\d{6}$/.test(hs))throw {own:"Claude couldn't settle on a six-digit code. Add detail such as the material, use or packing, and try again."};
+  if(!/^\d{6}$/.test(hs))throw {own:"Claude could not decide on a six-digit code. Please add details such as the material, use or packing, and try again."};
   const inS=!!byH[hs],list=x=>Array.isArray(x)?x:x?[x]:[];
   const alts=list(j.alternatives).filter(a=>{const h=String(a&&a.hs6||"").replace(/\D/g,"").slice(0,6);return h.length===6&&h!==hs}).slice(0,3),asks=list(j.questions).filter(q=>typeof q==="string"&&q.trim());
   const conf=/^(high|medium|low)$/i.test(j.confidence||"")?String(j.confidence).toLowerCase():"";
@@ -1360,28 +1365,28 @@ ${aiLines(q)||"none listed"}`;
   store.set("nl",S.nl);
   const pr=!inS&&/^\d{6}$/.test(hs)?psrFor(hs):null;
   box.innerHTML=`<div class="ai"><div class="row" style="justify-content:space-between"><b>AI suggestion</b>${conf?`<span class="badge b-i">${conf} confidence</span>`:""}</div>
-   <p><span class="hs" style="font-size:22px">${hs?esc(fhs(hs)):"—"}</span> ${inS?esc(byH[hs].d):"<span class='meta'>not in the covered sample</span>"}</p>
-   ${ln.length?`<p class="meta">National lines picked: ${esc(ln.join(" · "))}</p>`:""}
+   <p><span class="hs" style="font-size:22px">${hs?esc(fhs(hs)):"-"}</span> ${inS?esc(byH[hs].d):"<span class='meta'>not one of the products covered</span>"}</p>
+   ${ln.length?`<p class="meta">National lines selected: ${esc(ln.join(" and "))}</p>`:""}
    <p class="meta">${esc(j.reasoning||"")}</p>
-   ${pr?`<p class="meta">Rates for this code are outside the sample. Its product-specific rule in Annex 3B is <b>${esc(psrCode(pr))}</b> (${esc(pr.ref)}).</p>`:""}
+   ${pr?`<p class="meta">The tool does not have the rates for this code. Its product-specific rule in Annex 3B is <b>${esc(psrCode(pr))}</b> (${esc(pr.ref)}).</p>`:""}
    ${alts.length?`<p class="meta">Also considered: ${alts.map(a=>{const h=String(a.hs6).replace(/\D/g,"").slice(0,6);return byH[h]?`<button class="btn" data-h="${h}" style="min-height:36px;padding:2px 10px">${esc(fhs(h))}</button> ${esc(a.why||"")}`:`${esc(fhs(h.padEnd(6,"0")))} ${esc(a.why||"")}`}).join("; ")}</p>`:""}
-   ${asks.length?`<p class="meta">To settle it: ${esc(asks.join(" "))}</p>`:""}
-   <p class="src">AI classification is a starting point: confirm it before filing. Rates and rules shown come from the official schedules in the dataset, not from the AI.</p></div>`;
+   ${asks.length?`<p class="meta">To confirm the code, please check: ${esc(asks.join(" "))}</p>`:""}
+   <p class="src">This is only a suggestion, so please confirm the classification before filing. The rates and rules shown are from the official schedules. The AI does not supply them.</p></div>`;
   S.aiFor=new Set([hs,...alts.map(a=>String(a.hs6).replace(/\D/g,"").slice(0,6))]);
   if(inS){S.q="";S.keep=true;openH(hs)}else if(S.view==="lookup")location.hash="";
  }catch(e){
   const f=aiFail(e);
-  box.innerHTML=`<div class="ai"><b>${e&&e.own?"Claude needs more detail":"AI classification didn't run"}</b><p class="meta">${esc(f.t)} Keyword search still works.${f.c?` <span class="src">Reason code: ${esc(f.c)}</span>`:""}</p></div>`;show();
+  box.innerHTML=`<div class="ai"><b>${e&&e.own?"Claude needs more details":"The AI classification did not run"}</b><p class="meta">${esc(f.t)} You can still use the normal search.${f.c?` <span class="src">Reason code: ${esc(f.c)}</span>`:""}</p></div>`;show();
  }
 }
 async function aiNote(it){
  const out=$("#noteout"),{data}=lineData(it);
- out.innerHTML=`<div class="gen" id="gen">Thinking…</div>`;
- const prompt=`Write a short advisory note (under 180 words) from a Chartered Accountant to a trading client about the India–Oman CEPA treatment of one product. Use ONLY the data below, and carry over any quota, cess or condition given under notes. The base rate, modality and product-specific rule come from the official CEPA annexes. Where the CEPA rate status is Projected or Set by notification, say plainly that the current-year rate must be confirmed in the implementing notification before relying on it. If the base rate is already 0%, say that the CEPA brings no new duty saving and only fixes the rate at 0%: do not say that duty is eliminated. Word the origin rule for this product (a crop is grown, fish are caught, a mineral is mined). Leave out any field that is empty. Do not invent rates, rules or deadlines. Plain text, no markdown headings. End with one line: "Prototype output, not formal tax or customs advice."
+ out.innerHTML=`<div class="gen" id="gen">Drafting the note…</div>`;
+ const prompt=`Write a short advisory note (under 180 words) from a Chartered Accountant to a trading client about the India-Oman CEPA treatment of one product. Write short, plain, complete sentences, one point each. Do not use slogans, dashes or exclamation marks, and write "please" where the client has to do something. Use ONLY the data below, and carry over any quota, cess or condition given under notes. The base rate, modality and product-specific rule come from the official CEPA annexes. Where the CEPA rate status is Projected or Set by notification, say plainly that the current-year rate must be confirmed in the implementing notification before relying on it. If the base rate is already 0%, say that the CEPA brings no new duty saving and only fixes the rate at 0%: do not say that duty is eliminated. Word the origin rule for this product (a crop is grown, fish are caught, a mineral is mined). Leave out any field that is empty. Do not invent rates, rules or deadlines. Plain text, no markdown headings. End with one line: "This is prototype output and not formal tax or customs advice."
 DATA: ${JSON.stringify(data)}`;
  try{
   await sample(prompt,{modelTier:"default",onText:({text})=>{const g=$("#gen");if(g)g.textContent=text}});
- }catch(e){const g=$("#gen");const f=aiFail(e);if(g)g.textContent=`The AI note could not be drafted. ${f.t} Or use Copy as text instead.${f.c?` Reason code: ${f.c}`:""}`}
+ }catch(e){const g=$("#gen");const f=aiFail(e);if(g)g.textContent=`The AI note could not be drafted. ${f.t} You can also use Copy as text.${f.c?` Reason code: ${f.c}`:""}`}
 }
 
 /* ---------- origin check: plain questions, a live answer, the legal tests underneath ---------- */
@@ -1408,13 +1413,13 @@ const TEX=h=>+h.slice(0,2)>=50&&+h.slice(0,2)<=63;
 // the rule in a few words, for the facts row: "Imports change 6-digit code + 40% value added locally"
 function ruleShort(p,exp){
  if(!p)return "";
- if(p.wo)return `Must be grown, raised, caught or mined in ${exp}`;
+ if(p.wo)return `The goods must be grown, raised, caught or mined in ${exp}`;
  if(p.mp)return "The steel must be melted and first poured in India or Oman";
- if(p.gdb)return "Only certified good delivery gold bars";
- const c={CTSH:"imports change 6-digit code",CTH:"imports change 4-digit heading",CC:"imports change chapter"};
- if(p.jew){const v=p.jew.o.map(x=>x[1]);return `Imports change 6-digit code + ${Math.min(...v)}–${Math.max(...v)}% value added, by type`}
- const one=a=>[a.ctc?c[a.ctc]+(a.ex?` (none from chapter ${a.ex.join(" or ")})`:""):null,a.va!=null?`${a.va}% value added locally`:null].filter(Boolean).join(" + ");
- const t=p.alts.map(one).join(", or ");
+ if(p.gdb)return "Only certified good delivery gold bars qualify";
+ const c={CTSH:"imported materials must have a different HS code (six digits)",CTH:"imported materials must have a different HS heading (four digits)",CC:"imported materials must be from a different chapter"};
+ if(p.jew){const v=p.jew.o.map(x=>x[1]);return `Imported materials must have a different HS code (six digits), and ${Math.min(...v)}% to ${Math.max(...v)}% of the value must be added locally, depending on the type`}
+ const one=a=>[a.ctc?c[a.ctc]+(a.ex?` (none from chapter ${a.ex.join(" or ")})`:""):null,a.va!=null?`at least ${a.va}% of the value must be added locally`:null].filter(Boolean).join(", and ");
+ const t=(p.alts.length>1?"Either ":"")+p.alts.map(one).join("; or ");
  return t[0].toUpperCase()+t.slice(1);
 }
 // each way to qualify as its own sentence, for rules with options
@@ -1424,7 +1429,7 @@ function ruleAlts(p,exp){
  return p.alts.map(a=>{const t=alt(a);return t[0].toUpperCase()+t.slice(1)+"."});
 }
 function ruleSimple(p,exp){
- if(p.wo)return `It must be wholly obtained in ${exp}: grown, born and raised, caught, fished, mined or extracted there. Imported content of up to 10% of the price is tolerated.`;
+ if(p.wo)return `It must be wholly obtained in ${exp}, which means grown, born and raised, caught, fished, mined or extracted there. Imported content of up to 10% of the price is allowed.`;
  if(p.mp)return "The steel must have been melted and first poured into shape in India or Oman.";
  if(p.gdb)return "Only gold bars certified as Oman or India good delivery bars qualify.";
  if(p.jew){const v=p.jew.o.map(x=>x[1]);return `Every imported material must have a different six-digit HS code from the finished article, and ${Math.min(...v)}% to ${Math.max(...v)}% of its price, depending on the type of article, must be value added in ${exp}.`}
@@ -1439,27 +1444,27 @@ function evalO(){
  const ask=t=>({s:"na",t});
  const nm=m=>"‘"+((m.n||"").trim()||m.h||"a material")+"’";
  const pre=[],legal=[];
- const noCost=ms=>{const x=ms.filter(m=>!amt(m.v));return x.length?ask(`Add the cost of ${x.map(nm).join(", ")}: its CIF value when imported.`):null};
+ const noCost=ms=>{const x=ms.filter(m=>!amt(m.v));return x.length?ask(`Please add the cost of ${x.map(nm).join(", ")} (the CIF value when imported).`):null};
  let wtQ=null;
  // minimal operations (Art. 3.6) apply to everything except wholly obtained goods
  if(!p.wo){
-  if(O.ops==="n")pre.push({s:"no",t:`Packing, labelling, sorting or simple mixing in ${exp} does not make goods ${adjOf(exp)} under the CEPA.`});
-  else if(O.ops==="y")pre.push({s:"ok",t:`The goods are made or processed in ${exp}, not just packed or labelled.`});
-  else pre.push(ask(`Say whether the goods are actually made in ${exp}.`));
+  if(O.ops==="n")pre.push({s:"no",t:`Packing, labelling, sorting or simple mixing in ${exp} does not make the goods ${adjOf(exp)} under the CEPA.`});
+  else if(O.ops==="y")pre.push({s:"ok",t:`The goods are actually made or processed in ${exp}.`});
+  else pre.push(ask(`Please answer whether the goods are actually made in ${exp}.`));
   legal.push(["More than minimal operations (Art. 3.6)",pre[0]]);
  }
- if(p.mp){const r=O.mp==="y"?{s:"ok",t:"The steel was melted and first poured in India or Oman."}:O.mp==="n"?{s:"no",t:"The steel was not melted and first poured in India or Oman."}:ask("Say where the steel was melted and poured.");pre.push(r);legal.push(["Melt and pour in the Parties (Annex 3B)",r])}
- if(p.gdb){const r=O.gdb==="y"?{s:"ok",t:"They are certified good delivery bars."}:O.gdb==="n"?{s:"no",t:"They are not certified good delivery bars."}:ask("Say whether the bars are certified good delivery bars.");pre.push(r);legal.push(["Good delivery gold bars (Annex 3B)",r])}
+ if(p.mp){const r=O.mp==="y"?{s:"ok",t:"The steel was melted and first poured in India or Oman."}:O.mp==="n"?{s:"no",t:"The steel was not melted and first poured in India or Oman."}:ask("Please answer where the steel was melted and poured.");pre.push(r);legal.push(["Melt and pour in the Parties (Annex 3B)",r])}
+ if(p.gdb){const r=O.gdb==="y"?{s:"ok",t:"The bars are certified good delivery bars."}:O.gdb==="n"?{s:"no",t:"The bars are not certified good delivery bars."}:ask("Please answer whether the bars are certified good delivery bars.");pre.push(r);legal.push(["Good delivery gold bars (Annex 3B)",r])}
  if(p.wo){
   let r;
-  if(O.wo==="y")r={s:"ok",t:`Wholly obtained in ${exp}: it qualifies whatever its price.`};
-  else if(O.wo==null)r=ask(`Say whether the goods are wholly obtained in ${exp}.`);
-  else if(O.imp==null)r=ask("Say whether it contains imported materials.");
-  else if(O.imp==="n")r={s:"ok",t:"All of its materials come from India or Oman, which count as local."};
-  else if(!fob)r=ask("Enter the selling price (FOB).");
-  else if(!mats.length)r=ask("List the imported materials and their cost.");
-  else r=noCost(mats)||(vnm<=fob*0.1+1e-9?{s:"ok",t:`Imported content is ${pc(vnm/fob*100)} of the price, within the 10% the rules tolerate.`}:{s:"no",t:`Imported content is ${pcUp(vnm/fob*100)} of the price; for this product no more than 10% is tolerated.`});
-  legal.push(["Wholly obtained (Art. 3.3, 3.4; de minimis Art. 3.5.2)",r]);
+  if(O.wo==="y")r={s:"ok",t:`The goods are wholly obtained in ${exp}, so they qualify whatever their price.`};
+  else if(O.wo==null)r=ask(`Please answer whether the goods are wholly obtained in ${exp}.`);
+  else if(O.imp==null)r=ask("Please answer whether the goods contain imported materials.");
+  else if(O.imp==="n")r={s:"ok",t:"All the materials are from India or Oman, which are treated as local."};
+  else if(!fob)r=ask("Please enter the selling price (FOB).");
+  else if(!mats.length)r=ask("Please list the imported materials and their cost.");
+  else r=noCost(mats)||(vnm<=fob*0.1+1e-9?{s:"ok",t:`Imported content is ${pc(vnm/fob*100)} of the price, which is within the 10% allowed.`}:{s:"no",t:`Imported content is ${pcUp(vnm/fob*100)} of the price, and only 10% is allowed for this product.`});
+  legal.push(["Wholly obtained (Art. 3.3, 3.4, de minimis Art. 3.5.2)",r]);
   const v=pre.some(x=>x.s==="no")||r.s==="no"?"no":pre.some(x=>x.s==="na")||r.s==="na"?"na":"ok";
   return {v,R:[...pre,r],legal,ways:null};
  }
@@ -1468,41 +1473,41 @@ function evalO(){
   const parts=[];
   if(a.ctc){
    const L=LV[a.ctc];let r;
-   if(O.imp==null)r=ask("Say whether it contains imported materials.");
-   else if(O.imp==="n")r={s:"ok",t:"It has no imported materials, so the HS-code test is met."};
+   if(O.imp==null)r=ask("Please answer whether the goods contain imported materials.");
+   else if(O.imp==="n")r={s:"ok",t:"There are no imported materials, so the HS code test is met."};
    else{
     const miss=mats.filter(m=>hs6(m).length<6);
     const same=mats.filter(m=>hs6(m).length===6&&(hs6(m).slice(0,L.n)===O.hs.slice(0,L.n)||(a.ex||[]).includes(hs6(m).slice(0,2))));
-    if(!mats.length)r=ask("List the imported materials and their HS codes.");
-    else if(miss.length)r=ask(`Add the HS code of ${miss.map(nm).join(", ")} (at least six digits): it is on the supplier's invoice.`);
+    if(!mats.length)r=ask("Please list the imported materials and their HS codes.");
+    else if(miss.length)r=ask(`Please add the HS code of ${miss.map(nm).join(", ")} (at least six digits). It is usually on the supplier's invoice.`);
     else if(!same.length)r={s:"ok",t:`Every imported material has a different ${L.w} from the product.`};
     else{
-     const v=same.reduce((x,m)=>x+amt(m.v),0),why=same.map(m=>a.ex&&a.ex.includes(hs6(m).slice(0,2))?`${nm(m)} comes from chapter ${hs6(m).slice(0,2)}, which this rule excludes`:`${nm(m)} has the same ${L.w} as the product`).join("; ");
-     if(!fob)r=ask("Enter the selling price (FOB).");
+     const v=same.reduce((x,m)=>x+amt(m.v),0),why=same.map(m=>a.ex&&a.ex.includes(hs6(m).slice(0,2))?`${nm(m)} comes from chapter ${hs6(m).slice(0,2)}, which this rule excludes`:`${nm(m)} has the same ${L.w} as the product`).join(", and ");
+     if(!fob)r=ask("Please enter the selling price (FOB).");
      else if(noCost(same))r=noCost(same);
-     else if(v<=fob*0.1+1e-9)r={s:"ok",t:`${why}, but it costs no more than 10% of the price, which the rules tolerate.`};
+     else if(v<=fob*0.1+1e-9)r={s:"ok",t:`${why}, but the cost is within the 10% of the price that is allowed.`};
      // textiles and clothing: the 10% may be counted by weight instead (Art. 3.5.1(b))
      else if(TEX(O.hs)){const who=same.map(nm).join(", ");wtQ=who;
-      r=O.wt==="y"?{s:"ok",t:`${why}, but it weighs less than 10% of all the materials, which the rules tolerate for textiles.`}:O.wt==="n"?{s:"no",t:`${why}, and it is more than 10% of both the price and the weight of all the materials.`}:ask(`${why} and costs more than 10% of the price. For textiles the 10% can also be counted by weight: answer the question on weight.`)}
-     else r={s:"no",t:`${why}, and it costs more than 10% of the price.`};
+      r=O.wt==="y"?{s:"ok",t:`${why}, but the weight is less than 10% of all the materials, which is allowed for textiles.`}:O.wt==="n"?{s:"no",t:`${why}. This is more than 10% of the price and more than 10% of the weight of all the materials.`}:ask(`${why}, and the cost is more than 10% of the price. For textiles the 10% can also be checked by weight, so please answer the question on weight.`)}
+     else r={s:"no",t:`${why}, and the cost is more than 10% of the price.`};
     }
    }
-   parts.push([`${LV[a.ctc].legal}${a.ex?` except chapter ${a.ex.join(", ")}`:""}${O.imp==="y"?"; de minimis Art. 3.5":""}`,r]);
+   parts.push([`${LV[a.ctc].legal}${a.ex?` except chapter ${a.ex.join(", ")}`:""}${O.imp==="y"?", de minimis Art. 3.5":""}`,r]);
   }
   if(a.va!=null){
    const up=O.meth==="up",th=up?a.va-5:a.va;let r;
-   if(O.imp==null)r=ask("Say whether it contains imported materials.");
-   else if(O.imp==="n"&&!up)r={s:"ok",t:`All of its value is added in India or Oman (at least ${a.va}% is needed).`};
-   else if(!fob)r=ask("Enter the selling price (FOB).");
-   else if(up&&a.va<=5)r=ask("The build-up threshold is unclear for this rule: use the standard method.");
-   else if(!up&&!mats.length)r=ask("List the imported materials and their cost.");
+   if(O.imp==null)r=ask("Please answer whether the goods contain imported materials.");
+   else if(O.imp==="n"&&!up)r={s:"ok",t:`All of the value is added in India or Oman, and at least ${a.va}% is needed.`};
+   else if(!fob)r=ask("Please enter the selling price (FOB).");
+   else if(up&&a.va<=5)r=ask("The build-up minimum is not clear for this rule, so please use the standard method.");
+   else if(!up&&!mats.length)r=ask("Please list the imported materials and their cost.");
    else if(!up&&noCost(mats))r=noCost(mats);
-   else if(up&&!(amt(O.vom)+amt(O.lab)+amt(O.ovh)))r=ask("Enter the Indian and Omani materials, labour and overheads.");
+   else if(up&&!(amt(O.vom)+amt(O.lab)+amt(O.ovh)))r=ask("Please enter the Indian and Omani materials, labour and overheads.");
    else{
     const va=up?(amt(O.vom)+amt(O.lab)+amt(O.ovh))/fob*100:(fob-vnm)/fob*100;
-    r=va<0?{s:"no",t:`The imported materials cost more than the selling price, so no value is added in ${exp}. Check the amounts.`}:va>=th-1e-9?{s:"ok",t:`${pc(Math.min(va,100))} of the price is value added in ${exp}; at least ${th}% is needed.`}:{s:"no",t:`Only ${pcDown(va)} of the price is value added in ${exp}; at least ${th}% is needed.`};
+    r=va<0?{s:"no",t:`The imported materials cost more than the selling price, so there is no value added in ${exp}. Please check the amounts.`}:va>=th-1e-9?{s:"ok",t:`${pc(Math.min(va,100))} of the price is value added in ${exp}, and at least ${th}% is needed.`}:{s:"no",t:`Only ${pcDown(va)} of the price is value added in ${exp}, and at least ${th}% is needed.`};
    }
-   parts.push([`Value addition ${th}% (${up?"build-up":"build-down"}; Art. 3.3, Annex 3B Rule 1)`,r]);
+   parts.push([`Value addition ${th}% (${up?"build-up":"build-down"} method, Art. 3.3, Annex 3B Rule 1)`,r]);
   }
   const s=parts.some(x=>x[1].s==="no")?"no":parts.some(x=>x[1].s==="na")?"na":"ok";
   return {a,s,parts};
@@ -1516,7 +1521,7 @@ function yn(q,label,help){
  const v=O[q];
  return `<div class="oqn"><p class="oq">${esc(label)}</p><div class="yn" role="group" aria-label="${esc(label)}"><button type="button" data-q="${q}" data-v="y" aria-pressed="${v==="y"}">Yes</button><button type="button" data-q="${q}" data-v="n" aria-pressed="${v==="n"}">No</button></div>${help?`<p class="meta oh">${esc(help)}</p>`:""}</div>`;
 }
-const wtHTML=e=>yn("wt",`Does ${e.wtQ||"that material"} weigh less than 10% of all the materials used?`,"For textiles and clothing, the 10% tolerance can be counted by weight instead of value (Art. 3.5.1(b)).");
+const wtHTML=e=>yn("wt",`Does ${e.wtQ||"that material"} weigh less than 10% of all the materials used?`,"For textiles and clothing, the 10% can be checked by weight instead of value (Art. 3.5.1(b)).");
 function progO(e){
  const p=byH[O.hs].psr,a=[];
  a.push(p.wo?O.wo!=null:O.ops!=null);
@@ -1546,8 +1551,8 @@ function oResult(e,imp,print){
  const R=R0.filter((r,i)=>R0.findIndex(x=>x.t===r.t)===i);
  const otherWays=!e.R&&e.v==="no"&&!preNo.length&&e.ways.length>1;
  const [ln]=selLine(byH[O.hs],party(S.dir).t),none=mfnOnly(ln)||ln.k==="PRO";
- const head={ok:none?"Meets the rule, but no CEPA rate":"Likely qualifies",no:"Likely does not qualify",na:"Answer the questions"}[e.v];
- const sub={ok:none?`The goods count as ${adjOf(exp)}, but ${ln.k==="PRO"?`${imp} prohibits their import`:`${imp} gives tariff line ${fh8(ln.h8)} no CEPA cut, so the normal (MFN) duty still applies`}.`:`The goods can claim the CEPA rate in ${imp}, with a certificate of origin.`,no:`The goods would pay ${imp}'s normal (MFN) duty.`,na:"The answer updates as you go."}[e.v];
+ const head={ok:none?"Meets the rule, but there is no CEPA rate":"Likely qualifies",no:"Likely does not qualify",na:"Please answer the questions"}[e.v];
+ const sub={ok:none?`The goods are treated as ${adjOf(exp)}, but ${ln.k==="PRO"?`${imp} prohibits their import`:`${imp} has not given a CEPA rate on tariff line ${fh8(ln.h8)}, so the normal (MFN) duty still applies`}.`:`The goods can claim the CEPA rate in ${imp} with a certificate of origin.`,no:`The goods would pay the normal (MFN) duty in ${imp}.`,na:"The result will update as you answer."}[e.v];
  const mark={ok:"✓",no:"✕",na:"•"};
  const bar=`<b>${mark[e.v]} ${head}</b><span>See why</span>`;
  const res=`
@@ -1556,16 +1561,16 @@ function oResult(e,imp,print){
    <p class="ovs">${sub}</p>
    <ul class="orl">${R.map(r=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span><span>${esc(r.t)}</span></li>`).join("")}</ul>
    ${otherWays?e.ways.map((w,i)=>`<p class="oway">Option ${i+1} of ${e.ways.length}</p><ul class="orl">${w.parts.map(([,r])=>`<li data-s="${r.s}"><span aria-hidden="true">${mark[r.s]}</span><span>${esc(r.t)}</span></li>`).join("")}</ul>`).join(""):""}
-   ${e.v==="ok"&&e.win&&e.ways.length>1?`<p class="meta">This product has ${e.ways.length} ways to qualify; this one is met.</p>`:""}
-   ${e.v==="ok"?`<p class="meta">Keep the cost sheet, bill of materials and supplier declarations for five years: the issuing authority can ask for them.</p>`:""}
-   <p class="src">A self-check, not a ruling: the issuing authority decides.</p>
+   ${e.v==="ok"&&e.win&&e.ways.length>1?`<p class="meta">This product can qualify in ${e.ways.length} ways, and this one is met.</p>`:""}
+   ${e.v==="ok"?`<p class="meta">Please keep the cost sheet, bill of materials and supplier declarations for five years, as the issuing authority can ask for them.</p>`:""}
+   <p class="src">This is only a self-check. The issuing authority takes the final decision.</p>
    ${print?"":`<p class="rst"><button class="lnk" id="opdf" type="button">Export the full report to PDF</button> <span class="meta" id="opdfmsg"></span></p>`}
 `;
  return {head,bar,res};
 }
 function renderOrigin(){
  if(!S.sel||!byH[S.sel]){
-  $("#ocard").innerHTML=`<div class="empty" style="max-width:62ch">Search for a product at the top first. This check uses that product's rule, and the direction switch sets the exporting country.<div class="row" style="margin-top:14px"><button class="btn" type="button" id="oexload">Try the worked example: aluminium profiles, 7604.29</button></div></div>`;
+  $("#ocard").innerHTML=`<div class="empty" style="max-width:62ch">Please search for a product at the top first. This check uses the rule for that product, and the direction switch sets the exporting country.<div class="row" style="margin-top:14px"><button class="btn" type="button" id="oexload">Open the worked example (aluminium profiles, 7604.29)</button></div></div>`;
   $("#oexload").onclick=()=>{S.sel="760429";store.set("sel",S.sel);loadO("760429");setDir("IO")};
   return;
  }
@@ -1575,12 +1580,12 @@ function renderOrigin(){
  const e=evalO();
  const hasVA=!p.wo&&(p.jew||p.alts.some(a=>a.va!=null));
  const qs=[];
- if(p.wo)qs.push(yn("wo",`Is it wholly obtained in ${exp}?`,`Grown, born and raised, caught, fished, mined or extracted there, with no processing of imported inputs.`));
- if(!p.wo)qs.push(yn("ops",`Is it actually made or processed in ${exp}?`,`Answer Yes if it is manufactured in ${exp}, by you or by your supplier. Answer No if the only work done there is packing, labelling, sorting, simple mixing or simple assembly.`));
+ if(p.wo)qs.push(yn("wo",`Is it wholly obtained in ${exp}?`,`This means grown, born and raised, caught, fished, mined or extracted there, without using any imported inputs.`));
+ if(!p.wo)qs.push(yn("ops",`Is it actually made or processed in ${exp}?`,`Please answer Yes if it is manufactured in ${exp} by you or your supplier. Answer No if the only work done there is packing, labelling, sorting, simple mixing or simple assembly.`));
  if(p.mp)qs.push(yn("mp","Was the steel melted and first poured into shape in India or Oman?",""));
  if(p.gdb)qs.push(yn("gdb","Are these certified Oman or India good delivery gold bars?",""));
  if(p.jew)qs.push(`<div class="oqn"><p class="oq"><label for="ojew" style="font-size:inherit;color:inherit">What kind of article is it?</label></p><select id="ojew" class="osel">${p.jew.o.map((x,i)=>`<option value="${i}" ${i===(O.jew|0)?"selected":""}>${esc(x[0])}</option>`).join("")}</select></div>`);
- if(p.wo?O.wo==="n":!p.mp&&!p.gdb)qs.push(yn("imp","Does it contain imported materials?",`Count only materials made outside India and Oman, and any whose origin you cannot show: materials made in ${imp} count as local.${p.wo?"":" Leave out fuel, tools and catalysts."}`));
+ if(p.wo?O.wo==="n":!p.mp&&!p.gdb)qs.push(yn("imp","Does it contain imported materials?",`Please count only the materials made outside India and Oman, and any materials whose origin you cannot show. Materials made in ${imp} are treated as local.${p.wo?"":" Fuel, tools and catalysts can be left out."}`));
  const showMats=O.imp==="y"&&(p.wo?O.wo==="n":!p.mp&&!p.gdb);
  const {head,bar,res}=oResult(e,imp);
  $("#ocard").innerHTML=`
@@ -1588,24 +1593,24 @@ function renderOrigin(){
   <p class="kick">${gTag(it.ch)}<span class="hs">HS ${fhs(it.h)}</span> · <span class="nw">${FLAG[exp]} ${exp} → ${FLAG[imp]} ${imp}</span>${ICAI_BY[it.h]?` · <span class="icai">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
   <h3 class="otitle">${esc(it.d)}</h3>
  </div>${codeOf(S.q)?"":matchNote(S.q.trim())}
- <div class="orule"><p class="lab">The rule for this product${ruleAlts(p,exp).length>1?": either way qualifies":""}</p>${(A=>A.length>1?`<ol class="ort2">${A.map((t,i)=>`<li><b>Option ${i+1}</b>${esc(t)}</li>`).join("")}</ol>`:`<p class="ort">${esc(A[0])}</p>`)(ruleAlts(p,exp))}</div>
+ <div class="orule"><p class="lab">The rule for this product${ruleAlts(p,exp).length>1?" (either option is enough)":""}</p>${(A=>A.length>1?`<ol class="ort2">${A.map((t,i)=>`<li><b>Option ${i+1}</b>${esc(t)}</li>`).join("")}</ol>`:`<p class="ort">${esc(A[0])}</p>`)(ruleAlts(p,exp))}</div>
  <div class="ogrid">
   <div class="oqs">
-   <div class="oprog"><span id="oprog">${progO(e)}</span><span class="oacts">${it.h==="760429"?`<button class="lnk" id="oclr" type="button">Start blank</button>`:""}<button class="lnk" id="oex" type="button">${it.h==="760429"?"Load the example":"Reset"}</button></span></div>
-   ${it.h==="760429"?`<p class="callout" id="oexn"${isEx()?"":" hidden"}>Worked example with invented figures. Type over them, or start blank.</p>`:""}
+   <div class="oprog"><span id="oprog">${progO(e)}</span><span class="oacts">${it.h==="760429"?`<button class="lnk" id="oclr" type="button">Clear answers</button>`:""}<button class="lnk" id="oex" type="button">${it.h==="760429"?"Load the example":"Reset"}</button></span></div>
+   ${it.h==="760429"?`<p class="callout" id="oexn"${isEx()?"":" hidden"}>This is a worked example with made up figures. You can type over them or clear the answers.</p>`:""}
    ${qs.join("")}
-   ${showMats?`<div class="oqn"><p class="oq"><label for="ofob" style="font-size:inherit;color:inherit">What is the selling price of the goods?</label></p><input id="ofob" class="onum" type="number" min="0" step="any" inputmode="decimal" value="${esc(O.fob)}" placeholder="FOB value"><p class="meta oh">The FOB price${it.ch===71?"":" (or ex-works price)"}. Use the same currency for every amount.</p></div>
+   ${showMats?`<div class="oqn"><p class="oq"><label for="ofob" style="font-size:inherit;color:inherit">What is the selling price of the goods?</label></p><input id="ofob" class="onum" type="number" min="0" step="any" inputmode="decimal" value="${esc(O.fob)}" placeholder="FOB value"><p class="meta oh">This is the FOB price${it.ch===71?"":" (or ex-works price)"}. Please use the same currency for all amounts.</p></div>
    <div class="oqn"><p class="oq">List the imported materials</p>
     <div class="scroll"><table class="stack omt" id="mt"><thead><tr><th>Material</th><th>HS code (6 digits)</th><th>Cost</th><th></th></tr></thead><tbody>
     ${O.mats.map((m,i)=>`<tr data-i="${i}"><td><input aria-label="Material" data-k="n" value="${esc(m.n)}" placeholder="e.g. steel billet"></td><td><input aria-label="HS code" data-k="h" inputmode="decimal" maxlength="12" value="${esc(m.h)}" placeholder="from the invoice"></td><td><input aria-label="Cost" data-k="v" type="number" min="0" step="any" value="${esc(m.v)}"></td><td><button type="button" class="lnk" data-del="${i}" aria-label="Remove material">Remove</button></td></tr>`).join("")}
     </tbody></table></div>
     <div class="row" style="margin-top:8px"><button class="btn" id="oadd" type="button">Add a material</button></div>
     ${TEX(it.h)?`<div id="owt" ${e.wtQ?"":"hidden"}>${wtHTML(e)}</div>`:""}
-    ${isEx()?`<p class="meta oh">In this example the primary aluminium (5,600) comes from Oman, which counts as local, so it isn't listed.</p>`:""}
+    ${isEx()?`<p class="meta oh">In this example, the primary aluminium (5,600) comes from Oman and is treated as local, so it is not listed.</p>`:""}
    </div>`:""}
-   ${hasVA&&showMats?sec("obu","Another way to count value added",O.meth==="up"?"Build-up method in use":"Optional",`<p class="meta" style="max-width:62ch">Instead of subtracting imported materials from the price, you can add up what comes from India and Oman: local materials, direct labour and direct overheads. The rule's threshold is then five points lower.</p>
+   ${hasVA&&showMats?sec("obu","Another way to calculate the value addition",O.meth==="up"?"Build-up method in use":"Optional",`<p class="meta" style="max-width:62ch">Instead of subtracting the imported materials from the price, you can add up the Indian and Omani materials, direct labour and direct overheads. The minimum is then five points lower.</p>
     <div class="calc">
-     <div><label for="ometh">Method</label><select id="ometh"><option value="down" ${O.meth!=="up"?"selected":""}>Standard (price minus imports)</option><option value="up" ${O.meth==="up"?"selected":""}>Build-up (local costs added up)</option></select></div>
+     <div style="grid-column:1/-1;max-width:320px"><label for="ometh">Method</label><select id="ometh"><option value="down" ${O.meth!=="up"?"selected":""}>Standard (price less imported materials)</option><option value="up" ${O.meth==="up"?"selected":""}>Build-up (local costs added up)</option></select></div>
      ${O.meth==="up"?`<div><label for="ovom">Indian and Omani materials</label><input id="ovom" type="number" min="0" step="any" value="${esc(O.vom)}"></div><div><label for="olab">Direct labour</label><input id="olab" type="number" min="0" step="any" value="${esc(O.lab)}"></div><div><label for="oovh">Direct overheads</label><input id="oovh" type="number" min="0" step="any" value="${esc(O.ovh)}"></div>`:""}
     </div>`):""}
   </div>
@@ -1614,7 +1619,7 @@ function renderOrigin(){
  </div>
  <div class="more">${sec("olegal","Legal tests and references",esc(psrCode(p)),`<p style="margin:0 0 8px">Annex 3B, ${esc(p.ref)}: <b>${esc(psrCode(p))}</b> ${badge("v")}</p><p class="meta" style="max-width:72ch">${esc(psrPlain(p))}</p>
   <div class="scroll"><table><thead><tr><th>Test</th><th>Result</th><th>Why</th></tr></thead><tbody id="olt">${legalRows(e)}</tbody></table></div>
-  <p class="meta">Materials from ${imp} count as originating (cumulation, Art. 3.7); indirect materials such as fuel, tools and catalysts count as originating (Art. 3.10); non-originating materials are valued at CIF on import (Art. 3.3.3). The cost sheet, bill of materials and supplier declarations are the minimum required information of Annex 3A, filed with the certificate application and kept for five years (Art. 3.17, 3.19).</p>
+  <p class="meta">Materials from ${imp} are treated as originating (cumulation, Art. 3.7). Indirect materials such as fuel, tools and catalysts are also treated as originating (Art. 3.10). Non-originating materials are valued at CIF on import (Art. 3.3.3). The cost sheet, bill of materials and supplier declarations are the minimum required information of Annex 3A. They are filed with the certificate application and kept for five years (Art. 3.17, 3.19).</p>
   <p class="src">Sources: ${srcl(["ch3","a3b","a3a"])}</p>`)}</div>`;
  const re=()=>{for(const d of document.querySelectorAll("#ocard details.sec2"))d.open?S_OPEN.add(d.dataset.k):S_OPEN.delete(d.dataset.k);saveO();const y=window.scrollY;renderOrigin();window.scrollTo(0,y)};
  for(const d of document.querySelectorAll("#ocard details.sec2"))d.addEventListener("toggle",()=>{d.open?S_OPEN.add(d.dataset.k):S_OPEN.delete(d.dataset.k)});
@@ -1633,25 +1638,25 @@ function renderOrigin(){
 
 /* ---------- documents ---------- */
 const DOCS={
- IO:{t:"India → Oman: Indian exporter, Omani importer",s:[
-  ["Exporter","Confirm the Omani tariff line","Find the 8-digit line in Annex 2B and its staging: A (duty-free from 1 June 2026), B (phased out over 5 years) or C (over 10 years). A few lines carry no concession and some goods are prohibited.","v",["a2b"]],
-  ["Exporter","Check origin and prepare the cost sheet","Test the goods against the product-specific rule in Annex 3B. Prepare the Annex 3A minimum required information: each input's HS code, CIF value, supplier and origin (India, Oman or non-originating), plus labour, overheads, profit and a description of the process.","v",["a3b","a3a"]],
-  ["Exporter","Apply for the certificate of origin in time","Apply to India's issuing authority before shipment or within 5 working days after it. Up to 12 months after shipment the certificate can only be issued marked 'Issued Retrospectively' in Box 4, with the export declaration or bill of lading number, and with the reasons recorded (Art. 3.14.11; Annex 3C, note 3).","v",["ch3"]],
-  ["Exporter","File through DGFT's eCoO platform","India issues CEPA certificates of origin electronically. Reported basis: DGFT Trade Notice 06/2026-27.","s",["ib"]],
-  ["Exporter","Check the certificate against Annex 3C","In English. Box 8: six-digit HS code. Box 10: 'WO' or 'PSR'. Box 5: cumulation Yes or No. Box 7: invoice number and date, plus the third party's name, address and country if a third party invoices (Art. 3.15). All boxes except 2 and 4 are mandatory. No erasures or overwriting.","v",["a3c","ch3"]],
-  ["Exporter","Ship directly to Oman","Ship direct, or through a third country only under customs control with no operations beyond unloading, reloading or keeping the goods in good condition. Keep the bill of lading or air waybill. A transit customs certificate may be requested (Art. 3.12).","v",["ch3"]],
+ IO:{t:"India → Oman (Indian exporter and Omani importer)",s:[
+  ["Exporter","Confirm the Omani tariff line","Find the 8-digit line in Annex 2B and its staging category. There is no duty on A from 1 June 2026, B is phased out over 5 years and C over 10 years. A few lines have no concession and some goods are prohibited.","v",["a2b"]],
+  ["Exporter","Check origin and prepare the cost sheet","Check the goods against the product-specific rule in Annex 3B. Prepare the minimum information required by Annex 3A. This includes the HS code, CIF value, supplier and origin of each input (India, Oman or non-originating), along with labour, overheads, profit and a description of the process.","v",["a3b","a3a"]],
+  ["Exporter","Apply for the certificate of origin in time","Apply to India's issuing authority before shipment or within 5 working days after it. After that, and up to 12 months from shipment, the certificate can be issued only if it is marked 'Issued Retrospectively' in Box 4. It must have the export declaration or bill of lading number, and the reasons must be recorded (Art. 3.14.11, Annex 3C note 3).","v",["ch3"]],
+  ["Exporter","File through DGFT's eCoO platform","India issues CEPA certificates of origin electronically. This is based on published reports of DGFT Trade Notice 06/2026-27.","s",["ib"]],
+  ["Exporter","Check the certificate against Annex 3C","The certificate must be in English. Box 5 is for cumulation (Yes or No), Box 7 is for the invoice number and date, Box 8 is for the six-digit HS code and Box 10 is for 'WO' or 'PSR'. If a third party issues the invoice, Box 7 must also have its name, address and country (Art. 3.15). All boxes except 2 and 4 are mandatory. There should be no erasures or overwriting.","v",["a3c","ch3"]],
+  ["Exporter","Ship directly to Oman","Ship the goods directly, or through a third country only under customs control, with no operations other than unloading, reloading or keeping the goods in good condition. Keep the bill of lading or air waybill. Customs may also ask for a certificate from the customs authority of the transit country (Art. 3.12).","v",["ch3"]],
   ["Exporter","Send the certificate to the buyer","The certificate is valid for 12 months from issue and for one import declaration, which may cover several products (Art. 3.13.2, 3.14.5). Customs may ask for the original if it was issued on paper.","v",["ch3"]],
-  ["Importer","Claim the CEPA rate in Oman","Submit the certificate with the import declaration. Without the original, customs may refuse the preference or take a guarantee. If the rate was not given at import, a refund can be sought within 1 year of importation or the period Omani law sets (Art. 3.20).","v",["ch3"]],
-  ["Both","Keep records and answer verification","Keep the Annex 3A information and cost records for at least 5 years, and do not refuse an agreed verification visit. India's authority must answer Oman within 15 days (authenticity), 30 days (minimum information) or 90 days (origin), extendable by 60 (Art. 3.19, 3.22).","v",["ch3"]]]},
- OI:{t:"Oman → India: Omani exporter, Indian importer",s:[
-  ["Importer","Find India's concession for the line","Find the 8-digit line and its serial number in Annex 2A: TEI, TEP, TR, TRI, TRQ or EXC. Some codes carry several lines with different rates, for example new and second-hand vehicles.","v",["a2a"]],
-  ["Importer","Check this year's rate","The rates for CEPA year 1 (1 June 2026 to 31 May 2027) are in Notification 20/2026-Customs: Table I for most lines, Table II where AIDC also applies, Table III for tariff-rate quotas. The lookup shows each line's table and serial number. If today's applied MFN rate is lower, claim that instead (Art. 2.4.3).","v",["n20","ch2"]],
-  ["Importer","Quota lines: secure the TRQ allocation","Dates (up to 2,000 tonnes), polyethylene, polypropylene, PET, aluminium and marble are among the lines with tariff-rate quotas (Notification 20/2026-Customs, Table III). DGFT allots the quota under the Handbook of Procedure 2023 and sends the authorisation electronically to Indian Customs (ICES); each import is debited against it.","v",["n20","a2a"]],
-  ["Exporter","Obtain the certificate of origin in Oman","From Oman's issuing authority (the competent authority is the Ministry of Commerce, Industry and Investment Promotion), before shipment or within 5 working days after, with the Annex 3A information (Art. 3.14.11, 3.17; Rules 15(11), 18).","v",["ch3","a3a","n48"]],
-  ["Exporter","Ship directly to India","Ship direct, or through a third country only under customs control with no operations beyond unloading, reloading or keeping the goods in good condition (Art. 3.12; Rule 13).","v",["ch3","n48"]],
-  ["Importer","File the Bill of Entry claiming the CEPA rate","Cite Notification 20/2026-Customs and the serial number shown in the lookup. The concession applies only if you prove Omani origin to the Deputy or Assistant Commissioner of Customs under CAROTAR 2020: make its origin declaration and hold the origin information before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1; Rule 21(1) of Notification 48/2026-Customs (N.T.)). If the rate was not given at import, a refund can be sought within 1 year of importation or the period Indian law sets (Rule 21(3)).","v",["n20","n48","car","ch3"]],
-  ["Importer","Answer verification promptly","If customs suspects the claim it writes to the importer first. Reply within 10 working days. Customs may release the goods against a guarantee meanwhile. Duty paid in excess is refunded if the goods are found to qualify (Art. 3.22, 3.23, 3.26; Rules 23, 24, 27).","v",["ch3","n48"]],
-  ["Importer","Pay the other levies","The concession covers customs duty only. Internal taxes such as IGST, and anti-dumping, countervailing or safeguard duties, fall outside the agreement's definition of customs duty and still apply (Art. 2.2).","v",["ch2"]]]}
+  ["Importer","Claim the CEPA rate in Oman","Submit the certificate with the import declaration. Without the original, customs may refuse the CEPA rate or take a guarantee. If the rate was not given at the time of import, a refund can be claimed within 1 year of importation or within the period set by Omani law (Art. 3.20).","v",["ch3"]],
+  ["Both","Keep records and answer verification","Keep the Annex 3A information and cost records for at least 5 years, and do not refuse an agreed verification visit. India's authority must reply to Oman within 15 days on authenticity, 30 days on the minimum information and 90 days on origin. The 90 days can be extended by up to 60 days (Art. 3.19, 3.22).","v",["ch3"]]]},
+ OI:{t:"Oman → India (Omani exporter and Indian importer)",s:[
+  ["Importer","Find India's concession for the line","Find the 8-digit line and its serial number in Annex 2A. The treatment is shown as TEI, TEP, TR, TRI, TRQ or EXC. Some codes have several lines with different rates, for example new and second-hand vehicles.","v",["a2a"]],
+  ["Importer","Check this year's rate","The rates for CEPA year 1 (1 June 2026 to 31 May 2027) are in Notification 20/2026-Customs. Table I covers most lines, Table II covers lines where AIDC also applies and Table III covers tariff-rate quotas. The Lookup tab shows the table and serial number for each line. If today's MFN rate is lower, you can claim that rate instead (Art. 2.4.3).","v",["n20","ch2"]],
+  ["Importer","Get the TRQ allocation for quota lines","Dates (up to 2,000 tonnes), polyethylene, polypropylene, PET, aluminium and marble are among the lines with tariff-rate quotas (Notification 20/2026-Customs, Table III). DGFT allots the quota under the Handbook of Procedure 2023 and sends the authorisation electronically to Indian Customs (ICES). Each import is debited against it.","v",["n20","a2a"]],
+  ["Exporter","Obtain the certificate of origin in Oman","Apply to Oman's issuing authority before shipment or within 5 working days after it, with the Annex 3A information. The competent authority is the Ministry of Commerce, Industry and Investment Promotion (Art. 3.14.11, 3.17 and Rules 15(11), 18).","v",["ch3","a3a","n48"]],
+  ["Exporter","Ship directly to India","Ship the goods directly, or through a third country only under customs control, with no operations other than unloading, reloading or keeping the goods in good condition (Art. 3.12 and Rule 13).","v",["ch3","n48"]],
+  ["Importer","File the Bill of Entry claiming the CEPA rate","Quote Notification 20/2026-Customs and the serial number shown on the Lookup tab. The CEPA rate applies only if you prove Omani origin to the Deputy or Assistant Commissioner of Customs under CAROTAR 2020. Make the origin declaration and have the origin information with you before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1 and Rule 21(1) of Notification 48/2026-Customs (N.T.)). If the rate was not given at the time of import, a refund can be claimed within 1 year of importation or within the period set by Indian law (Rule 21(3)).","v",["n20","n48","car","ch3"]],
+  ["Importer","Answer verification promptly","If customs has a doubt about the claim, it writes to the importer first. Reply within 10 working days. Customs may release the goods against a guarantee in the meantime. Any excess duty paid is refunded if the goods are found to qualify (Art. 3.22, 3.23, 3.26 and Rules 23, 24, 27).","v",["ch3","n48"]],
+  ["Importer","Pay the other levies","The CEPA rate covers customs duty only. Internal taxes such as IGST, and anti-dumping, countervailing or safeguard duties, are outside the agreement's definition of customs duty and are still payable (Art. 2.2).","v",["ch2"]]]}
 };
 let checks=store.get("docs2",{});
 function docProg(k){const n=DOCS[k].s.length,d=DOCS[k].s.filter((s,i)=>checks[k+i]).length;return d===n?`All ${n} steps done`:`${d} of ${n} steps done`}
@@ -1667,77 +1672,76 @@ $("#copydocs").onclick=()=>copy(["IO","OI"].map(k=>DOCS[k].t+"\n"+DOCS[k].s.map(
 function n20Summary(){
  const L=ITEMS.flatMap(it=>it.in).filter(l=>l.k!=="EXC"),N=L.filter(notified),x=N.filter(l=>l.n20.k==="x").length,r=N.filter(l=>l.n20.k==="r").length,a=L.filter(l=>l.n20&&l.n20.k==="a").length,m=L.filter(l=>l.n20&&l.n20.k==="m").length;
  const ag=N.filter(l=>l.aidcTop||l.nt===l.p1).length,df=N.filter(l=>!l.aidcTop&&l.nt!==l.p1).length;
- return `Of the sample's ${L.length} Indian lines with a CEPA cut, ${x+r} are in Notification 20/2026-Customs (${r} under codes India has since renumbered) and ${ag} of those match the rate worked out from the agreement exactly. ${df?`${df} differ${df===1?"s":""}, and the tool shows the notified rate. `:""}${a?`${a} renumbered line${a===1?" has":"s have"} new codes at different rates and stay projected. `:""}As expected, ${m?`the ${m} lines still in their agreed no-cut years and `:""}the ${ITEMS.flatMap(it=>it.in).filter(l=>l.k==="EXC").length} excluded lines are not listed.`;
+ return `The tool covers ${L.length} Indian lines with a CEPA rate. Of these, ${x+r} are in Notification 20/2026-Customs (${r} under codes which India has since renumbered), and ${ag} of them match the rate calculated from the agreement exactly. ${df?`The other ${df===1?"one is notified at a different rate":`${df} are notified at different rates`}, and the tool shows the notified rate. `:""}${a?`${a} renumbered line${a===1?" has":"s have"} new codes at different rates and ${a===1?"is":"are"} still projected. `:""}${m?`The ${m} lines which have no reduction in the first years and the`:"The"} ${ITEMS.flatMap(it=>it.in).filter(l=>l.k==="EXC").length} excluded lines are not listed in the notification, as expected.`;
 }
 function renderData(){
  const cnt={v:0,i:0,s:0,p:0};
  for(const it of ITEMS){for(const l of [...it.in,...it.om]){cnt.v++;cnt[l.ns]++}cnt.v++}
  const tot=Object.values(cnt).reduce((a,b)=>a+b,0);
  const col={v:"var(--teal)",i:"var(--amber)",s:"var(--blue)",p:"var(--red)"};
- const mix=t=>{const g={};for(const it of ITEMS)for(const l of it[t]){const k=l.q||/quota/i.test(l.cond)?"Quota or import limit":catText(l).replace(/ over \d+ years.*| to [\d.]+%.*|, with conditions/,"").replace(/^Duty reduced by \d+%/,"Duty reduced").replace(/^Duty cut\b.*/,"Duty cut from entry into force");g[k]=(g[k]||0)+1}return Object.entries(g).sort((a,b)=>b[1]-a[1])};
+ const mix=t=>{const g={};for(const it of ITEMS)for(const l of it[t]){const k=l.q||/quota/i.test(l.cond)?"Quota or import limit":{TEI:"0% from 1 June 2026",TEP:"Reduces to 0% over several years",TR:"Reduces over several years, but not to 0%",TRC:"Reduces with conditions",TRI:"Reduced from 1 June 2026, but not to 0%",EXC:"Excluded, normal duty applies",NC:"No concession, normal duty applies",PRO:"Import prohibited"}[l.k]||"Other";g[k]=(g[k]||0)+1}return Object.entries(g).sort((a,b)=>b[1]-a[1])};
  const mixHtml=(t,n)=>mix(t).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/n*100}%"></i><span>${v}</span></div>`).join("");
  const phased=ITEMS.reduce((n,it)=>n+[...it.in,...it.om].filter(l=>l.ns==="i").length,0);
  $("#data").innerHTML=`
- <h2>${ITEMS.length} traded products, ${(NL_IN+NL_OM).toLocaleString("en-GB")} national tariff lines, checked against the official schedules</h2>
- <p class="meta" style="max-width:74ch">Every base rate, modality and product-specific rule in the tool comes from the CEPA annexes published by India's Department of Commerce: Annex 2A (India), Annex 2B (Oman) and Annex 3B. India's rates for this year are checked against Notification 20/2026-Customs. Still open: Oman's implementing schedule, and India's rates from 1 June 2027, which later notifications set.</p>
+ <h2>Data and sources</h2>
+ <p class="meta" style="max-width:74ch">The tool covers ${ITEMS.length} products and ${(NL_IN+NL_OM).toLocaleString("en-GB")} national tariff lines. The base rates, modalities and product-specific rules are taken from the CEPA annexes published by India's Department of Commerce, which are Annex 2A (India), Annex 2B (Oman) and Annex 3B. India's rates for CEPA year 1 are checked against Notification 20/2026-Customs. Oman has not published its year-by-year rates yet, and India's rates from 1 June 2027 will be set by later notifications.</p>
  <p class="meta" style="max-width:74ch">${n20Summary()}</p>
  <div class="kpis">
-  <div class="kpi"><b>${usd(TRADE.exp[0]+TRADE.imp[0])}</b><span>India–Oman trade, FY <span style="white-space:nowrap">${FY}</span> (DGCI&amp;S)</span></div>
-  <div class="kpi"><b>${COVER.bp.toFixed(1)}%</b><span>of that trade is in the sample's ${ITEMS.length} HS lines (DGCI&amp;S)</span></div>
-  <div class="kpi"><b>${ICAI.rows.filter(r=>byH[r[1].slice(0,6)]).length} of ${ICAI.rows.length}</b><span>lines on ICAI's top-100 export list covered</span></div>
-  <div class="kpi"><b>${cnt.v.toLocaleString("en-GB")}</b><span>fields verified against the CEPA text and India's notification</span></div>
-  <div class="kpi"><b>${phased}</b><span>phased lines with a projected current-year rate</span></div>
+  <div class="kpi"><b>${usd(TRADE.exp[0]+TRADE.imp[0])}</b><span>trade between India and Oman in FY <span style="white-space:nowrap">${FY}</span> (DGCI&amp;S)</span></div>
+  <div class="kpi"><b>${COVER.bp.toFixed(1)}%</b><span>of this trade is in the ${ITEMS.length} products covered (DGCI&amp;S)</span></div>
+  <div class="kpi"><b>${ICAI.rows.filter(r=>byH[r[1].slice(0,6)]).length} of ${ICAI.rows.length}</b><span>lines on ICAI's top 100 export list are covered</span></div>
+  <div class="kpi"><b>${cnt.v.toLocaleString("en-GB")}</b><span>fields checked against the CEPA text and India's notification</span></div>
+  <div class="kpi"><b>${phased}</b><span>lines where this year's rate is projected</span></div>
  </div>
  <div class="stackbar" role="img" aria-label="Field verification status">${Object.keys(cnt).filter(k=>cnt[k]).map(k=>`<span style="width:${cnt[k]/tot*100}%;background:${col[k]}" title="${ST[k].l}: ${cnt[k]}"></span>`).join("")}</div>
- <div class="legend">${Object.keys(cnt).filter(k=>cnt[k]).map(k=>`<span>${badge(k)} ${cnt[k]} · ${esc(ST[k].d)}</span>`).join("")}</div>
- <p class="src">Fields counted: base rate and CEPA rate for each national line, and one product-specific rule per product.</p>
+ <div class="legend">${Object.keys(cnt).filter(k=>cnt[k]).map(k=>`<span>${badge(k)} ${cnt[k].toLocaleString("en-GB")} fields. ${esc(ST[k].d)}.</span>`).join("")}</div>
+ <p class="src">The fields counted are the base rate and CEPA rate for each national line, and one product-specific rule for each product.</p>
 
- <h3 style="margin-top:28px">Treatment of the sample's national lines</h3>
+ <h3 style="margin-top:28px">CEPA treatment of the lines covered</h3>
  <div class="two">
-  <div><p class="meta" style="margin:8px 0 0"><b>India's schedule</b>: ${NL_IN} lines (Oman → India trade)</p><div class="mix">${mixHtml("in",NL_IN)}</div></div>
-  <div><p class="meta" style="margin:8px 0 0"><b>Oman's schedule</b>: ${NL_OM} lines (India → Oman trade)</p><div class="mix">${mixHtml("om",NL_OM)}</div></div>
+  <div><p class="meta" style="margin:8px 0 0"><b>India's schedule</b> has ${NL_IN} lines, for imports from Oman</p><div class="mix">${mixHtml("in",NL_IN)}</div></div>
+  <div><p class="meta" style="margin:8px 0 0"><b>Oman's schedule</b> has ${NL_OM} lines, for imports from India</p><div class="mix">${mixHtml("om",NL_OM)}</div></div>
  </div>
  <p class="src">Source: ${srcl(["a2a","a2b"])}</p>
 
- <h3 style="margin-top:28px">What the agreement covers overall</h3>
+ <h3 style="margin-top:28px">Coverage of the agreement</h3>
  <div class="cov">
-  ${[["Oman: tariff lines at zero duty",98.08],["Oman: share of India's exports covered",99.38],["India: tariff lines liberalised",77.79],["India: share of imports from Oman covered",94.81]].map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${v}%"></i><span>${v}%</span></div>`).join("")}
+  ${[["Oman, tariff lines at zero duty",98.08],["Oman, share of India's exports covered",99.38],["India, tariff lines liberalised",77.79],["India, share of imports from Oman covered",94.81]].map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${v}%"></i><span>${v}%</span></div>`).join("")}
  </div>
  <p class="src">Source: ${srcl(["knn"])}</p>
 
- <h3 style="margin-top:28px">How a lookup works</h3>
+ <h3 style="margin-top:28px">How the tool works</h3>
  <div class="pipe">
-  <div><b>1 · Input</b><span>Product description, six-digit or eight-digit HS code, and the direction of trade.</span></div>
-  <div><b>2 · Classify</b><span>Keyword search over product and national-line descriptions; or Claude applies the GRIs to the description, against the sample's list of codes and national lines. The AI never supplies rates.</span></div>
-  <div><b>3 · Look up</b><span>The national line pulls the base rate and official modality; the app derives the CEPA rate, quota and conditions, each with its status.</span></div>
-  <div><b>4 · Test origin</b><span>The line's Annex 3B rule is applied to the bill of materials: change of classification, value addition (build-down or build-up), de minimis, cumulation.</span></div>
-  <div><b>5 · Document</b><span>Direction-specific checklist citing each article, and a brief to copy or an AI-drafted client note built only from the line's data.</span></div>
+  <div><b>1. Enter the product</b><span>You enter a product description or an HS code (six or eight digits), and select the direction of trade.</span></div>
+  <div><b>2. Find the HS code</b><span>The tool searches the product and national line descriptions. You can also ask Claude to classify the product using the General Rules of Interpretation. The AI does not supply any rates.</span></div>
+  <div><b>3. See the duty</b><span>The tool takes the base rate and official modality for the national line, and shows the CEPA rate, quota and conditions. Each rate has a status label.</span></div>
+  <div><b>4. Check the origin</b><span>The tool applies the Annex 3B rule to your bill of materials. This covers change of classification, value addition (build-down or build-up), de minimis and cumulation.</span></div>
+  <div><b>5. Prepare the documents</b><span>The tool gives a checklist for each direction with article references, a PDF report, and a text summary to copy. Claude can also draft a client note using only the data for that line.</span></div>
  </div>
 
  <h3 style="margin-top:28px">Key dates</h3>
  <div class="timeline">
-  ${[["18 Dec 2025","CEPA signed in Muscat. One report gives 24 July 2025 instead; most sources give 18 December."],["15 Feb 2026","Oman ratifies by Royal Decree No. 30/2026"],["29 May 2026","Rules of origin notified in India: Notification 48/2026-Customs (N.T.)"],["31 May 2026","India's first tranche of tariff concessions notified: Notification 20/2026-Customs (G.S.R. 423(E))"],["1 Jun 2026","Entry into force; concessions and origin rules apply"],["Jul 2026","DGFT notifies the TRQ allocation procedure"],["By 1 Jun 2028","Review of the product-specific rules due (within 2 years of entry into force, Annex 3B Rule 2)"]].map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join("")}
+  ${[["18 Dec 2025","The CEPA was signed in Muscat. Most sources give this date, and one report gives 24 July 2025."],["15 Feb 2026","Oman ratified the CEPA by Royal Decree No. 30/2026."],["29 May 2026","India notified the rules of origin in Notification 48/2026-Customs (N.T.)."],["31 May 2026","India notified the first set of tariff concessions in Notification 20/2026-Customs (G.S.R. 423(E))."],["1 Jun 2026","The CEPA came into force. The concessions and rules of origin apply from this date."],["Jul 2026","DGFT notified the procedure for TRQ allocation."],["By 1 Jun 2028","The product-specific rules are to be reviewed within 2 years of the CEPA coming into force (Annex 3B, Rule 2)."]].map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join("")}
  </div>
 
  <h3 style="margin-top:28px">Sources</h3>
  <ol class="srcs">${Object.values(SRC).map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a></li>`).join("")}</ol>
 
- <h3 style="margin-top:28px">Limits of this prototype</h3>
+ <h3 style="margin-top:28px">Limitations</h3>
  <ul class="req">
-  <li>India's rates for CEPA year 1 come from Notification 20/2026-Customs of 31 May 2026 (G.S.R. 423(E)), the first tranche of concessions, read in full from the copies published by TaxGuru. India's later years are projected with equal yearly cuts until the next notifications are loaded. Oman's phased lines (${ITEMS.flatMap(it=>it.om).filter(l=>l.ns==="i").length} in the sample) are projected the same way: Oman hasn't published its year-by-year rates, and the agreement gives only the start rate and the end year. Both annexes say the ten-year schedules were to be added before publication.</li>
-  <li>Base rates are MFN rates as on 1 April 2022, the schedules' reference date. Today's applied rate may be lower, and the importer may claim the lower rate (Art. 2.4.3). Excluded lines have no CEPA rate at all: for these the tool shows the 2022 MFN duty, dated as such, so check the current tariff.</li>
-  <li>National lines are HS 2022 lines as printed in the annexes. Later tariff transposition can renumber them (Art. 2.5).</li>
-  <li>Product-specific rules are from the agreement's Annex 3B. India's Notification 48/2026-Customs (N.T.), which gives them legal effect, was compared with Annex 3B and Chapter 3 and matches. Its rule numbers are one higher than the articles: Art. 3.5 is Rule 6.</li>
-  <li>The sample has ${ITEMS.length} HS six-digit products and ${(NL_IN+NL_OM).toLocaleString("en-GB")} national lines (${NL_IN} in India's schedule, ${NL_OM} in Oman's). ${Object.keys(ICAI_BY).length} of the products hold all ${ICAI.rows.length} lines on the ICAI Muscat Chapter's list of India's top 100 exports to Oman (eight-digit, FY ${FY}, ${usd(ICAI.rows.reduce((a,r)=>a+r[4],0))}). The rest were chosen from DGCI&amp;S data for two-way trade. Together they carry ${COVER.ep.toFixed(1)}% of India's recorded exports to Oman (${usd(COVER.e)} of ${usd(TRADE.exp[0])}) and ${COVER.ip.toFixed(1)}% of its imports from Oman (${usd(COVER.i)} of ${usd(TRADE.imp[0])}). ${TRADE.top100} of them are among the 100 largest six-digit lines by two-way value. A few smaller lines are kept because each shows a particular treatment or drives a worked example: aluminium profiles in the origin check, dates with India's quota, marble with a minimum import price.</li>
-  <li>Duty saving covers customs duty only. VAT, IGST, cesses, surcharges and trade-remedy duties are left out.</li>
-  <li>AI classification is a suggestion. Final classification is the declarant's responsibility.</li>
-  <li>Built only from public sources. No confidential client or employer data was used.</li>
+  <li>India's rates for CEPA year 1 are from Notification 20/2026-Customs dated 31 May 2026 (G.S.R. 423(E)), which was read in full from the copies published by TaxGuru. India's rates for later years are projected, assuming equal reductions every year, until the next notifications are issued. The ${ITEMS.flatMap(it=>it.om).filter(l=>l.ns==="i").length} Omani lines that reduce over several years are projected in the same way. Oman has not published its year-by-year rates, and the agreement gives only the starting rate and the final year. Both annexes say that the ten-year schedules were to be added before publication.</li>
+  <li>The base rates are the MFN rates on 1 April 2022, which is the reference date in the schedules. Today's MFN rate may be lower, and the importer may claim the lower rate (Art. 2.4.3). Excluded lines have no CEPA rate. For these lines the tool shows the MFN duty on 1 April 2022, so please check the current tariff.</li>
+  <li>The national lines are HS 2022 lines as printed in the annexes. They can be renumbered by later changes to the tariff (Art. 2.5).</li>
+  <li>The product-specific rules are from Annex 3B of the agreement. They were compared with India's Notification 48/2026-Customs (N.T.), which gives them legal effect in India, and they match. The rule numbers in the notification are one higher than the articles, so Art. 3.5 is Rule 6.</li>
+  <li>The tool covers only ${ITEMS.length} products (HS six-digit). Of these, ${Object.keys(ICAI_BY).length} products cover all ${ICAI.rows.length} lines on the ICAI Muscat Chapter's list of India's top 100 exports to Oman (eight-digit, FY ${FY}, ${usd(ICAI.rows.reduce((a,r)=>a+r[4],0))}). The others were selected mainly by the value of two-way trade in the DGCI&amp;S data. A few smaller products were kept because they show a particular treatment, for example dates (quota) and marble (minimum import price). Together the products cover ${COVER.ep.toFixed(1)}% of India's exports to Oman (${usd(COVER.e)} of ${usd(TRADE.exp[0])}) and ${COVER.ip.toFixed(1)}% of its imports from Oman (${usd(COVER.i)} of ${usd(TRADE.imp[0])}).</li>
+  <li>The duty saving covers customs duty only. VAT, IGST, cesses, surcharges and anti-dumping, countervailing or safeguard duties are not included.</li>
+  <li>The AI classification is only a suggestion. The final classification is the responsibility of the person filing the declaration.</li>
+  <li>The tool uses only public sources. No confidential client or employer data was used.</li>
  </ul>
 
  <h3 style="margin-top:28px">Disclaimer</h3>
- <p style="max-width:72ch">Prototype for demonstration and evaluation only. Not legal, tax or customs advice.</p>
- <p style="max-width:72ch">Tariff lines, base rates, modalities and product-specific rules are taken from the official CEPA annexes published by India's Department of Commerce. Each figure carries a status label: confirm phased-down rates in the implementing notifications before relying on them.</p>
- <p style="max-width:72ch">Built with public schedules only: no confidential client data.</p>`;
+ <p style="max-width:72ch">This is a prototype for demonstration and evaluation only. It is not legal, tax or customs advice.</p>
+ <p style="max-width:72ch">The tariff lines, base rates, modalities and product-specific rules are taken from the official CEPA annexes published by India's Department of Commerce. Each rate has a status label. Please confirm any projected rate in the implementing notification before relying on it.</p>`;
 }
 function renderProducts(){
  const fl=$("#pflow")?$("#pflow").value:"all",fs=S.pf!=null?S.pf:($("#pfind")?$("#pfind").value:"");S.pf=null;
@@ -1745,13 +1749,13 @@ function renderProducts(){
  const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
  const ir=i=>ICAI_BY[i.h]?ICAI_BY[i.h][0][0]:999;
  const L=ITEMS.filter(i=>(fl==="all"||(fl==="ICAI"?!!ICAI_BY[i.h]:(i.f===fl||i.f==="B")))&&(!hits||hits.has(i.h))).sort((a,b)=>fl==="ICAI"?ir(a)-ir(b):tv(b)-tv(a));
- const num=v=>v?v.toLocaleString("en-GB",{minimumFractionDigits:v>=10?1:2,maximumFractionDigits:v>=10?1:2}):"–";
- const brief=L=>{const g=groups(L);if(g.length===1)return g[0][0];const top=g.slice().sort((a,b)=>b[1]-a[1])[0],n=L.length-top[1];return `${top[0]} (+${n} line${n===1?"":"s"} at other rates)`};
- $("#prods").innerHTML=`<h2>The ${ITEMS.length} products in the sample</h2>
- <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">${fl==="ICAI"?`The ${Object.keys(ICAI_BY).length} six-digit products holding all 100 lines on ICAI's list of India's top 100 exports to Oman, in the list's order.`:`Ranked by two-way trade in FY ${FY} (DGCI&amp;S).`} Select an HS code to open its lookup.</p>
+ const num=v=>v?v.toLocaleString("en-GB",{minimumFractionDigits:v>=10?1:2,maximumFractionDigits:v>=10?1:2}):"-";
+ const brief=L=>{const g=groups(L);if(g.length===1)return g[0][0];const top=g.slice().sort((a,b)=>b[1]-a[1])[0],n=L.length-top[1];return `${top[0]} (${n} other line${n===1?"":"s"} at different rates)`};
+ $("#prods").innerHTML=`<h2>Products covered</h2>
+ <p class="meta" style="max-width:72ch;font-size:16px;margin-top:10px">${fl==="ICAI"?`These ${Object.keys(ICAI_BY).length} products cover all 100 lines on ICAI's list of India's top 100 exports to Oman. They are shown in the order of the list.`:`The tool covers ${ITEMS.length} products. They are listed by the value of two-way trade in FY ${FY} (DGCI&amp;S).`} Please select an HS code to see the duty and rules.</p>
  <div class="filters" style="margin-top:18px">
-  <select id="pflow" aria-label="Filter by trade flow"><option value="all">All flows</option><option value="IO" ${fl==="IO"?"selected":""}>India → Oman</option><option value="OI" ${fl==="OI"?"selected":""}>Oman → India</option><option value="ICAI" ${fl==="ICAI"?"selected":""}>ICAI top 100 exports</option></select>
-  <input id="pfind" type="search" placeholder="Filter by HS or word" value="${esc(fs)}" aria-label="Filter products">
+  <select id="pflow" aria-label="Filter by trade flow"><option value="all">Both directions</option><option value="IO" ${fl==="IO"?"selected":""}>India → Oman</option><option value="OI" ${fl==="OI"?"selected":""}>Oman → India</option><option value="ICAI" ${fl==="ICAI"?"selected":""}>ICAI top 100 exports</option></select>
+  <input id="pfind" type="search" placeholder="Search by HS code or word" value="${esc(fs)}" aria-label="Search the products covered">
   <span class="meta" style="align-self:center">${L.length} shown</span>
  </div>
  <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>ICAI top 100</th><th>India → Oman, FY ${FY}, US$ m</th><th>Oman → India, FY ${FY}, US$ m</th><th>${FLAG.Oman} Oman: base → CEPA</th><th>${FLAG.India} India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
@@ -1767,51 +1771,51 @@ function renderProducts(){
 /* ---------- glossary: plain-English meanings, shown on hover or tap and on the Glossary page ---------- */
 const GL=[
  ["Duty and tariff",[
-  ["HS code","Harmonized System code","The international product classification. The first six digits are the same in every country; India and Oman add two more for their own tariff lines."],
-  ["National line","","The eight-digit code in a country's own tariff, under a six-digit HS code. Duty is set line by line."],
-  ["MFN","Most-favoured-nation rate","The normal import duty, charged when no trade agreement applies."],
-  ["Base rate","","The MFN rate on 1 April 2022. The CEPA cuts are measured from it."],
-  ["CEPA year","","Year 1 runs from 1 June 2026, when the agreement entered into force, to 31 May 2027. Each later year starts on 1 June."],
-  ["TEI","Tariff elimination immediate","The duty fell to 0% on 1 June 2026."],
-  ["TEP","Tariff elimination phased","The duty falls to 0% over the number of years stated."],
-  ["TR","Tariff reduction","The duty is cut, but not to zero, over the years stated."],
-  ["TRI","Tariff reduction immediate","The cut applied in full on 1 June 2026."],
-  ["EXC","Exclusion","No CEPA cut: the MFN duty still applies."],
-  ["Staging A, B, C","","Oman's categories: A is duty-free from 1 June 2026, B is phased out over 5 years, C over 10 years."],
-  ["Moratorium","","Years at the start of a phase-down in which the duty is not cut."],
-  ["TRQ","Tariff-rate quota","The CEPA rate applies only up to a set quantity a year. Imports above it pay the MFN rate."],
+  ["HS code","Harmonized System code","The international classification of products. The first six digits are the same in every country, and India and Oman add two more digits for their own tariff lines."],
+  ["National line","","The eight-digit code in a country's own tariff, under a six-digit HS code. The duty is set separately for each line."],
+  ["MFN","Most-favoured-nation rate","The normal import duty, which applies when no trade agreement is used."],
+  ["Base rate","","The MFN rate on 1 April 2022. The CEPA reductions are calculated from this rate."],
+  ["CEPA year","","Year 1 is from 1 June 2026, when the CEPA came into force, to 31 May 2027. Each later year starts on 1 June."],
+  ["TEI","Tariff elimination immediate","The duty is 0% from 1 June 2026."],
+  ["TEP","Tariff elimination phased","The duty reduces to 0% over the number of years stated."],
+  ["TR","Tariff reduction","The duty reduces over the number of years stated, but not to 0%."],
+  ["TRI","Tariff reduction immediate","The full reduction applies from 1 June 2026."],
+  ["EXC","Exclusion","There is no CEPA rate, so the MFN duty still applies."],
+  ["Staging A, B, C","","The categories in Oman's schedule. There is no duty on A from 1 June 2026, B is phased out over 5 years and C over 10 years."],
+  ["Moratorium","","The first years of a phased reduction, in which the duty is not reduced."],
+  ["TRQ","Tariff-rate quota","The CEPA rate applies only up to a fixed quantity each year. Imports above this quantity pay the MFN rate."],
   ["MIP","Minimum import price","The CEPA rate applies only if the goods are imported at or above this price."],
-  ["CIF","Cost, insurance and freight","The value of the goods at the importing port. Import duty is charged on it, and imported materials are valued at it."],
-  ["FOB","Free on board","The price of the goods loaded at the exporting port. Value addition is measured against it."],
+  ["CIF","Cost, insurance and freight","The value of the goods at the importing port. Import duty is charged on this value, and it is also used to value imported materials."],
+  ["FOB","Free on board","The price of the goods loaded at the exporting port. The value addition is calculated on this price."],
   ["Ex-works price","","The price at the factory gate, including all materials. It can be used instead of FOB, except for chapter 71 (jewellery and precious metals)."],
-  ["CVD","Countervailing duty","An extra duty on subsidised imports. Like anti-dumping and safeguard duties, the CEPA does not reduce it."],
-  ["IGST","Integrated GST","The tax India charges on imports, alongside customs duty. Oman charges VAT. The CEPA reduces neither."]]],
+  ["CVD","Countervailing duty","An extra duty on subsidised imports. The CEPA does not reduce it, and the same applies to anti-dumping and safeguard duties."],
+  ["IGST","Integrated GST","The tax which India charges on imports in addition to customs duty. Oman charges VAT. The CEPA does not reduce either of them."]]],
  ["Rules of origin",[
-  ["Rule of origin","","The test goods must pass to count as made in the exporting country, and so get the CEPA rate."],
+  ["Rule of origin","","The rule which decides if the goods are treated as made in the exporting country, so that they can get the CEPA rate."],
   ["PSR","Product-specific rule","The rule of origin for a particular product, listed in Annex 3B."],
-  ["WO","Wholly obtained","Grown, born and raised, caught, fished, mined or extracted in the exporting country. Imported content of up to 10% of the price is tolerated (Art. 3.4, 3.5.2)."],
-  ["CC","Change of chapter","Every imported material must come from a different two-digit HS chapter from the finished product."],
+  ["WO","Wholly obtained","Grown, born and raised, caught, fished, mined or extracted in the exporting country. Imported content of up to 10% of the price is allowed (Art. 3.4, 3.5.2)."],
+  ["CC","Change of chapter","Every imported material must be from a different HS chapter (first two digits) than the finished product."],
   ["CTH","Change of tariff heading","Every imported material must have a different four-digit HS code from the finished product."],
   ["CTSH","Change of tariff subheading","Every imported material must have a different six-digit HS code from the finished product."],
-  ["VA","Value addition","The share of the price added in India or Oman. 'VA 40%' means at least 40% (Art. 3.3)."],
+  ["VA","Value addition","The share of the price which is added in India or Oman. 'VA 40%' means at least 40% (Art. 3.3)."],
   ["Build-down method","","Value addition = (FOB price − cost of imported materials) ÷ FOB price."],
-  ["Build-up method","","Value addition = (local materials + direct labour + direct overheads) ÷ FOB price. The threshold is five points lower (Annex 3B, Rule 1)."],
-  ["De minimis","","A 10% tolerance: imported materials that fail the HS-code test are allowed up to 10% of the price, or for textiles 10% of the weight (Art. 3.5)."],
-  ["Cumulation","","Materials made in the partner country count as local (Art. 3.7)."],
-  ["Minimal operations","","Packing, labelling, sorting, simple mixing and the like. On their own they never make goods local (Art. 3.6)."],
-  ["Melt and pour","","For most steel (headings 72.06 to 72.29): the steel must have been melted and first poured into shape in India or Oman."],
-  ["Good delivery bars","","Gold bars certified to the Oman or India good delivery standard: the only unwrought gold (7108.12) that qualifies."],
-  ["Indirect materials","","Fuel, tools, moulds, catalysts and similar inputs not built into the product. They count as local (Art. 3.10)."],
-  ["Direct consignment","","Shipping straight to the importing country, or through a third country only under customs control (Art. 3.12)."]]],
+  ["Build-up method","","Value addition = (local materials + direct labour + direct overheads) ÷ FOB price. The minimum is five points lower under this method (Annex 3B, Rule 1)."],
+  ["De minimis","","Imported materials that do not meet the HS code test are allowed up to 10% of the price, or for textiles 10% of the weight (Art. 3.5)."],
+  ["Cumulation","","Materials made in the partner country are treated as local (Art. 3.7)."],
+  ["Minimal operations","","Packing, labelling, sorting, simple mixing and similar work. This work alone does not make the goods local (Art. 3.6)."],
+  ["Melt and pour","","This applies to most steel (headings 72.06 to 72.29). The steel must have been melted and first poured into shape in India or Oman."],
+  ["Good delivery bars","","Gold bars certified to the Oman or India good delivery standard. This is the only unwrought gold (7108.12) that qualifies."],
+  ["Indirect materials","","Fuel, tools, moulds, catalysts and similar inputs which are not part of the product. They are treated as local (Art. 3.10)."],
+  ["Direct consignment","","Shipping the goods directly to the importing country, or through a third country only under customs control (Art. 3.12)."]]],
  ["Documents and agencies",[
-  ["Certificate of origin","","The document, in the Annex 3C format, that proves origin. Issued by the exporting country's authority and valid for 12 months and one import."],
+  ["Certificate of origin","","The document which proves the origin, in the Annex 3C format. It is issued by the exporting country's authority and is valid for 12 months and for one import."],
   ["eCoO","Electronic certificate of origin","India issues CEPA certificates through DGFT's eCoO platform."],
-  ["Annex 3A information","","The minimum cost and materials information an exporter files to get a certificate of origin."],
-  ["Issuing authority","","The body in the exporting country that issues certificates of origin, designated by India's Department of Commerce or Oman's Ministry of Commerce, Industry and Investment Promotion (Art. 3.1)."],
-  ["DGFT","Directorate General of Foreign Trade","India's foreign-trade body. It runs the eCoO platform for certificates of origin and allots India's tariff-rate quotas."],
-  ["CBIC","Central Board of Indirect Taxes and Customs","India's customs authority; it applies the CEPA rate at import."],
-  ["CAROTAR","Customs (Administration of Rules of Origin under Trade Agreements) Rules, 2020","India's rules for claiming a trade-agreement rate: the importer must hold the origin information."],
-  ["DGCI&S","Directorate General of Commercial Intelligence and Statistics","India's trade statistics office, the source of the trade figures in this tool."]]]
+  ["Annex 3A information","","The minimum information on costs and materials which an exporter files to get a certificate of origin."],
+  ["Issuing authority","","The authority in the exporting country that issues certificates of origin. It is designated by India's Department of Commerce or Oman's Ministry of Commerce, Industry and Investment Promotion (Art. 3.1)."],
+  ["DGFT","Directorate General of Foreign Trade","The Indian authority for foreign trade. It runs the eCoO platform for certificates of origin and allots India's tariff-rate quotas."],
+  ["CBIC","Central Board of Indirect Taxes and Customs","India's customs authority, which applies the CEPA rate at the time of import."],
+  ["CAROTAR","Customs (Administration of Rules of Origin under Trade Agreements) Rules, 2020","India's rules for claiming the rate under a trade agreement. The importer must have the origin information."],
+  ["DGCI&S","Directorate General of Commercial Intelligence and Statistics","India's trade statistics office. The trade figures in this tool are from DGCI&S."]]]
 ];
 const GLK={};for(const [,g] of GL)for(const [t,f,d] of g)GLK[t]={f,d};
 const GLRE=/\b(CTSH|CTH|CC|VA|WO|MFN|FOB|CIF|TRQ|TEI|TEP|TRI|TR|EXC|MIP|PSR|CVD|IGST|eCoO|DGFT|CAROTAR)\b/g;
@@ -1839,7 +1843,7 @@ document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.clos
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")GT.hidden=true});
 addEventListener("scroll",()=>{GT.hidden=true},{passive:true});
 function renderGlossary(){
- $("#glossary").innerHTML=`<h2>Glossary</h2><p class="meta" style="max-width:62ch;font-size:16px;margin-top:10px">The terms and codes used in this tool, in plain English. Codes with a dotted underline elsewhere in the tool show their meaning when you hover over or tap them.</p>
+ $("#glossary").innerHTML=`<h2>Glossary</h2><p class="meta" style="max-width:62ch;font-size:16px;margin-top:10px">This page explains the terms and codes used in the tool. Codes with a dotted underline also show their meaning when you hover over them or tap them.</p>
  ${GL.map(([h,g])=>`<h3>${esc(h)}</h3><dl class="gloss">${g.map(([t,f,d])=>`<div id="g-${esc(t.replace(/\W+/g,"-"))}"><dt>${esc(t)}${f?`<span>${esc(f)}</span>`:""}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>`).join("")}`;
 }
 const VIEWS=["products","origin","documents","data","glossary"];
@@ -1857,7 +1861,7 @@ function route(scroll){
  if(view==="lookup"&&S.aiFor&&!S.aiFor.has(S.sel))clearAI();
  S.view=view;
  document.body.classList.toggle("home",view==="home");
- $("#q").placeholder=view==="home"?"Product or HS code, e.g. basmati rice, 7604.29, 0804.10.10":"Product or HS code";
+ $("#q").placeholder=view==="home"?"Product or HS code, e.g. 7604.29":"Product or HS code";
  for(const v of ["lookup",...VIEWS])$("#v-"+v).hidden=v!==(view==="home"?"lookup":view);
  for(const a of document.querySelectorAll("nav a,.fl a"))a.setAttribute("aria-current",a.dataset.t===view?"page":"false");
  $('nav a[data-t="lookup"]').href=S.sel?"#hs-"+S.sel:"#";
@@ -1890,7 +1894,7 @@ function suggest(){
  const q=$("#q").value.trim();
  if(q.length<2){SG.hidden=true;return}
  const r=search(q).slice(0,7),p=party(S.dir);
- if(!r.length){const d=codeOf(q);SG.hidden=d.length<4;if(!SG.hidden)SG.innerHTML=`<p class="sgm">No product under ${esc(q)} in the sample.${d.length>=6?" Press Search for its rule of origin.":""}</p>`;return}
+ if(!r.length){const d=codeOf(q);SG.hidden=d.length<4;if(!SG.hidden)SG.innerHTML=`<p class="sgm">The tool does not cover a product under ${esc(q)}.${d.length>=6?" Press Search to see its rule of origin.":""}</p>`;return}
  SG.innerHTML=r.map(i=>`<button type="button" data-h="${i.h}"><span class="gic" title="${grpOf(i.ch)[3]}">${gIcon(i.ch,18)}</span><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumShort(i,p))}</span></span></button>`).join("")
   +`<div class="sgf"><button type="button" data-act="search">Search for “${esc(q.length>40?q.slice(0,40)+"…":q)}”</button>${aiReady?`<button type="button" data-act="ai">Classify with AI</button>`:""}</div>`;
  SG.hidden=false;

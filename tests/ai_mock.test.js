@@ -11,7 +11,7 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
     const lines=input.split("\nNATIONAL LINES\n")[1],one=lines.split(/\n(?=\d{6}\n)/).find(x=>x.trim().startsWith("100630"))||"";
     return {text:JSON.stringify({hs6:"100630",in_sample:true,hs8_india:(one.match(/India (\d{8})/)||[])[1],hs8_oman:(one.match(/Oman (\d{8})/)||[])[1],confidence:"high",reasoning:"Heading 1006 covers rice; semi-milled or wholly milled rice is 1006.30 (GRI 1).",alternatives:[{hs6:"100630",why:"the same code"},{hs6:"100640",why:"broken rice"}],questions:[]})};
    }
-   window.__note=input;const text="Dear client, under the India–Oman CEPA ... Prototype output, not formal tax or customs advice.";
+   window.__note=input;const text="Dear client, under the India-Oman CEPA ... This is prototype output and not formal tax or customs advice.";
    if(opts.onText)opts.onText({text});return {text};
   };
   window.claude={use:async n=>n==="sample"?sample:null};
@@ -26,12 +26,12 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
  const inp=await pg.evaluate(()=>window.__cls||'');
  const bad=[];const ok=(c,m)=>{if(!c)bad.push(m)};
  ok((inp.match(/^\d{6} /gm)||[]).length===157,'the prompt lists all 157 products');ok(/100630\n India \d{8}/.test(inp),'the prompt carries the national lines of the likeliest product');ok(new TextEncoder().encode(inp).length<60000,'the prompt is too long');
- ok(await pg.evaluate(()=>location.hash)==='#hs-100630','the classified product opened');ok(/National lines picked: India 1006\.30/.test(await pg.evaluate(()=>document.querySelector('#aiout').innerText)),'the national lines were picked');
+ ok(await pg.evaluate(()=>location.hash)==='#hs-100630','the classified product opened');ok(/National lines selected: India 1006\.30/.test(await pg.evaluate(()=>document.querySelector('#aiout').innerText)),'the national lines were picked');
  const ai=await pg.evaluate(()=>document.querySelector('#aiout').innerText.replace(/\s+/g,' '));ok(/Also considered: 1006\.40/.test(ai)&&!/the same code/.test(ai),'the answer is listed as its own alternative: '+ai);
- const nt=await pg.evaluate(()=>window.__note);ok(/no new saving/.test(nt)&&!/eliminated from entry/.test(nt)&&/"lower_mfn_rule":""/.test(nt),'the note for a line already at 0% speaks of a cut');
- const pt=await pg.evaluate(()=>document.querySelector('#detail').innerText);ok(/already duty-free/.test(pt)&&/no new saving/.test(pt)&&!/Duty eliminated/.test(pt),'the page for a line already at 0% speaks of a cut');
+ const nt=await pg.evaluate(()=>window.__note);ok(/no new saving/.test(nt)&&!/when the CEPA came into force/.test(nt)&&/"lower_mfn_rule":""/.test(nt),'the note for a line already at 0% speaks of a cut');
+ const pt=await pg.evaluate(()=>document.querySelector('#detail').innerText);ok(/no new saving/.test(pt)&&!/when the CEPA came into force/.test(pt),'the page for a line already at 0% speaks of a cut');
  // every failure tells the user what to do, and names its code
- for(const [code,extra,want] of [['tools_unavailable',{},/request to Claude failed/],['not_granted',{},/choose Allow/],['rate_limited',{},/in a minute/],['rate_limited',{reason:'usage_limit'},/usage limit/],['session_expired',{},/sign in to claude\.ai again/],['sampling_disabled',{},/in a web browser/],['refused',{},/reword it/],['empty_completion',{},/empty answer/],['upstream_error',{},/request to Claude failed/]]){
+ for(const [code,extra,want] of [['tools_unavailable',{},/request to Claude failed/],['not_granted',{},/choose Allow/],['rate_limited',{},/in a minute/],['rate_limited',{reason:'usage_limit'},/usage limit/],['session_expired',{},/log in to claude\.ai again/],['sampling_disabled',{},/in a web browser/],['refused',{},/reword it/],['empty_completion',{},/empty answer/],['upstream_error',{},/request to Claude failed/]]){
   const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
   await p.addInitScript(e=>{window.claude={use:async()=>async()=>{throw e}}},{code,message:'x',...extra});await p.goto(URL);await p.waitForTimeout(300);
   await p.fill('#q','rice');await p.waitForTimeout(150);await p.click('#sugg [data-act=ai]');await p.waitForTimeout(150);const t=await p.innerText('#aiout');

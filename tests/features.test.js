@@ -12,7 +12,7 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
  await p.goto(URL+'#hs-760110');await p.waitForTimeout(250);await p.click('#d-OI');await p.waitForTimeout(200);
  const hero=await txt('.answer .hero'),treat=await txt('.answer .treat');
  ok(/6\.75%\s*this year\s*Verified/.test(hero),'phased headline (notified year 1): '+hero);
- ok(/Falls to 0% by CEPA year 10 \(2035–36\)/.test(treat),'end rate line: '+treat);
+ ok(/The duty reduces to 0% by CEPA year 10 \(2035-36\)/.test(treat),'end rate line: '+treat);
  // a line already at its end rate keeps base → CEPA
  await p.click('#d-IO');await p.waitForTimeout(200);
  ok(!/this year/.test(await txt('.answer .hero')),'final-rate headline should not say this year');
@@ -22,9 +22,9 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
   return (await txt('.answer'))+' || '+(await p.evaluate(()=>[...document.querySelectorAll('.notes .callout')].map(e=>e.innerText).join(' || ')))};
  const prawn=await look('230990','2309.90.31');ok(/15% → 4% this year Verified/.test(prawn)&&/below the 12%/.test(prawn),'prawn feed: '+prawn.slice(0,160));
  const urea=await look('310210');ok(/0% basic customs duty, plus 5% AIDC/.test(urea),'urea AIDC: '+urea.slice(0,120));
- const mor=await look('300490','3004.90.55');ok(/no cut yet/.test(mor)&&/Not listed in Notification 20\/2026-Customs/.test(mor),'no-cut line: '+mor.slice(0,120));
+ const mor=await look('300490','3004.90.55');ok(/no reduction yet/.test(mor)&&/not listed in Notification 20\/2026-Customs/.test(mor),'no-cut line: '+mor.slice(0,120));
  await p.goto(URL+'#data');await p.waitForTimeout(250);
- ok(/464 Indian lines with a CEPA cut, 459 are in Notification 20\/2026-Customs/.test(await txt('#data')),'data page summary');
+ ok(/464 Indian lines with a CEPA rate\. Of these, 459 are in Notification 20\/2026-Customs/.test(await txt('#data')),'data page summary');
 
  // product-group icons: every product in the list has one of the drawn groups, and the lookup names it
  await p.goto(URL+'#products');await p.waitForTimeout(300);
