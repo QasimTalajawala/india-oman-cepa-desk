@@ -324,6 +324,9 @@ function treat(side,base,mod){
  if(t.now==null&&t.ns==="v"&&t.k!=="PRO")t.ns="p";
  return t;
 }
+// a line that was at 0% before the CEPA: nothing is eliminated and nothing is saved
+const wasFree=l=>l.b===0&&l.now===0&&!mfnOnly(l)&&l.k!=="PRO";
+const treatText=l=>wasFree(l)?"The CEPA fixes the rate at 0%: no new saving":catText(l);
 function catText(t){
  return {TEI:"Duty eliminated from entry into force (1 Jun 2026)",
   TEP:`Duty phased out to 0% over ${t.yrs} years${t.mor?`, after a ${t.mor}-year moratorium`:""}`,
@@ -528,7 +531,7 @@ function heroHtml(l){
  const end=l.fin??l.now;
  if(end==null)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">CEPA rate set by notification</span></p>`;
  if(l.aidcTop)return `<p class="hero"><span>${pct(l.nt)}</span><span class="hw">basic customs duty, plus ${pct(l.n20.a)} AIDC</span></p>`;
- if(l.b===end)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">already duty-free, now bound at 0%</span></p>`;
+ if(l.b===end)return `<p class="hero"><span>${pct(l.b)}</span><span class="hw">already duty-free</span></p>`;
  if(phasing(l))return l.now===l.b?`<p class="hero ph"><span class="to">${pct(l.now)}</span><span class="hw">this year: no cut yet ${badge(l.ns)}</span></p>`:`<p class="hero ph"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(l.now)}</span><span class="hw">this year ${badge(l.ns)}</span></p>`;
  return `<p class="hero"><s>${pct(l.b)}</s><span class="ar">→</span><span class="to">${pct(end)}</span></p>`;
 }
@@ -611,7 +614,7 @@ function renderDetail(){
    <div>
     <p class="lab">Import duty in ${FLAG[p.imp]} ${p.imp}</p>
     ${heroHtml(l)}
-    <p class="treat">${nw(esc(phasing(l)?endText(l):catText(l)))}${(l.ns==="v"||phasing(l))&&l.k!=="PRO"?` ${badge("v")}`:""}</p>
+    <p class="treat">${nw(esc(phasing(l)?endText(l):treatText(l)))}${(l.ns==="v"||phasing(l))&&l.k!=="PRO"?` ${badge("v")}`:""}</p>
     ${nowLine?`<p class="nowl">${nowLine}</p>`:""}
    </div>
    ${chart?`<div class="chart">${chart}</div>`:""}
@@ -680,7 +683,7 @@ function calc(){
 }
 function lineData(it){
  const p=party(S.dir),[l]=selLine(it,p.t);
- return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:catText(l),cepa_rate_now:mfnOnly(l)?`no CEPA rate: the MFN duty applies (${baseTxt(l)} on 1 April 2022; check today's rate)`:l.now==null?"set by notification":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal annual cuts; confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",notes:notesFor(l,p),notification:notified(l)?`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}${l.n20.a?`: ${l.n20.b}% basic customs duty plus ${l.n20.a}% AIDC`:""}${l.n20.t==="III"?`, tariff-rate quota ${l.n20.q}`:""}`:"",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:"Art. 2.4.3: importer may claim the applied MFN rate where it is lower",certificate:"Certificate of origin per Annex 3C, valid 12 months from issue, for one import declaration; issued before shipment or within 5 working days after",claim_route:S.dir==="OI"?"Bill of Entry citing Notification 20/2026-Customs and its serial number; CAROTAR 2020 declaration; certificate of origin from Oman's issuing authority; DGFT TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (reported: DGFT eCoO platform); Omani importer submits it with the import declaration"}};
+ return {p,l,data:{hs6:fhs(it.h),description:it.d,direction:`${p.exp} to ${p.imp}`,schedule:p.sch,national_line:fh8(l.h8)+(l.sno?` (S.No ${l.sno})`:""),national_description:l.d,base_rate_mfn_1apr2022:baseTxt(l),official_modality:l.mod,treatment:treatText(l),cepa_rate_now:mfnOnly(l)?`no CEPA rate: the MFN duty applies (${baseTxt(l)} on 1 April 2022; check today's rate)`:l.now==null?"set by notification":pct(l.now),cepa_rate_status:ST[l.ns].l+(l.ns==="i"?` (assumes equal annual cuts; confirm in ${p.yr})`:""),quota:l.q||"none",conditions:l.cond||"none",notes:notesFor(l,p),notification:notified(l)?`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}${l.n20.a?`: ${l.n20.b}% basic customs duty plus ${l.n20.a}% AIDC`:""}${l.n20.t==="III"?`, tariff-rate quota ${l.n20.q}`:""}`:"",psr:psrCode(it.psr),psr_meaning:psrPlain(it.psr),lower_mfn_rule:l.now===0?"":"Art. 2.4.3: importer may claim the applied MFN rate where it is lower",certificate:"Certificate of origin per Annex 3C, valid 12 months from issue, for one import declaration; issued before shipment or within 5 working days after",claim_route:S.dir==="OI"?"Bill of Entry citing Notification 20/2026-Customs and its serial number; CAROTAR 2020 declaration; certificate of origin from Oman's issuing authority; DGFT TRQ allocation for quota lines":"Certificate of origin from India's issuing authority (reported: DGFT eCoO platform); Omani importer submits it with the import declaration"}};
 }
 function brief(it){
  const {data:d}=lineData(it);
@@ -692,7 +695,7 @@ function brief(it){
  `CEPA duty now: ${d.cepa_rate_now} [${d.cepa_rate_status}]`,
  ...d.notes.map(n=>"Note: "+n),
  d.notification?`Notification 20/2026-Customs: ${d.notification} (cite on the Bill of Entry)`:null,
- `Lower MFN: ${d.lower_mfn_rule}`,
+ d.lower_mfn_rule?`Lower MFN: ${d.lower_mfn_rule}`:null,
  `Rule of origin (Annex 3B): ${d.psr}. ${d.psr_meaning}`,
  `Certificate: ${d.certificate}`,
  `Claim: ${d.claim_route}`,
@@ -725,7 +728,7 @@ function reportHTML(it){
   ["Base rate (MFN, 1 April 2022)",`${esc(baseTxt(l))} ${badge("v")}`],
   notified(l)?["Notification 20/2026-Customs",`Table ${l.n20.t}, S.No ${l.n20.s.join(", ")}: cite it on the Bill of Entry ${badge("v")}`]:null,
   ["CEPA rate this year",mfnOnly(l)?`None: ${esc(imp)}'s MFN duty applies ${badge("v")}`:l.k==="PRO"?"Prohibited":l.now==null?`Set by notification ${badge("p")}`:`${pct(l.now)} in CEPA year ${CY} (${cyYears(CY)}) ${badge(l.ns)}`],
-  phasing(l)?["End rate",`${esc(endText(l))} ${badge("v")}`]:["Treatment",`${esc(catText(l))} ${badge("v")}`],
+  phasing(l)?["End rate",`${esc(endText(l))} ${badge("v")}`]:["Treatment",`${esc(treatText(l))} ${badge("v")}`],
   ["Official modality",esc(l.mod)+(p.t==="om"&&STG[l.mod]?` (staging ${l.mod}: ${STG[l.mod].toLowerCase()})`:"")],
   ...notesFor(l,p).map(n=>["Note",esc(n)]),
   save?["Duty saving",esc(save)]:null].filter(Boolean);
@@ -783,7 +786,7 @@ async function aiClassify(){
  const box=$("#aiout");
  box.innerHTML=`<div class="ai"><b>Classifying…</b><p class="meta" id="aist">Claude is reading the description. This can take up to a minute. If Claude asks for permission, choose Allow.</p></div>`;
  const show=()=>box.scrollIntoView({block:"nearest"});show();
- const prompt=`You are an HS classification assistant inside a prototype for the India–Oman CEPA. Classify the product below to an HS 2022 six-digit subheading, applying the General Rules of Interpretation (GRI 1 first, then GRI 3 if needed). The SAMPLE below lists the six-digit codes the app covers; the NATIONAL LINES list the 8-digit lines of the likeliest ones. When the right six-digit code is in the sample and its national lines are listed, pick the India and Oman lines that fit, if the description settles it. If the right subheading is not in the sample, still give your best HS 2022 six-digit code and set in_sample to false: never force a product onto a sample code. Never state tariff rates: the app looks those up itself.
+ const prompt=`You are an HS classification assistant inside a prototype for the India–Oman CEPA. Classify the product below to an HS 2022 six-digit subheading, applying the General Rules of Interpretation (GRI 1 first, then GRI 3 if needed). The SAMPLE below lists the six-digit codes the app covers; the NATIONAL LINES list the 8-digit lines of the likeliest ones. When the right six-digit code is in the sample and its national lines are listed, pick the India and Oman lines that fit, if the description settles it. If the right subheading is not in the sample, still give your best HS 2022 six-digit code and set in_sample to false: never force a product onto a sample code. Alternatives must be six-digit codes other than your answer: put a doubt between 8-digit lines of the same code under questions. Write codes with dots in the text, as in 1006.30.90. Never state tariff rates: the app looks those up itself.
 Product description: """${q.slice(0,600)}"""
 Answer with JSON only, no prose, in this shape:
 {"hs6":"######","in_sample":true,"hs8_india":"######## or empty","hs8_oman":"######## or empty","confidence":"high|medium|low","reasoning":"max 60 words, cite the heading text and GRI used","alternatives":[{"hs6":"######","why":"max 20 words"}],"questions":["one short question that would settle classification, if any"]}
@@ -798,7 +801,7 @@ ${aiLines(q)||"none listed"}`;
   const hs=String(j&&j.hs6||"").replace(/\D/g,"").slice(0,6);
   if(!/^\d{6}$/.test(hs))throw {own:"Claude couldn't settle on a six-digit code. Add detail such as the material, use or packing, and try again."};
   const inS=!!byH[hs],list=x=>Array.isArray(x)?x:x?[x]:[];
-  const alts=list(j.alternatives).filter(a=>a&&/^\d{6}/.test(String(a.hs6||"").replace(/\D/g,""))).slice(0,3),asks=list(j.questions).filter(q=>typeof q==="string"&&q.trim());
+  const alts=list(j.alternatives).filter(a=>{const h=String(a&&a.hs6||"").replace(/\D/g,"").slice(0,6);return h.length===6&&h!==hs}).slice(0,3),asks=list(j.questions).filter(q=>typeof q==="string"&&q.trim());
   const conf=/^(high|medium|low)$/i.test(j.confidence||"")?String(j.confidence).toLowerCase():"";
   const ln=[];
   if(inS)for(const [t,k,lab] of [["in","hs8_india","India"],["om","hs8_oman","Oman"]]){const c=String(j[k]||"").replace(/\D/g,"");const i=byH[hs][t].findIndex(l=>l.h8===c);if(i>=0){S.nl[nlKey(hs,t)]=i;ln.push(`${lab} ${fh8(c)}`)}}
@@ -822,7 +825,7 @@ ${aiLines(q)||"none listed"}`;
 async function aiNote(it){
  const out=$("#noteout"),{data}=lineData(it);
  out.innerHTML=`<div class="gen" id="gen">Thinking…</div>`;
- const prompt=`Write a short advisory note (under 180 words) from a Chartered Accountant to a trading client about the India–Oman CEPA treatment of one product. Use ONLY the data below, and carry over any quota, cess or condition given under notes. The base rate, modality and product-specific rule come from the official CEPA annexes. Where the CEPA rate status is Projected or Set by notification, say plainly that the current-year rate must be confirmed in the implementing notification before relying on it. Do not invent rates, rules or deadlines. Plain text, no markdown headings. End with one line: "Prototype output, not formal tax or customs advice."
+ const prompt=`Write a short advisory note (under 180 words) from a Chartered Accountant to a trading client about the India–Oman CEPA treatment of one product. Use ONLY the data below, and carry over any quota, cess or condition given under notes. The base rate, modality and product-specific rule come from the official CEPA annexes. Where the CEPA rate status is Projected or Set by notification, say plainly that the current-year rate must be confirmed in the implementing notification before relying on it. If the base rate is already 0%, say that the CEPA brings no new duty saving and only fixes the rate at 0%: do not say that duty is eliminated. Word the origin rule for this product (a crop is grown, fish are caught, a mineral is mined). Leave out any field that is empty. Do not invent rates, rules or deadlines. Plain text, no markdown headings. End with one line: "Prototype output, not formal tax or customs advice."
 DATA: ${JSON.stringify(data)}`;
  try{
   await sample(prompt,{modelTier:"default",onText:({text})=>{const g=$("#gen");if(g)g.textContent=text}});
