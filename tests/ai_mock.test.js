@@ -5,11 +5,11 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
  const pg=await b.newPage({viewport:{width:1440,height:900}});pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
  await pg.addInitScript(()=>{
   const sample=async(input,opts={})=>{
-   if(opts.tools){ // classification: exercise the tools like Claude would
-    const t=Object.fromEntries(opts.tools.map(x=>[x.name,x]));
-    const c=await t.search_catalogue.execute({query:"basmati rice"});
-    const n=await t.national_lines.execute({hs6:c[0].hs6});
-    return {text:JSON.stringify({hs6:c[0].hs6,in_sample:true,hs8_india:n.india[0].hs8,hs8_oman:n.oman[0].hs8,confidence:"high",reasoning:"Heading 1006 covers rice; semi-milled or wholly milled rice is 1006.30 (GRI 1).",alternatives:[{hs6:"100640",why:"broken rice"}],questions:[]})};
+   if(opts.tools)throw {code:"tools_unavailable"}; // as in Claude apps that cannot run page functions
+   if(/HS classification assistant/.test(input)){
+    window.__cls=input;
+    const lines=input.split("\nNATIONAL LINES\n")[1],one=lines.split(/\n(?=\d{6}\n)/).find(x=>x.trim().startsWith("100630"))||"";
+    return {text:JSON.stringify({hs6:"100630",in_sample:true,hs8_india:(one.match(/India (\d{8})/)||[])[1],hs8_oman:(one.match(/Oman (\d{8})/)||[])[1],confidence:"high",reasoning:"Heading 1006 covers rice; semi-milled or wholly milled rice is 1006.30 (GRI 1).",alternatives:[{hs6:"100640",why:"broken rice"}],questions:[]})};
    }
    const text="Dear client, under the India–Oman CEPA ... Prototype output, not formal tax or customs advice.";
    if(opts.onText)opts.onText({text});return {text};
@@ -23,6 +23,15 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
  await pg.click('details[data-k=brief] summary');await pg.click('#ainote');await pg.waitForTimeout(300);
  console.log('note',await pg.evaluate(()=>document.querySelector('#gen')?.textContent.slice(0,60)));
  
- // not-in-sample code path
- await pg.evaluate(()=>{window.claude={use:async()=>async(i,o)=>({text:JSON.stringify({hs6:"090111",in_sample:false,confidence:"medium",reasoning:"Coffee, not roasted (GRI 1).",alternatives:[],questions:["Is it roasted?"]})})}});
- console.log(errs);await b.close()})();
+ const inp=await pg.evaluate(()=>window.__cls||'');
+ const bad=[];const ok=(c,m)=>{if(!c)bad.push(m)};
+ ok((inp.match(/^\d{6} /gm)||[]).length===157,'the prompt lists all 157 products');ok(/100630\n India \d{8}/.test(inp),'the prompt carries the national lines of the likeliest product');ok(new TextEncoder().encode(inp).length<60000,'the prompt is too long');
+ ok(await pg.evaluate(()=>location.hash)==='#hs-100630','the classified product opened');ok(/National lines picked: India 1006\.30/.test(await pg.evaluate(()=>document.querySelector('#aiout').innerText)),'the national lines were picked');
+ // every failure tells the user what to do, and names its code
+ for(const [code,extra,want] of [['tools_unavailable',{},/request to Claude failed/],['not_granted',{},/choose Allow/],['rate_limited',{},/in a minute/],['rate_limited',{reason:'usage_limit'},/usage limit/],['session_expired',{},/sign in to claude\.ai again/],['sampling_disabled',{},/in a web browser/],['refused',{},/reword it/],['empty_completion',{},/empty answer/],['upstream_error',{},/request to Claude failed/]]){
+  const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
+  await p.addInitScript(e=>{window.claude={use:async()=>async()=>{throw e}}},{code,message:'x',...extra});await p.goto(URL);await p.waitForTimeout(300);
+  await p.fill('#q','rice');await p.waitForTimeout(150);await p.click('#sugg [data-act=ai]');await p.waitForTimeout(150);const t=await p.innerText('#aiout');
+  ok(want.test(t)&&t.includes('Reason code: '+code),code+' -> '+t);ok(await p.isVisible('#aibtn'),code+' hid the button');ok(await p.evaluate(()=>{const r=document.querySelector('#aiout').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}),code+' message is off the screen');
+  await p.goto(URL+'#hs-760429');await p.waitForTimeout(150);await p.click('details[data-k=brief] summary');await p.click('#ainote');await p.waitForTimeout(150);const g=await p.innerText('#gen');ok(want.test(g)&&g.includes(code),'note '+code+' -> '+g);await c.close()}
+ console.log('prompt bytes',inp.length);console.log(bad.length||errs.length?'FAIL ai':'OK ai',bad,errs);await b.close();process.exit(bad.length||errs.length?1:0)})();

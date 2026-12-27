@@ -1314,22 +1314,35 @@ async function initAI(){
  if(!sample)return;
  aiReady=true;$("#aibtn").hidden=false;if(S.view==="home"||S.view==="lookup")renderLookup();
 }
-const tools=[
- {name:"search_catalogue",description:"Search the prototype's covered sample of India–Oman traded tariff lines by keywords or digits. Returns up to 8 candidate HS 2022 six-digit lines with descriptions; an empty list means nothing in the sample matches.",inputSchema:{type:"object",properties:{query:{type:"string"}},required:["query"]},execute:({query})=>search(String(query||"")).slice(0,8).map(i=>({hs6:i.h,description:i.d}))},
- {name:"list_heading",description:"List every covered line under a 4-digit HS heading or 2-digit chapter.",inputSchema:{type:"object",properties:{prefix:{type:"string"}},required:["prefix"]},execute:({prefix})=>ITEMS.filter(i=>i.h.startsWith(String(prefix).replace(/\D/g,""))).map(i=>({hs6:i.h,description:i.d}))},
- {name:"national_lines",description:"List the 8-digit national tariff lines under a covered six-digit code, with their official descriptions, from India's schedule (Annex 2A) and Oman's schedule (Annex 2B). Use it to pick the national line that fits the product.",inputSchema:{type:"object",properties:{hs6:{type:"string"}},required:["hs6"]},execute:({hs6})=>{const it=byH[String(hs6).replace(/\D/g,"").slice(0,6)];return it?{india:it.in.map(l=>({hs8:l.h8,sno:l.sno,description:l.d})),oman:it.om.map(l=>({hs8:l.h8,description:l.d}))}:{error:"not in the covered sample"}}}
-];
+// what Claude reads instead of calling back into the page: every product in the sample, and the national lines of the likeliest ones
+const aiCatalogue=()=>ITEMS.map(i=>`${i.h} ${i.d}`).join("\n");
+const aiLines=q=>search(q).slice(0,12).map(i=>`${i.h}\n${i.in.map(l=>` India ${l.h8} ${l.d}`).join("\n")}\n${i.om.map(l=>` Oman ${l.h8} ${l.d}`).join("\n")}`).join("\n");
+// every way a call can fail, in words the user can act on; the code is shown so a report can be traced
+const aiFail=e=>{const c=String(e&&e.code||"error");
+ const t=e&&e.own?e.own:c==="not_granted"?"Claude wasn't allowed to run on this page. Reload the page, try again and choose Allow."
+  :c==="rate_limited"?(e.reason==="usage_limit"?"This Claude account has reached its usage limit: try again once it resets.":"Too many requests just now: try again in a minute.")
+  :c==="session_expired"?"The Claude session has ended: sign in to claude.ai again, then reload this page."
+  :c==="refused"?"Claude declined this text: reword it and try again."
+  :c==="empty_completion"?"Claude sent back an empty answer: try again with a little more detail."
+  :/^(sampling_disabled|capability_disabled|capability_removed|not_declared)$/.test(c)?"Claude isn't available to this account in this view. Open the page in a web browser, signed in to claude.ai."
+  :"The request to Claude failed: try again.";
+ return {t,c:e&&e.own?"":c}};
 async function aiClassify(){
  const q=$("#q").value.trim();
  if(!q){$("#q").focus();return}
  const box=$("#aiout");
- box.innerHTML=`<div class="ai"><b>Classifying…</b><p class="meta" id="aist">Claude is reading the description and searching the covered sample.</p></div>`;
- const prompt=`You are an HS classification assistant inside a prototype for the India–Oman CEPA. Classify the product below to an HS 2022 six-digit subheading, applying the General Rules of Interpretation (GRI 1 first, then GRI 3 if needed). Use the tools to find candidate lines in the covered sample; you may call them several times with different keywords. When the six-digit code is in the sample, call national_lines and pick the India and Oman 8-digit lines that fit, if the description settles it. If the right subheading is not in the sample, still give your best HS 2022 six-digit code and set in_sample to false. Never state tariff rates: the app looks those up itself.
+ box.innerHTML=`<div class="ai"><b>Classifying…</b><p class="meta" id="aist">Claude is reading the description. This can take up to a minute. If Claude asks for permission, choose Allow.</p></div>`;
+ const show=()=>box.scrollIntoView({block:"nearest"});show();
+ const prompt=`You are an HS classification assistant inside a prototype for the India–Oman CEPA. Classify the product below to an HS 2022 six-digit subheading, applying the General Rules of Interpretation (GRI 1 first, then GRI 3 if needed). The SAMPLE below lists the six-digit codes the app covers; the NATIONAL LINES list the 8-digit lines of the likeliest ones. When the right six-digit code is in the sample and its national lines are listed, pick the India and Oman lines that fit, if the description settles it. If the right subheading is not in the sample, still give your best HS 2022 six-digit code and set in_sample to false: never force a product onto a sample code. Never state tariff rates: the app looks those up itself.
 Product description: """${q.slice(0,600)}"""
 Answer with JSON only, no prose, in this shape:
-{"hs6":"######","in_sample":true,"hs8_india":"######## or empty","hs8_oman":"######## or empty","confidence":"high|medium|low","reasoning":"max 60 words, cite the heading text and GRI used","alternatives":[{"hs6":"######","why":"max 20 words"}],"questions":["one short question that would settle classification, if any"]}`;
+{"hs6":"######","in_sample":true,"hs8_india":"######## or empty","hs8_oman":"######## or empty","confidence":"high|medium|low","reasoning":"max 60 words, cite the heading text and GRI used","alternatives":[{"hs6":"######","why":"max 20 words"}],"questions":["one short question that would settle classification, if any"]}
+SAMPLE
+${aiCatalogue()}
+NATIONAL LINES
+${aiLines(q)||"none listed"}`;
  try{
-  const r=await sample(prompt,{tools,modelTier:"default"});
+  const r=await sample(prompt,{modelTier:"default"});
   const m=(r.text||"").match(/\{[\s\S]*\}/);let j=null;
   try{j=m&&JSON.parse(m[0])}catch(e){}
   const hs=String(j&&j.hs6||"").replace(/\D/g,"").slice(0,6);
@@ -1352,8 +1365,8 @@ Answer with JSON only, no prose, in this shape:
   S.aiFor=new Set([hs,...alts.map(a=>String(a.hs6).replace(/\D/g,"").slice(0,6))]);
   if(inS){S.q="";S.keep=true;openH(hs)}else if(S.view==="lookup")location.hash="";
  }catch(e){
-  box.innerHTML=e&&e.code==="not_granted"?"":`<div class="ai"><b>AI classification unavailable</b><p class="meta">${esc(e&&e.code==="rate_limited"?"Too many requests just now: try again in a minute.":(e&&e.own)||"Something went wrong: try again.")} Keyword search still works.</p></div>`;
-  if(e&&e.code==="not_granted"){aiReady=false;$("#aibtn").hidden=true;renderDetail()}
+  const f=aiFail(e);
+  box.innerHTML=`<div class="ai"><b>${e&&e.own?"Claude needs more detail":"AI classification didn't run"}</b><p class="meta">${esc(f.t)} Keyword search still works.${f.c?` <span class="src">Reason code: ${esc(f.c)}</span>`:""}</p></div>`;show();
  }
 }
 async function aiNote(it){
@@ -1363,7 +1376,7 @@ async function aiNote(it){
 DATA: ${JSON.stringify(data)}`;
  try{
   await sample(prompt,{modelTier:"default",onText:({text})=>{const g=$("#gen");if(g)g.textContent=text}});
- }catch(e){const g=$("#gen");if(g)g.textContent=e&&e.code==="rate_limited"?"Too many requests just now: try again in a minute.":"The AI note could not be drafted. Use Copy as text instead."}
+ }catch(e){const g=$("#gen");const f=aiFail(e);if(g)g.textContent=`The AI note could not be drafted. ${f.t} Or use Copy as text instead.${f.c?` Reason code: ${f.c}`:""}`}
 }
 
 /* ---------- origin check: plain questions, a live answer, the legal tests underneath ---------- */
@@ -1690,7 +1703,7 @@ function renderData(){
  <h3 style="margin-top:28px">How a lookup works</h3>
  <div class="pipe">
   <div><b>1 · Input</b><span>Product description, six-digit or eight-digit HS code, and the direction of trade.</span></div>
-  <div><b>2 · Classify</b><span>Keyword search over product and national-line descriptions; or Claude applies the GRIs, calls search tools and picks the national lines. The AI never supplies rates.</span></div>
+  <div><b>2 · Classify</b><span>Keyword search over product and national-line descriptions; or Claude applies the GRIs to the description, against the sample's list of codes and national lines. The AI never supplies rates.</span></div>
   <div><b>3 · Look up</b><span>The national line pulls the base rate and official modality; the app derives the CEPA rate, quota and conditions, each with its status.</span></div>
   <div><b>4 · Test origin</b><span>The line's Annex 3B rule is applied to the bill of materials: change of classification, value addition (build-down or build-up), de minimis, cumulation.</span></div>
   <div><b>5 · Document</b><span>Direction-specific checklist citing each article, and a brief to copy or an AI-drafted client note built only from the line's data.</span></div>

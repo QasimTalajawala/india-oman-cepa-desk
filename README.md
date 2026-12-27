@@ -22,7 +22,7 @@ Type a product or an HS code. The tool returns the import duty with and without 
 - **Glossary** (footer): the codes and terms in plain English. Codes such as CTSH, VA, MFN or TRQ are underlined wherever they appear and show their meaning on hover or tap.
 - **Data & sources** (footer): what was verified and how, coverage, key dates, sources, limits and the disclaimer.
 - **Light by default**, with a small dark-mode switch (moon icon) in the footer. The choice is kept in the visitor's browser.
-- **AI** (when opened inside Claude): Claude classifies a free-text description to an HS code under the General Rules of Interpretation, using search tools over the dataset, and drafts a short client note from one line's data. The AI never supplies rates: every rate and rule shown comes from the official schedules in the dataset. Outside Claude the AI buttons are hidden and everything else works.
+- **AI** (when opened inside Claude, signed in): Claude classifies a free-text description to an HS code under the General Rules of Interpretation, reading the sample's list of codes and the likeliest national lines, and drafts a short client note from one line's data. The AI never supplies rates: every rate and rule shown comes from the official schedules in the dataset. It runs on the viewer's own Claude account, which is asked for permission the first time. If a request fails, the message says why. Outside Claude the AI buttons are hidden and everything else works.
 
 ## Coverage
 
