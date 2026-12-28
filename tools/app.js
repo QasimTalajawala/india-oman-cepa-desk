@@ -93,7 +93,7 @@ const RAW=[
  ["252010","Gypsum; anhydrite","gypsum anhydrite","OI"],
  ["252100","Limestone flux; limestone for lime or cement","limestone flux lime","OI"],
  ["251512","Marble and travertine, merely cut into blocks or slabs","marble blocks slabs stone travertine","OI"],
- ["080410","Dates, fresh or dried","dates khalas fard khajur fruit","OI"],
+ ["080410","Dates, fresh or dried","dates khalas fard fardh khunaizi khasab naghal medjool mejdool medjoul majdool ajwa barhi sukkari deglet khajur khajoor fruit","OI"],
  ["760110","Aluminium, unwrought, not alloyed","aluminium aluminum ingot primary unwrought","OI"],
  ["720310","Ferrous products from direct reduction of iron ore (DRI, HBI)","dri hbi sponge iron direct reduced iron hot briquetted","OI"],
  ["720241","Ferro-chromium, more than 4% carbon","ferrochrome ferro chromium ferroalloy","OI"],
@@ -796,10 +796,10 @@ async function aiClassify(){
  const box=$("#aiout");
  box.innerHTML=`<div class="ai"><b>Classifying…</b><p class="meta" id="aist">Claude is reading the description. This can take up to a minute. If Claude asks for permission, please choose Allow.</p></div>`;
  const show=()=>box.scrollIntoView({block:"nearest"});show();
- const prompt=`You are an HS classification assistant inside a prototype for the India-Oman CEPA. Classify the product below to an HS 2022 six-digit subheading, applying the General Rules of Interpretation (GRI 1 first, then GRI 3 if needed). The SAMPLE below lists the six-digit codes the app covers; the NATIONAL LINES list the 8-digit lines of the likeliest ones. When the right six-digit code is in the sample and its national lines are listed, pick the India and Oman lines that fit, if the description settles it. If the right subheading is not in the sample, still give your best HS 2022 six-digit code and set in_sample to false: never force a product onto a sample code. Alternatives must be six-digit codes other than your answer: put a doubt between 8-digit lines of the same code under questions. Write codes with dots in the text, as in 1006.30.90. Never state tariff rates: the app looks those up itself.
+ const prompt=`You are an HS classification assistant inside a prototype for the India-Oman CEPA. Classify the product below to an HS 2022 six-digit subheading, applying the General Rules of Interpretation (GRI 1 first, then GRI 3 if needed). The SAMPLE below lists the six-digit codes the app covers; the NATIONAL LINES list the 8-digit lines of the likeliest ones. When the right six-digit code is in the sample and its national lines are listed, pick the India and Oman lines that fit, if the description settles it. If its national lines are not listed, leave both 8-digit fields empty. The reasoning and questions are read by a trader, so do not mention the SAMPLE, these lists, the app or any code you left empty. If the right subheading is not in the sample, still give your best HS 2022 six-digit code and set in_sample to false: never force a product onto a sample code. Alternatives must be six-digit codes other than your answer: put a doubt between 8-digit lines of the same code under questions. Write codes with dots in the text, as in 1006.30.90. Never state tariff rates: the app looks those up itself.
 Product description: """${q.slice(0,600)}"""
 Answer with JSON only, no prose, in this shape:
-{"hs6":"######","in_sample":true,"hs8_india":"######## or empty","hs8_oman":"######## or empty","confidence":"high|medium|low","reasoning":"max 60 words in short, plain, complete sentences without dashes, cite the heading text and GRI used","alternatives":[{"hs6":"######","why":"max 20 words"}],"questions":["one short question that would settle classification, if any"]}
+{"hs6":"######","in_sample":true,"hs8_india":"######## or empty","hs8_oman":"######## or empty","confidence":"high|medium|low","reasoning":"max 60 words in short, plain, complete sentences without dashes, cite the heading text and GRI used","alternatives":[{"hs6":"######","why":"one complete sentence of max 20 words, starting with This code"}],"questions":["one short question that would settle classification, if any"]}
 SAMPLE
 ${aiCatalogue()}
 NATIONAL LINES
@@ -816,14 +816,19 @@ ${aiLines(q)||"none listed"}`;
   const ln=[];
   if(inS)for(const [t,k,lab] of [["in","hs8_india","India"],["om","hs8_oman","Oman"]]){const c=String(j[k]||"").replace(/\D/g,"");const i=byH[hs][t].findIndex(l=>l.h8===c);if(i>=0){S.nl[nlKey(hs,t)]=i;ln.push(`${lab} ${fh8(c)}`)}}
   store.set("nl",S.nl);
+  // the importing country has several lines and the description did not settle one: say so, as the page below shows the first
+  const imp=S.dir==="IO"?["om","Oman"]:["in","India"],nImp=inS?byH[hs][imp[0]].length:0;
+  const pick=nImp>1&&!ln.some(x=>x.startsWith(imp[1]))?`There are ${nImp} national lines under ${esc(fhs(hs))} in ${imp[1]}'s schedule${groups(byH[hs][imp[0]]).length===1?", all with the same rates":", with different rates"}. Please select the one that matches your goods under "Tariff line, rates and sources" below.`:"";
+  const dot=t=>{t=String(t||"").trim();return t&&!/[.?!]$/.test(t)?t+".":t};
   const pr=!inS&&/^\d{6}$/.test(hs)?psrFor(hs):null;
   box.innerHTML=`<div class="ai"><div class="row" style="justify-content:space-between"><b>AI suggestion</b>${conf?`<span class="badge b-i">${conf} confidence</span>`:""}</div>
    <p><span class="hs" style="font-size:22px">${hs?esc(fhs(hs)):"-"}</span> ${inS?esc(byH[hs].d):"<span class='meta'>not one of the products covered</span>"}</p>
    ${ln.length?`<p class="meta">National lines selected: ${esc(ln.join(" and "))}</p>`:""}
    <p class="meta">${esc(j.reasoning||"")}</p>
    ${pr?`<p class="meta">The tool does not have the rates for this code. Its product-specific rule in Annex 3B is <b>${esc(psrCode(pr))}</b> (${esc(pr.ref)}).</p>`:""}
-   ${alts.length?`<p class="meta">Also considered: ${alts.map(a=>{const h=String(a.hs6).replace(/\D/g,"").slice(0,6);return byH[h]?`<button class="btn" data-h="${h}" style="min-height:36px;padding:2px 10px">${esc(fhs(h))}</button> ${esc(a.why||"")}`:`${esc(fhs(h.padEnd(6,"0")))} ${esc(a.why||"")}`}).join("; ")}</p>`:""}
+   ${alts.length?`<p class="meta">Also considered: ${alts.map(a=>{const h=String(a.hs6).replace(/\D/g,"").slice(0,6);return byH[h]?`<button class="btn" data-h="${h}" style="min-height:36px;padding:2px 10px">${esc(fhs(h))}</button> ${esc(dot(a.why))}`:`${esc(fhs(h.padEnd(6,"0")))}. ${esc(dot(a.why))}`}).join(" ")}</p>`:""}
    ${asks.length?`<p class="meta">To confirm the code, please check: ${esc(asks.join(" "))}</p>`:""}
+   ${pick?`<p class="meta">${pick}</p>`:""}
    <p class="src">This is only a suggestion, so please confirm the classification before filing. The rates and rules shown are from the official schedules. The AI does not supply them.</p></div>`;
   S.aiFor=new Set([hs,...alts.map(a=>String(a.hs6).replace(/\D/g,"").slice(0,6))]);
   if(inS){S.q="";S.keep=true;openH(hs)}else if(S.view==="lookup")location.hash="";

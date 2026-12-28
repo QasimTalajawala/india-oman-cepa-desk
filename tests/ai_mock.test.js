@@ -8,6 +8,8 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
    if(opts.tools)throw {code:"tools_unavailable"}; // as in Claude apps that cannot run page functions
    if(/HS classification assistant/.test(input)){
     window.__cls=input;
+    // a trade name the search does not know: no national lines are sent, so none can be picked
+    if(/"""zz trade name"""/.test(input))return {text:JSON.stringify({hs6:"080410",in_sample:true,hs8_india:"",hs8_oman:"",confidence:"high",reasoning:"Subheading 0804.10 is 'Dates' (GRI 1).",alternatives:[{hs6:"200899",why:"This code applies only if the dates are prepared or preserved"},{hs6:"100630",why:"This code is for rice."}],questions:["Are the dates fresh or dried?"]})};
     const lines=input.split("\nNATIONAL LINES\n")[1],one=lines.split(/\n(?=\d{6}\n)/).find(x=>x.trim().startsWith("100630"))||"";
     return {text:JSON.stringify({hs6:"100630",in_sample:true,hs8_india:(one.match(/India (\d{8})/)||[])[1],hs8_oman:(one.match(/Oman (\d{8})/)||[])[1],confidence:"high",reasoning:"Heading 1006 covers rice; semi-milled or wholly milled rice is 1006.30 (GRI 1).",alternatives:[{hs6:"100630",why:"the same code"},{hs6:"100640",why:"broken rice"}],questions:[]})};
    }
@@ -30,6 +32,15 @@ const URL='file://'+path.resolve(__dirname,'../index.html');
  const ai=await pg.evaluate(()=>document.querySelector('#aiout').innerText.replace(/\s+/g,' '));ok(/Also considered: 1006\.40/.test(ai)&&!/the same code/.test(ai),'the answer is listed as its own alternative: '+ai);
  const nt=await pg.evaluate(()=>window.__note);ok(/no new saving/.test(nt)&&!/when the CEPA came into force/.test(nt)&&/"lower_mfn_rule":""/.test(nt),'the note for a line already at 0% speaks of a cut');
  const pt=await pg.evaluate(()=>document.querySelector('#detail').innerText);ok(/no new saving/.test(pt)&&!/when the CEPA came into force/.test(pt),'the page for a line already at 0% speaks of a cut');
+ // trade names of dates reach the product, and its national lines are sent to Claude
+ await pg.goto(URL);await pg.waitForTimeout(200);
+ for(const w of ['Mejdool','medjool','fardh','khajoor']){await pg.fill('#q',w);await pg.press('#q','Enter');await pg.waitForTimeout(150);ok(await pg.evaluate(()=>location.hash)==='#hs-080410',w+' did not open dates')}
+ await pg.fill('#q','Mejdool');await pg.waitForTimeout(150);await pg.click('#aibtn');await pg.waitForTimeout(300);ok(/\n080410\n India 08041010/.test(await pg.evaluate(()=>window.__cls)),'the lines for dates were not sent');
+ // no line picked: the page says how many there are and where to choose
+ await pg.fill('#q','zz trade name');await pg.waitForTimeout(150);await pg.click('#aibtn');await pg.waitForTimeout(300);
+ const zt=()=>pg.evaluate(()=>document.querySelector('#aiout').innerText.replace(/\s+/g,' '));let z=await zt();
+ ok(/There are 3 national lines under 0804\.10 in Oman's schedule, all with the same rates\. Please select/.test(z),'no line picked, and not said: '+z);ok(/Also considered: 2008\.99\. This code applies only if the dates are prepared or preserved\. 1006\.30 This code is for rice\./.test(z),'alternatives read badly: '+z);
+ await pg.click('#d-OI');await pg.fill('#q','zz trade name');await pg.waitForTimeout(150);await pg.click('#aibtn');await pg.waitForTimeout(300);z=await zt();ok(/There are 4 national lines under 0804\.10 in India's schedule, with different rates\./.test(z),'India lines: '+z);
  // every failure tells the user what to do, and names its code
  for(const [code,extra,want] of [['tools_unavailable',{},/request to Claude failed/],['not_granted',{},/choose Allow/],['rate_limited',{},/in a minute/],['rate_limited',{reason:'usage_limit'},/usage limit/],['session_expired',{},/log in to claude\.ai again/],['sampling_disabled',{},/in a web browser/],['refused',{},/reword it/],['empty_completion',{},/empty answer/],['upstream_error',{},/request to Claude failed/]]){
   const c=await b.newContext({viewport:{width:390,height:844}});const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
