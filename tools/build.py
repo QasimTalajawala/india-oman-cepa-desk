@@ -192,6 +192,7 @@ if __name__ == '__main__':
     words = '\n'.join(l.strip() for l in (root / 'data' / 'words.txt').read_text().splitlines() if l.strip() and not l.startswith('#'))
     assert app.count('__WORDS__') == 1
     app = app.replace('__WORDS__', json.dumps(words))
+    head = head.replace('__LINES__', f'{len(om_all) + len(in_all):,}').replace('__PRODUCTS__', str(len(hs)))
     page = head + '<script>\n' + app + '\n</script>\n</body>\n</html>\n'
     (root / 'index.html').write_text(page)
     print('index.html', len(page), 'bytes;', len(hs), 'products; Notification 20/2026 matches', n20s)
