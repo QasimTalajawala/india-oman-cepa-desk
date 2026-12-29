@@ -1,0 +1,215 @@
+# Everyday words and the HS codes they normally fall under. Used when the word is not in the official descriptions.
+# Format: words separated by commas > HS codes separated by spaces. Every code is checked against Oman's schedule by tests/check_words.py
+chicken, chicken meat, poultry, poultry meat, broiler>0207
+mutton, lamb, lamb meat, goat meat, sheep meat>0204
+pork, pork meat>0203
+bacon, ham>0210.1
+milk>0401 0402
+milk powder, powdered milk, skimmed milk powder, whole milk powder>0402
+butter>0405.10
+yoghurt, yogurt, laban, buttermilk>0403
+cheese, paneer>0406
+honey>0409
+flowers, cut flowers, roses>0603
+garlic>0703.20
+tomato, tomatoes>0702
+pulses, dal, lentils, chickpeas, chana, chick peas>0713
+almonds, almond>0802.1
+walnuts>0802.3
+pistachios, pista>0802.5
+coconut, coconuts>0801.1
+oranges, orange>0805.10
+lemon, lemons, lime, limes>0805.50
+apple, apples>0808.10
+coffee, coffee beans, coffee powder>0901
+chilli, chillies, chili, red chilli, chilli powder, red chillies>0904.2
+cinnamon>0906
+cloves, clove>0907
+cardamom, cardamoms, elaichi, green cardamom>0908.3
+nutmeg>0908.1
+coriander, coriander seeds, dhania>0909.2
+cumin, cumin seeds, jeera>0909.3
+ginger, dry ginger>0910.1
+saffron, kesar>0910.20
+turmeric, turmeric powder, haldi>0910.30
+curry powder, garam masala, spice mix, mixed spices>0910.91
+wheat>1001
+barley>1003
+oats>1004
+wheat flour, atta, maida, flour>1101
+semolina, suji, sooji, rava>1103.11
+soybeans, soyabeans, soya beans>1201
+groundnuts, groundnut, peanuts, peanut>1202
+sesame, sesame seeds, til>1207.40
+frankincense, luban, loban, olibanum>1301.90.70
+soyabean oil, soybean oil, soya oil>1507
+groundnut oil, peanut oil>1508
+olive oil>1509
+palm oil, palmolein>1511
+coconut oil>1513.1
+mustard oil, rapeseed oil, canola oil>1514
+sesame oil, gingelly oil>1515.50
+jaggery, gur>1701.13 1701.14
+candy, sweets, toffee, toffees, sugar confectionery, chewing gum>1704
+chocolate, chocolates>1806
+pasta, noodles, macaroni, vermicelli, spaghetti>1902
+cornflakes, corn flakes, breakfast cereal, cereals>1904
+pickle, pickles>2001
+jam, jams, marmalade>2007
+juice, juices, fruit juice, mango juice>2009
+instant coffee>2101.1
+ketchup, tomato ketchup, tomato sauce>2103.20
+ice cream>2105
+mineral water, drinking water, bottled water, water>2201
+soft drink, soft drinks, energy drink, energy drinks, cola>2202
+beer>2203
+wine, wines>2204
+alcohol>2207 2208
+liquor, spirits>2208
+vinegar>2209
+pet food, dog food, cat food>2309.10
+tobacco>2401
+cigarette, cigarettes>2402.20
+sand, silica sand>2505
+cement, portland cement, clinker, white cement>2523
+petrol, gasoline>2710.12
+engine oil, motor oil, lubricant, lubricants, lubricating oil>2710.19
+vitamins>2936
+bandages, bandage>3005
+paint, paints, varnish>3208 3209
+ink, printing ink>3215
+perfume, perfumes, attar, attars, ittar, fragrance, cologne>3303
+cosmetics, cosmetic, make up, beauty products>3304
+shampoo, shampoos>3305.10
+hair oil, hair dye, hair colour>3305.90
+toothpaste>3306.10
+deodorant, deodorants>3307.20
+incense, incense sticks, agarbatti, bakhoor, bukhoor>3307.41
+detergent, detergents, washing powder, detergent powder>3402
+candles, candle>3406
+glue, adhesive, adhesives>3506
+matches, matchbox>3605
+fertiliser npk, npk, npk fertilizer, npk fertiliser>3105.20
+pesticide, pesticides, insecticide, insecticides, herbicide>3808
+polyethylene, polythene>3901
+pvc, pvc resin>3904
+plastic pipes, plastic pipe, hose pipe>3917
+water tank, water tanks, plastic tank>3925.10
+plastic bottles, plastic bottle>3923.30
+plastic bags, plastic bag, polythene bags>3923.2
+kitchenware plastic, plastic kitchenware, plastic tableware, plastic utensils>3924.10
+gloves, rubber gloves, surgical gloves, medical gloves, latex gloves>4015
+handbag, handbags, leather bags, leather bag, wallet, wallets, purse, purses, suitcase, suitcases, luggage, backpack, backpacks, school bags, bags, travel bags>4202
+belts, leather belt, leather belts>4203.30
+timber, wood, sawn wood, sawn timber>4407
+plywood>4412
+tissue paper, toilet paper, tissues>4818
+cartons, carton boxes, cardboard boxes, corrugated boxes>4819.10
+notebooks, exercise books, note books, copy books>4820
+books, book, printed books>4901
+newspaper, newspapers, magazines>4902
+carpet, carpets, rug, rugs>5701 5702 5703 5704 5705
+embroidery>5810
+shirts, shirt, mens shirts>6105 6205
+trousers, pants>6103.4 6104.6 6203.4 6204.6
+jeans, denim jeans>6203.42 6204.62
+dress, dresses, ladies dress>6104.4 6204.4
+socks>6115
+baby clothes, babies clothes>6111 6209
+blanket, blankets>6301
+bed sheets, bedsheets, bed sheet, bed linen, bedsheet>6302.10 6302.2 6302.3
+curtains, curtain>6303
+face mask, face masks, surgical mask, surgical masks>6307.90
+helmet, helmets>6506.10
+umbrella, umbrellas>6601
+bricks, brick, clay bricks>6904
+wash basin, wash basins, sanitaryware, sanitary ware, toilet bowl, wc>6910
+crockery, dinner set, dinnerware, porcelain tableware>6911 6912
+mirror, mirrors>7009
+glassware, drinking glasses>7013
+pearls, pearl>7101
+silver, silver bars, silver bar>7106
+gold, gold bars, gold bar, gold bullion>7108.12
+silver jewellery, silver jewelry>7113.11
+imitation jewellery, artificial jewellery, imitation jewelry, costume jewellery>7117
+rebar, rebars, tmt, tmt bar, tmt bars, tmt steel bars, reinforcement steel, steel bars, steel bar, steel rods, deformed bars>7213 7214
+stainless steel, stainless steel sheets, stainless steel sheet>7218 7219 7220 7221 7222 7223
+screws, screw, bolts, nuts and bolts, nuts bolts, fasteners>7318
+nails>7317
+utensils, kitchen utensils, cookware, steel utensils, pressure cooker, pressure cookers>7323 7615.10
+aluminium, aluminum>7601
+aluminium foil, aluminum foil>7607
+aluminium sheet, aluminium sheets, aluminium plates>7606
+copper wire, copper wires>7408
+copper rods, copper bars, copper rod>7407
+lock, locks, padlock, padlocks, hinges, door fittings>8301 8302
+knife, knives>8211
+hand tools>8205
+engine, engines, diesel engine, diesel engines>8407 8408
+compressor, compressors, air compressor, air compressors>8414.3 8414.4 8414.8
+fan, fans, ceiling fan, ceiling fans, table fan>8414.5
+air conditioner, air conditioners, ac, split ac, air conditioning, air conditioning unit>8415
+refrigerator, refrigerators, fridge, freezer, freezers>8418
+water heater, water heaters, geyser, solar water heater>8419.1 8516.10
+dishwasher>8422.11
+weighing scale, weighing machine>8423
+crane, cranes, mobile crane, mobile cranes>8426
+forklift, forklifts, fork lift>8427
+elevator, elevators, lift, lifts, escalator, escalators>8428.10 8428.40
+bulldozer, road roller, motor grader>8429.1 8429.2 8429.4
+printer, printers>8443.3
+washing machine, washing machines>8450
+sewing machine, sewing machines>8452
+laptop, laptops, notebook computer, tablet computer>8471.30
+computer, computers, desktop computer>8471
+electric motor, electric motors, motors>8501
+generator, generators, diesel generator, diesel generators, genset, gensets>8502
+transformer, transformers, power transformer, power transformers, distribution transformer>8504.2 8504.3
+lithium battery, lithium batteries, lithium ion battery, lithium ion batteries>8507.60
+dry cell, dry cells, aa batteries>8506
+vacuum cleaner, vacuum cleaners>8508
+mixer grinder, mixer grinders, blender, blenders, food processor, food processors>8509.40
+hair dryer, hair dryers>8516.31
+electric iron, electric irons, steam iron>8516.40
+microwave, microwave oven, microwave ovens>8516.50
+mobile phone, mobile phones, mobile, smartphone, smartphones, smart phone, iphone, cell phone, phone, phones>8517.13 8517.14
+router, routers, wifi router, modem>8517.62
+headphones, headphone, earphones, speaker, speakers>8518
+memory card, pen drive, usb drive, ssd>8523.5
+camera, cameras, cctv, cctv camera, cctv cameras>8525
+television, televisions, tv, led tv, smart tv>8528.7
+switch, switches, circuit breaker, circuit breakers, mcb, socket, sockets, plug>8536
+bulb, bulbs, led bulb, led bulbs, led light, led lights, led lamp>8539.5 9405.4
+solar panel, solar panels, solar module, solar modules, solar pv, pv modules>8541.43
+optical fibre cable, fiber optic cable, optical fiber cable, fibre optic cable>8544.70
+tractor, tractors>8701
+bus, buses>8702
+electric car, electric cars, electric vehicle, electric vehicles, ev>8703.80
+auto parts, car parts, automobile parts, vehicle parts, vehicle spare parts, car spare parts, brake pads>8708
+bicycle, bicycles, cycle, cycles>8712
+wheelchair, wheelchairs>8713
+trailer, trailers, semi trailer>8716
+helicopter, helicopters>8802.1
+drone, drones>8806
+ship, ships, cargo ship, ferry>8901
+yacht, yachts, speed boat, pleasure boat>8903
+sunglasses, spectacles, eyeglasses>9004
+syringe, syringes>9018.31
+medical equipment, surgical instruments, medical devices, medical instruments>9018
+x ray, x ray machine>9022
+water meter, gas meter, electricity meter, energy meter>9028
+watch, watches, wrist watch, wrist watches>9101 9102
+chair, chairs, sofa, sofas, plastic chair, plastic chairs, office chair, office chairs>9401
+office furniture, steel furniture, metal furniture>9403.10 9403.20
+mattress, mattresses, pillow, pillows>9404
+lamps, chandelier, chandeliers, light fittings, lighting>9405
+prefabricated building, prefabricated buildings, porta cabin, porta cabins, portacabin>9406
+toy, toys, doll, dolls, puzzles>9503
+sports goods, sports equipment, cricket bat, gym equipment, fitness equipment>9506
+pen, pens, ball pen, ball pens>9608
+pencil, pencils>9609
+diapers, baby diapers, sanitary napkins, sanitary pads>9619
+paracetamol, ibuprofen, cough syrup, painkiller, painkillers>3004.90
+amoxicillin, penicillin, antibiotic tablets, antibiotic capsules>3004.10 3004.20
+potato chips, potato crisps, crisps>2005.20
+copper, copper cathode, copper cathodes>7403

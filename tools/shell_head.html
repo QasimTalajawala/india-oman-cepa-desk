@@ -57,6 +57,7 @@ a{color:var(--acc);text-underline-offset:2px}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin-left:8px;cursor:pointer;background:var(--mute);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 .band{padding-block:clamp(22px,3.4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
 pre,.scroll{overflow-x:auto}
@@ -167,8 +168,8 @@ body.home .foot{margin:0;border:0;background:var(--sea2);padding-block:4px 10px}
 .src{font-size:13px;color:var(--mute)}
 .src a{color:var(--mute)}
 .empty{color:var(--mute);padding:18px 0}
-.omall{margin:12px 0 6px;text-align:left}.omall table.stack{min-width:0;table-layout:fixed}.omall td,.omall td b,.omall td .hs{white-space:normal}@media(min-width:641px){.omall th:nth-child(1){width:15%}.omall th:nth-child(2){width:44%}.omall th:nth-child(3){width:16%}.omall th:nth-child(4){width:25%}}.upd{margin:28px 0 0}.miss .src{margin:0 0 12px}.miss:has(.omall){max-width:920px}
-.miss{max-width:66ch;padding:14px 0}.miss p{margin:0 0 10px}.miss .also{border:0;padding:0}
+.omall{margin:12px 0 6px;text-align:left}.omall table.stack{min-width:0;table-layout:fixed}.omall td,.omall td b,.omall td .hs{white-space:normal}@media(min-width:641px){.omall th:nth-child(1){width:15%}.omall th:nth-child(2){width:44%}.omall th:nth-child(3){width:16%}.omall th:nth-child(4){width:25%}.omall.r5 th:nth-child(1){width:13%}.omall.r5 th:nth-child(2){width:31%}.omall.r5 th:nth-child(3){width:14%}.omall.r5 th:nth-child(4){width:20%}.omall.r5 th:nth-child(5){width:22%}}.upd{margin:28px 0 0}.miss .src{margin:0 0 12px}.miss:has(.omall){max-width:920px}
+.miss{max-width:66ch;padding:14px 0;overflow-wrap:anywhere}.miss p{margin:0 0 10px}.miss .also{border:0;padding:0}
 body.home .miss{margin-inline:auto;text-align:center}body.home .miss .also{justify-content:center}
 body:not(.home) .ask{align-items:start}
 .mnote{margin:0 0 18px}
@@ -207,9 +208,9 @@ details.sec2[open]>summary::after{content:"−"}
 details.sec2>summary:hover .st2{color:var(--acc)}
 .st2{font-family:var(--serif);font-size:clamp(18px,1.8vw,21px)}
 .sm2{margin-left:auto;color:var(--mute);font-size:14px;text-align:right}
-@media(max-width:560px){details.sec2>summary{flex-wrap:wrap;gap:2px 12px}.sm2{margin-left:0;text-align:left;flex-basis:100%;order:3}}
+@media(max-width:560px){details.sec2>summary{flex-wrap:wrap;gap:2px 12px}.st2{flex:1 0 calc(100% - 40px);max-width:calc(100% - 40px)}html{scroll-padding-bottom:64px}.sm2{margin-left:0;text-align:left;flex-basis:100%;order:3}}
 .body2{padding:4px 0 28px}
-.figs2 dd{font-size:21px}
+.figs2 dd{font-size:21px}.figs2 dd.long{font-size:16px;font-family:var(--sans);line-height:1.45;margin-top:4px}
 .answer.solo{grid-template-columns:minmax(0,1fr)}
 .figs2{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 28px;border-top:0;margin-bottom:12px}
 .alsod{margin:0 0 20px;font-size:14px;color:var(--mute)}
@@ -279,6 +280,7 @@ ul.req li{margin:5px 0}
 .nl tr:hover td{background:var(--panel)}
 .nl tr[aria-selected=true] td{background:var(--accbg)}
 .nl td:first-child{width:34px}
+@media(max-width:600px){.nl tr[aria-selected=true]{background:var(--accbg)}.nl td:first-child{width:auto}.nl tr td{padding-inline-end:8px}.nl tr td::before{padding-inline-start:8px}.icl th,.icl td{padding-inline:6px 0}.icl th:first-child,.icl td:first-child{padding-inline-start:0}.icl td:nth-child(3){overflow-wrap:anywhere}}
 .nl input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accf)}
 .nl .hs{font-size:15px}
 .chooser{margin-top:24px}
@@ -345,7 +347,7 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
  .rp-o .orl li{font-size:9.5pt;padding:2px 0;border:0}
  .rp-o .ovs{font-size:9.5pt;color:#444;margin:0}
  .rp-o .meta{font-size:8.5pt}
- .rp-d,.rp-src{padding-left:18px;margin:4px 0}
+ .rp-d,.rp-src{padding-left:26px;margin:4px 0}
  .rp-d li,.rp-src li{margin:0 0 6px;break-inside:avoid}
  #report .badge{font-size:7.5pt;color:#333;border:.5pt solid #999;border-radius:3px;padding:0 3px;background:none}
  #report svg{width:14px;height:10px;vertical-align:-1px}
@@ -353,7 +355,7 @@ td input,td select{width:100%;min-height:42px;border:1px solid var(--line);borde
 }
 abbr.gl{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
 #gltip{position:absolute;z-index:30;padding:10px 12px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
-#glossary h3{margin-top:clamp(28px,3.5vw,40px);padding-top:12px;border-top:2px solid var(--rule)}
+#glossin h3{margin-top:clamp(28px,3.5vw,40px);padding-top:12px;border-top:2px solid var(--rule)}
 .gloss{margin:0}
 .gloss>div{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:4px 28px;padding:12px 0;border-bottom:1px solid var(--line)}
 .gloss dt{font-weight:600}
@@ -429,10 +431,10 @@ ol.srcs{padding-left:22px}
 ol.srcs li{margin:6px 0;font-size:15px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .filters select,.filters input{width:auto;flex:0 1 260px}
-#data>h2,#v-documents h2{max-width:28ch}
+#datain>h2,#v-documents h2{max-width:28ch}
 #v-origin h2{max-width:46ch}
-#data h3{margin-top:clamp(32px,4vw,48px)!important;padding-top:14px;border-top:2px solid var(--rule)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+#datain h3{margin-top:clamp(32px,4vw,48px)!important;padding-top:14px;border-top:2px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty,.stack td.nil{display:none}}@media(min-width:601px){.stack .pho{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -491,8 +493,8 @@ ol.srcs li{margin:6px 0;font-size:15px}
     <div class="cols" id="docs"></div>
   </div></section>
 
-  <section id="v-data" class="band" hidden><div class="wrap" id="data"></div></section>
-  <section id="v-glossary" class="band" hidden><div class="wrap" id="glossary"></div></section>
+  <section id="v-data" class="band" hidden><div class="wrap" id="datain"></div></section>
+  <section id="v-glossary" class="band" hidden><div class="wrap" id="glossin"></div></section>
 </main>
 <div class="scene" aria-hidden="true"><svg viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
  <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea1)"/><stop offset="1" style="stop-color:var(--sea2)"/></linearGradient></defs>

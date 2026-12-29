@@ -11,7 +11,8 @@ Data pipeline (re-run when the schedules change):
   7. India's first-year rates: pdftotext -layout <Notification 20/2026-Customs.pdf> n20.txt, then
      python3 -I tools/n20.py n20.txt data/n20.json (matched to the sample's lines by n20_match below)
   8. Oman's full schedule: python3 -I tools/oman_all.py annex2B_oman.pdf data/oman_all.json
-  9. data/updates.json holds the date the rates were last checked and the list of updates
+  9. data/words.txt gives the HS codes of everyday words that the official descriptions do not use
+ 10. data/updates.json holds the date the rates were last checked and the list of updates
 
 usage: python3 -I tools/build.py   (from the project root)
 """
@@ -127,6 +128,9 @@ if __name__ == '__main__':
     app = app.replace('__SCHED__', sched).replace('__TRADE__', trade.replace('</', '<\\/')).replace('__ICAI__', icai.replace('</', '<\\/')).replace('__N20__', json.dumps({k: {f: v for f, v in e.items() if v not in (None, '', [])} for k, e in n20m.items()}, separators=(',', ':')).replace('</', '<\\/'))
     assert app.count('__OMALL__') == 1 and app.count('__UPD__') == 1
     app = app.replace('__OMALL__', om_js).replace('__UPD__', upd.replace('</', '<\\/'))
+    words = '\n'.join(l.strip() for l in (root / 'data' / 'words.txt').read_text().splitlines() if l.strip() and not l.startswith('#'))
+    assert app.count('__WORDS__') == 1
+    app = app.replace('__WORDS__', json.dumps(words))
     head = head.replace('__OMN__', f'{len(om_all):,}').replace('__CHECKED__', json.loads(upd)['checked'])
     page = head + '<script>\n' + app + '\n</script>\n</body>\n</html>\n'
     (root / 'index.html').write_text(page)

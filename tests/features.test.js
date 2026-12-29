@@ -24,7 +24,7 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
  const urea=await look('310210');ok(/0% basic customs duty, plus 5% AIDC/.test(urea),'urea AIDC: '+urea.slice(0,120));
  const mor=await look('300490','3004.90.55');ok(/no reduction yet/.test(mor)&&/not listed in Notification 20\/2026-Customs/.test(mor),'no-cut line: '+mor.slice(0,120));
  await p.goto(URL+'#data');await p.waitForTimeout(250);
- ok(/464 Indian lines with a CEPA rate\. Of these, 459 are in Notification 20\/2026-Customs/.test(await txt('#data')),'data page summary');
+ ok(/464 Indian lines with a CEPA rate\. Of these, 459 are in Notification 20\/2026-Customs/.test(await txt('#datain')),'data page summary');
 
  // product-group icons: every product in the list has one of the drawn groups, and the lookup names it
  await p.goto(URL+'#products');await p.waitForTimeout(300);

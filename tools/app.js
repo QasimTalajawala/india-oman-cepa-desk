@@ -12,9 +12,8 @@ const SRC={
  n20:{t:"Notification No. 20/2026-Customs: the first tranche of India's CEPA concessions, Tables I to III (dated 31 May 2026, G.S.R. 423(E), in force 1 June 2026; F. No. CBIC-190354/222/2023-TRU), read from the copies published by TaxGuru",u:"https://taxinformation.cbic.gov.in/"},
  n48:{t:"Notification No. 48/2026-Customs (N.T.), 29 May 2026: the rules of origin as notified in India. They match Chapter 3 and Annex 3B, and each rule number is one higher than the article (Art. 3.5 is Rule 6)",u:"https://taxinformation.cbic.gov.in/"},
  car:{t:"CAROTAR 2020: Customs (Administration of Rules of Origin under Trade Agreements) Rules, Notification No. 81/2020-Customs (N.T.)",u:"https://taxinformation.cbic.gov.in/"},
- knn:{t:"KNN India: CEPA takes effect on 1 June, with zero duty in Oman on 98.08% of lines (99.38% of India's exports) and 77.79% of lines liberalised in India (94.81% of imports from Oman)",u:"https://knnindia.co.in/news/newsdetails/global/indiaoman-cepa-takes-effect-june-1-nearly-all-exports-get-duty-free-access"},
  adda:{t:"Adda247: India notifies TRQ allocation procedure under India-Oman CEPA (DGFT, July 2026)",u:"https://currentaffairs.adda247.com/india-notifies-trq-allocation-procedure-under-india-oman-cepa/"},
- pib:{t:"Press Information Bureau: note on the India-Oman CEPA (EIC certificates and approval of medicines)",u:"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026110754501.pdf"},
+ pib:{t:"Press Information Bureau: note on the India-Oman CEPA, 10 January 2026 (share of tariff lines and trade covered, EIC certificates and approval of medicines)",u:"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026110754501.pdf"},
  ib:{t:"India Briefing: India-Oman CEPA goes live (certificates of origin through DGFT's eCoO platform, Trade Notice 06/2026-27)",u:"https://www.india-briefing.com/news/india-oman-cepa-2026-tariff-benefits-trade-opportunities-45308.html"},
  ts:{t:"DGCI&S export-import data bank (tradestat.commerce.gov.in): India's exports to and imports from Oman by HS six-digit line, FY 2025-26, US$ million",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
  icai:{t:"ICAI Muscat Chapter: India's Export of Top 100 items to Oman (eight-digit lines, FY 2025-26, from DGCI&S), shared with hackathon participants",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
@@ -252,6 +251,15 @@ function psrFor(h){
  p.ref=key.length===2?`Chapter ${+key}`:key.length===9?`headings ${key.replace("-"," to ")}`:key.length===4?`heading ${key.slice(0,2)}.${key.slice(2)}`:`subheading ${key.slice(0,4)}.${key.slice(4)}`;
  return p;
 }
+/* rules that Annex 3B gives for only part of a heading: what falls outside them */
+const PART={"2206":"non-alcoholic beverages","2207":"undenatured ethyl alcohol for medical use","2208":"undenatured ethyl alcohol for medical use"};
+const ruleCell=p=>!p?"Not in Annex 3B":PART[p.key]?`WO, or ${psrCode(p)} for ${PART[p.key]}`:p.key==="0306-0308"?`${psrCode(p)}, or WO if live, fresh or chilled`:psrCode(p);
+function ruleHtml(p,exp){
+ const src=`<span class="meta">Annex 3B, ${esc(p.ref)} ${badge("v")}</span>`;
+ if(PART[p.key])return `The rule of origin for this code is <b>Wholly obtained</b>. ${esc(ruleShort({wo:true},exp))}. The exception is ${PART[p.key]}, for which the rule is <b>${esc(psrCode(p))}</b>. ${src}`;
+ const x=p.key==="0306-0308"?" Live, fresh or chilled goods must be wholly obtained instead.":p.key==="7106"?" Annex 3B gives this rule for silver bars which are certified as Oman or India good delivery.":"";
+ return `The rule of origin for this code is <b>${esc(p.wo?"Wholly obtained":psrCode(p))}</b>. ${esc(ruleShort(p,exp))}.${x} ${src}`;
+}
 const altCode=a=>a.ctc==="CC"&&a.ex?`CC except chapter ${a.ex.join(" & ")}`:[a.ctc,a.va!=null?`VA ${a.va}%`:null].filter(Boolean).join(" + ");
 function psrCode(p){
  if(!p)return "Not in Annex 3B";
@@ -359,8 +367,21 @@ const FY=TRADE.fy;
 const OMALL=__OMALL__,UPD=__UPD__;
 const OMREST=OMALL.t.split("\n").map(x=>{const [c,k,d]=x.split("\t");return {c,k:+k,d,w:d.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(stem)}});
 const omLine=x=>Object.assign({h8:x.c,d:x.d},treat("om",...OMALL.r[x.k]));
+/* everyday words (data/words.txt): the whole search, or its last words as in "samsung mobile phone". Sizes, packing and anything after a comma are left out */
+const plain=q=>String(q).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(stem);
+const WORDS=new Map();for(const l of __WORDS__.split("\n")){const [a,b]=l.split(">"),c=b.trim().split(" ").map(x=>x.replace(/\./g,""));for(const w of a.split(","))WORDS.set(plain(w).join(" "),c)}
+function wordCodes(q){
+ if(codeOf(q))return null;
+ const t=plain(String(q).split(/[,;(]/)[0]);
+ if(WORDS.has(t.join(" ")))return WORDS.get(t.join(" "));
+ while(t.length>1&&/\d|^(inch|watt|volt|hp|no|piece|unit|size|kg|g|gm|ton|tonne|ml|ltr|litre|mm|cm|m|pc|bag|pack|packed|packing|box|carton|bulk)$/.test(t[t.length-1]))t.pop();
+ for(let i=0;i<t.length;i++){const c=WORDS.get(t.slice(i).join(" "));if(c&&(!i||!rank(q).some(x=>fit(q,x)===1)))return c}
+ return null;
+}
+const hsList=c=>[...new Set(c.map(x=>x.slice(0,6)))].map(x=>x.length>4?x.slice(0,4)+"."+x.slice(4):x).join(", ").replace(/, ([^,]*)$/," or $1");
 function omHits(q){
- const d=codeOf(q);
+ const d=codeOf(q),wc=wordCodes(q);
+ if(wc)return OMREST.filter(x=>wc.some(c=>x.c.startsWith(c)));
  if(d){
   const at=c=>OMREST.filter(x=>x.c.startsWith(c)),f=d.length===7?"0"+d:d;
   let r=at(f);if(!r.length&&f.length===8)r=at(f.slice(0,6));if(!r.length&&d.length%2&&d.length<7)r=at("0"+d);
@@ -371,8 +392,9 @@ function omHits(q){
  return T.length?OMREST.filter(x=>T.every(t=>x.w.some(w=>w===t||(t.length>3&&w.startsWith(t))))).sort((a,b)=>a.w.length-b.w.length):[];
 }
 function omTable(L,n=25){
+ const rule=x=>ruleCell(psrFor(x.c.slice(0,6))),many=new Set(L.slice(0,n).map(rule)).size>1;
  const cell=l=>l.k==="PRO"?"Import prohibited":mfnOnly(l)?"No CEPA rate, so the normal duty applies":wasFree(l)?"0%, as before":`${pct(l.now)}${l.yrs?`, reducing to 0% by CEPA year ${l.yrs}`:""}`;
- return `<div class="scroll omall"><table class="stack"><thead><tr><th>National line</th><th>Description (official)</th><th>Duty without CEPA</th><th>CEPA duty this year</th></tr></thead><tbody>${L.slice(0,n).map(omLine).map(l=>`<tr><td data-l="National line"><span class="hs">${fh8(l.h8)}</span></td><td data-l="Description">${esc(l.d)}</td><td data-l="Duty without CEPA">${l.k==="PRO"?"-":esc(baseTxt(l))}</td><td data-l="CEPA duty this year"><b>${esc(cell(l))}</b> ${badge(l.ns)}</td></tr>`).join("")}</tbody></table></div>
+ return `<div class="scroll omall${many?" r5":""}"><table class="stack"><thead><tr><th>National line</th><th>Description (official)</th><th>Duty without CEPA</th><th>CEPA duty this year</th>${many?"<th>Rule of origin</th>":""}</tr></thead><tbody>${L.slice(0,n).map(omLine).map(l=>`<tr><td data-l="National line"><span class="hs">${fh8(l.h8)}</span></td><td data-l="Description">${esc(l.d.replace(/ +(?=[),;])/g,""))}</td><td data-l="Duty without CEPA">${l.k==="PRO"?"-":esc(baseTxt(l))}</td><td data-l="CEPA duty this year"><b>${esc(cell(l))}</b> ${badge(l.ns)}</td>${many?`<td data-l="Rule of origin">${esc(rule({c:l.h8}))}</td>`:""}</tr>`).join("")}</tbody></table></div>
  <p class="src">${L.length>n?`The first ${n} of ${L.length} lines are shown. Please enter a longer HS code or one more word to see fewer lines. `:""}The duty without CEPA is the MFN rate on 1 April 2022. ${srcl(["a2b"])}</p>`;
 }
 const usd=v=>"US$"+(v>=1000?(v/1000).toFixed(2)+" bn":(v>=10?v.toFixed(1):v.toFixed(2))+" m");
@@ -444,7 +466,8 @@ function selLine(it,t){const L=it[t];let i=S.nl[nlKey(it.h,t)]|0;if(i<0||i>=L.le
 
 /* ---------- search ---------- */
 /* a typed HS code as digits ("" when the text is a description) */
-const codeOf=q=>{const d=String(q).trim().replace(/[\s.\-]/g,"");return /^\d{2,8}$/.test(d)?d:""};
+/* a code may be typed with its name in front, such as "HS 1006.30" or "HSN code: 10063020", or in Arabic or Hindi digits */
+const codeOf=q=>{const d=String(q).normalize("NFKC").replace(/[\u0660-\u0669\u0966-\u096f]/g,c=>c.charCodeAt(0)-(c<"\u0900"?0x660:0x966)).trim().replace(/^(hsn?|hts|itc|ctch|ctsh|heading|chapter|tariff)?[\s\-]*(hs)?\s*(code|line|item|no)?\.?\s*[:#\-]?\s*(?=\d)/i,"").replace(/[\s.\-]/g,"");return /^\d{2,8}$/.test(d)?d:""};
 /* a national line answers to its code in the annex and to the codes India has renumbered it to */
 const lineHas=(l,c)=>l.h8===c||!!(l.n20&&l.n20.i&&l.n20.i.includes(c));
 /* products under a code. Spreadsheets drop leading zeros, so 30389 is also tried as 0303.89. No match returns nothing: a neighbouring code is a different product */
@@ -454,31 +477,42 @@ function codeHits(d){
  return r.length||d.length%2===0?r:at("0"+d);
 }
 const STOP=new Set(["kg","kgs","g","gm","mt","ton","tons","tonne","tonnes","ml","ltr","litre","litres","mm","cm","m","pcs","pc","bag","bags","pack","packs","packed","packing","box","boxes","carton","cartons","bulk","of","and","or","for","the","in","with","per","to","from","a","an","new","quality","grade","type","made"]);
-const toksOf=raw=>{const t=raw.toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>1&&!/^\d+$/.test(t)),k=t.filter(t=>!STOP.has(t));return k.length?k:t};
+const toksOf=raw=>{const t=raw.toLowerCase().split(/[^a-z0-9]+/).filter(t=>t.length>1&&!/^\d+$/.test(t)),k=t.filter(t=>!STOP.has(t));return k.length?k:[]};
 /* share of a description's words found in the product's name, keywords or ICAI wording. A low share means the match came from the small print of a tariff line */
 function fit(q,it){
  const T=toksOf(q);if(!T.length)return 1;
- return T.filter(t=>{const x=stem(t);return it.nm.some(w=>w===x||(x.length>2&&w.startsWith(x))||(x.length>4&&w.length>3&&x.startsWith(w)))}).length/T.length;
+ return T.filter(t=>{const x=stem(t);return it.nm.some(w=>w===x||(x.length>2&&w.startsWith(x))||(w.length>3&&x.length-w.length<4&&x.startsWith(w)))}).length/T.length;
 }
+/* a match is good when most of the words are found in the product's name, or its last word, which normally names the goods */
+const good=(q,it)=>{if(fit(q,it)>=0.6)return true;return [q,q.split(/[,;(]/)[0]].some(x=>{const T=toksOf(x);return T.length>1&&fit(T[T.length-1],it)===1})};
 function search(q){
+ const wc=wordCodes(q);
+ if(wc)return rank("").filter(i=>wc.some(c=>i.h.startsWith(c)||c.startsWith(i.h))).sort((a,b)=>tvOf(b)-tvOf(a));
+ const r=rank(q);
+ return !q.trim()||codeOf(q)?r:r.filter(i=>good(q,i));
+}
+const tvOf=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
+/* every product that shares a word with the search, best first */
+function rank(q){
  const raw=q.trim().toLowerCase();
  if(!raw)return ITEMS.slice().sort((a,b)=>(a.f===S.dir||a.f==="B"?0:1)-(b.f===S.dir||b.f==="B"?0:1));
  const code=codeOf(raw);if(code)return codeHits(code);
- const toks=toksOf(raw);
- const tv=i=>{const t=TRADE.rows[i.h]||[];return (t[0]||0)+(t[2]||0)};
+ const toks=toksOf(raw);if(!toks.length)return [];
  return ITEMS.map(i=>{
   const hay=(i.d+" "+i.k).toLowerCase(),words=hay.split(/[^a-z0-9]+/),dw=i.dw,ws=words.map(stem);
   let s=0;
   for(const t of toks){
    const ts=stem(t);
-   if(dw.includes(ts))s+=4;
+   const at=dw.indexOf(ts);
+   if(at>=0)s+=4+(at<4?0.5:0); // named early in the description
+   else if(i.nm.includes(ts))s+=3.75;
    else if(ts.length>2&&dw.some(w=>w.startsWith(ts)))s+=3.5;
    else if(ws.includes(ts))s+=3;
-   else if(words.some(w=>w.startsWith(t)||(t.length>4&&t.startsWith(w)&&w.length>3)))s+=2;
+   else if(words.some(w=>w.startsWith(t)||(w.length>3&&t.length-w.length<4&&t.startsWith(w))))s+=2;
    else if(hay.includes(t))s+=1;
   }
   return [i,s?s+((i.f===S.dir||i.f==="B")?0.25:0):0];
- }).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]||tv(b[0])-tv(a[0])).filter((x,_,A)=>toks.length<2||x[1]>=A[0][1]*0.45).map(x=>x[0]);
+ }).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1]||tvOf(b[0])-tvOf(a[0])).filter((x,_,A)=>toks.length<2||x[1]>=A[0][1]*0.45).map(x=>x[0]);
 }
 /* when an 8-digit code is typed, select that national line */
 function pickNational(q){
@@ -489,17 +523,26 @@ function pickNational(q){
 }
 /* nothing in the sample: say so, give the code's rule of origin (Annex 3B is held in full) and the nearest codes */
 function missHtml(q){
- const d=codeOf(q),all=`<a href="#products">See all ${ITEMS.length} products</a>`;
- const io=S.dir==="IO",om=omHits(q),sw=!io&&om.length?`<p><button type="button" class="lnk" id="mnsw">Switch direction to see the duty in Oman</button></p>`:"";
- if(!d&&io&&om.length)return `<div class="miss"><p>The tool does not have the full details of a product matching “${esc(q)}”, but <b>${om.length===1?"this line in Oman's schedule matches":"these lines in Oman's schedule match"}</b>.</p>${omTable(om)}<p class="meta">${all}</p></div>`;
- if(!d)return `<div class="miss"><p>The tool does not have a product matching “${esc(q)}”.</p>${sw}<p class="meta">Please try a simpler word or the first four digits of the HS code${aiReady?", or use Classify with AI":""}. You can also ${all.replace("See","see")}.</p></div>`;
+ const d=codeOf(q),all=`<a href="#products">See all ${ITEMS.length} products</a>`,docs=`<a href="#documents">See the documents and steps</a>`;
+ const io=S.dir==="IO",exp=party(S.dir).exp,om=omHits(q),wc=wordCodes(q),sw=!io&&om.length?`<p><button type="button" class="lnk" id="mnsw">Switch direction to see the duty in Oman</button></p>`:"";
+ const links=(L,t)=>L.length?`<p class="meta">${t}</p><p class="also">${L.slice(0,6).map(i=>`<a href="#hs-${i.h}"><span class="hs">${fhs(i.h)}</span>${esc(short(i.d))}</a>`).join("")}</p>`:"";
+ // one rule for every line found: say it once under the table. Otherwise the table has a column for it
+ const R=[...new Map(om.slice(0,25).map(x=>psrFor(x.c.slice(0,6))).filter(Boolean).map(r=>[r.key==="0306-0308"||PART[r.key]?r.key:psrCode(r),r])).values()],one=R.length===1?`<p>${ruleHtml(R[0],exp)}</p>`:"";
+ if(!d){
+  if(wc&&om.length){
+   const head=`<b>“${esc(q)}” is normally classified under HS ${hsList(wc)}</b>`;
+   return `<div class="miss"><p>${head}${io?`, and the duty in Oman is as below. Please confirm that the code matches your goods.`:`. It is not one of the ${ITEMS.length} products covered in detail, so the tool cannot show its duty in India. <span class="src">${srcl(["a2a"])}</span>`}</p>${io?omTable(om):""}${one}${sw}<p class="meta">${docs} or ${all.replace("See","see")}.</p></div>`;
+  }
+  if(io&&om.length)return `<div class="miss"><p>The tool does not have the full details of a product matching “${esc(q)}”, but <b>${om.length===1?"this line in Oman's schedule matches":"these lines in Oman's schedule match"}</b>.</p>${omTable(om)}${one}<p class="meta">${docs} or ${all.replace("See","see")}.</p></div>`;
+  return `<div class="miss"><p>The tool does not have a product matching “${esc(q)}”.</p>${sw}<p class="meta">Please try a simpler word or the first four digits of the HS code${aiReady?", or use Classify with AI":""}. You can also ${all.replace("See","see")}.</p>${links(rank(q),"These products match only a part of your search:")}</div>`;
+ }
  const f=d.length===7?"0"+d:d,h=f.slice(0,6),lab=h.length===6?"HS "+fhs(h):h.length===2?"Chapter "+h:"HS "+h,r=h.length===6?psrFor(h):null;
  const by=n=>ITEMS.filter(i=>i.h.startsWith(h.slice(0,n))),near=h.length>=4&&by(4).length?by(4):by(2),at=h.length>=4&&by(4).length?"heading "+h.slice(0,4):"chapter "+h.slice(0,2);
- return `<div class="miss">${io&&om.length?`<p><b>The duty in Oman for ${esc(lab)} is as below.</b> This is not one of the ${ITEMS.length} products covered in detail, so only the duty${r?" and the rule of origin are":" is"} shown.</p>${omTable(om)}`
+ return `<div class="miss">${io&&om.length?`<p><b>The duty in Oman for ${esc(lab)} is as below.</b> This is not one of the ${ITEMS.length} products covered in detail, so only the duty and the rule of origin are shown.</p>${omTable(om)}`
   :io?`<p><b>${esc(lab)} is not a code in Oman's schedule.</b> Please check the code in the official schedule. <span class="src">${srcl(["a2b"])}</span></p>`
   :`<p><b>${esc(lab)} is not one of the ${ITEMS.length} products covered</b>, so the tool cannot show its duty in India. Please check the code in India's official schedule. <span class="src">${srcl(["a2a"])}</span></p>${sw}`}
-  ${r?`<p>The rule of origin for this code is <b>${esc(psrCode(r)==="WO"?"Wholly obtained":psrCode(r))}</b>. ${esc(ruleShort(r,party(S.dir).exp))}. <span class="meta">Annex 3B, ${esc(r.ref)} ${badge("v")}</span></p>`:""}
-  ${near.length?`<p class="meta">Products covered under ${at}:</p><p class="also">${near.slice(0,6).map(i=>`<a href="#hs-${i.h}"><span class="hs">${fhs(i.h)}</span>${esc(short(i.d))}</a>`).join("")}</p>`:""}<p class="meta">${all}</p></div>`;
+  ${r?`<p>${ruleHtml(r,exp)}</p>`:one}
+  ${links(near,`Products covered under ${at}:`)}<p class="meta">${docs} or ${all.replace("See","see")}.</p></div>`;
 }
 /* the search landed on a product that may not be the one meant: say why */
 function matchNote(q){
@@ -511,6 +554,8 @@ function matchNote(q){
   if(p.t==="om"?!o:!i)return box(`${fh8(c)} is a line in ${i?"India's":"Oman's"} tariff. This page shows the import duty in ${p.imp}, which uses ${p.imp}'s own tariff lines. <button type="button" class="lnk" id="mnsw">Switch direction</button>`);
   return "";
  }
+ const wc=wordCodes(q);
+ if(wc)return fit(q,it)<1?box(`“${esc(q)}” is normally classified under HS ${hsList(wc)}. Please check that this product matches your goods before using the figures.`):"";
  return !d&&fit(q,it)<0.6?box(`The tool does not have a product named “${esc(q)}”. This is the closest match, so please check that it is the right product before using the figures${aiReady?", or use Classify with AI":""}.`):"";
 }
 
@@ -646,7 +691,7 @@ function renderDetail(){
  $("#detail").innerHTML=`<article class="prod">
   <div class="phead"><div>
   <p class="kick">${gTag(it.ch)}<span class="hs">HS ${fhs(it.h)}</span> · <span class="nw">${FLAG[p.exp]} ${p.exp} → ${FLAG[p.imp]} ${p.imp}</span>${ICAI_BY[it.h]?` · <span class="icai" title="Rank on the ICAI Muscat Chapter's list of India's top 100 exports to Oman, FY ${FY}">ICAI top 100: ${icaiRanks(it.h)}</span>`:""}</p>
-  <h2 class="title">${esc(it.d)}</h2>
+  <h2 class="title">${esc(it.d.replace(/([<>≤≥]) (?=\d)/g,"$1\u00a0"))}</h2>
   </div><div class="pact"><button class="btn" type="button" id="pdftop">Export to PDF</button><span class="meta" id="pdftopmsg"></span></div></div>
   ${mism?`<p class="hint">Most trade in this product is from ${FLAG[p.imp]} ${p.imp} to ${FLAG[p.exp]} ${p.exp}. <button type="button" class="lnk" id="swdir">Switch direction</button></p>`:""}
   <div class="answer${chart?"":" solo"}">
@@ -683,12 +728,12 @@ function renderDetail(){
      </div>
      <dl class="cond">${C.map(([a,d,x])=>`<div><dt>${a}</dt><dd>${esc(d)} <em>${x}</em></dd></div>`).join("")}</dl>
     </div>`)}
-   ${sec("line","Tariff line, rates and sources",`${fh8(l.h8)}, ${esc(shortMod(l))}`,`<dl class="figs figs2">${figs.map(([a,v,x])=>`<div${a==="National line"||a.startsWith("Notification")?' class="wide"':""}><dt>${a}</dt><dd>${v}${x?`<small>${x}</small>`:""}</dd></div>`).join("")}</dl>
+   ${sec("line","Tariff line, rates and sources",`${fh8(l.h8)}, ${esc(shortMod(l))}`,`<dl class="figs figs2">${figs.map(([a,v,x])=>`<div${a==="National line"||a.startsWith("Notification")?' class="wide"':""}><dt>${a}</dt><dd${a==="Official modality"&&v.length>24?' class="long"':""}>${v}${x?`<small>${x}</small>`:""}</dd></div>`).join("")}</dl>
     ${l.ns==="i"&&l.side==="om"?`<p class="meta" style="max-width:72ch">Oman has not published its year-by-year rates for this line. The agreement gives only the starting rate and the final year. The chart assumes equal reductions every year from 1 June 2026, so please confirm today's rate with Oman's customs or an Omani importer before relying on it.</p>`:l.ns==="i"?`<p class="meta" style="max-width:72ch">The year-by-year rates are set by India's notifications. The chart assumes ${l.mor?`no reduction in the first ${l.mor} years and then `:""}equal reductions every year from 1 June 2026, so please confirm the current rate before relying on it.</p>`:""}
     <p class="src">If today's MFN rate is lower than the CEPA rate, the importer may claim the lower rate (Art. 2.4.3). Today's MFN rate may be different from the 2022 base rate. ${srcl(["ch2"])}</p>
     ${L.length>1?`<div class="chooser" id="chooser">${nlTable(it,p)}</div>`:""}`)}
    ${sec("trade","Trade in this product",esc(tsum),`<p style="margin:0">${esc(tradeTxt(it.h))}${it.tr?" "+esc(it.tr):""}</p><p class="src">${srcl(["ts"])}</p>
-    ${ICAI_BY[it.h]?`<p style="margin:16px 0 6px"><b>This product is on ICAI's list of India's top 100 exports to Oman</b></p><div class="scroll"><table><thead><tr><th>Rank</th><th>Eight-digit line</th><th>Commodity (as listed)</th><th>FY 2024-25, US$ m</th><th>FY ${FY}, US$ m</th></tr></thead><tbody>${ICAI_BY[it.h].map(r=>`<tr><td>#${r[0]}</td><td class="hs">${fh8(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].toFixed(2)}</td><td>${r[4].toFixed(2)}</td></tr>`).join("")}</tbody></table></div><p class="src">${srcl(["icai"])}</p>`:""}`)}
+    ${ICAI_BY[it.h]?`<p style="margin:16px 0 6px"><b>This product is on ICAI's list of India's top 100 exports to Oman</b></p><div class="scroll"><table class="icl"><thead><tr><th>Rank</th><th>Eight-digit line</th><th>Commodity (as listed)</th><th>FY 2024-25, US$ m</th><th>FY ${FY}, US$ m</th></tr></thead><tbody>${ICAI_BY[it.h].map(r=>`<tr><td>#${r[0]}</td><td class="hs">${fh8(r[1])}</td><td>${esc(r[2])}</td><td>${r[3].toFixed(2)}</td><td>${r[4].toFixed(2)}</td></tr>`).join("")}</tbody></table></div><p class="src">${srcl(["icai"])}</p>`:""}`)}
    ${sec("brief","Download or copy the details",aiReady?"PDF, text or client note":"PDF or text",`<p class="meta" style="max-width:68ch">The PDF report has the duty for each year, the rule of origin, your origin check answers and result, and the documents to prepare. You can also copy a short version as text${aiReady?", or ask Claude to draft a client note using only the data for this line":""}.</p>
     <div class="row" style="margin-top:12px"><button class="btn pri" type="button" id="pdfbtn">Export to PDF</button><button class="btn" type="button" id="copybrief">Copy as text</button>${aiReady?`<button class="btn" type="button" id="ainote">Draft client note with AI</button>`:""}<span class="meta" id="briefmsg"></span></div>
     <div id="noteout"></div>`)}
@@ -808,7 +853,7 @@ async function initAI(){
 }
 // what Claude reads instead of calling back into the page: every product in the sample, and the national lines of the likeliest ones
 const aiCatalogue=()=>ITEMS.map(i=>`${i.h} ${i.d}`).join("\n");
-const aiLines=q=>search(q).slice(0,12).map(i=>`${i.h}\n${i.in.map(l=>` India ${l.h8} ${l.d}`).join("\n")}\n${i.om.map(l=>` Oman ${l.h8} ${l.d}`).join("\n")}`).join("\n");
+const aiLines=q=>(codeOf(q)?search(q):[...new Set([...search(q),...rank(q)])]).slice(0,12).map(i=>`${i.h}\n${i.in.map(l=>` India ${l.h8} ${l.d}`).join("\n")}\n${i.om.map(l=>` Oman ${l.h8} ${l.d}`).join("\n")}`).join("\n");
 // every way a call can fail, in words the user can act on; the code is shown so a report can be traced
 const aiFail=e=>{const c=String(e&&e.code||"error");
  const t=e&&e.own?e.own:c==="not_granted"?"Claude was not allowed to run on this page. Please reload the page, try again and choose Allow."
@@ -851,10 +896,10 @@ ${aiLines(q)||"none listed"}`;
   const dot=t=>{t=String(t||"").trim();return t&&!/[.?!]$/.test(t)?t+".":t};
   const pr=!inS&&/^\d{6}$/.test(hs)?psrFor(hs):null;
   box.innerHTML=`<div class="ai"><div class="row" style="justify-content:space-between"><b>AI suggestion</b>${conf?`<span class="badge b-i">${conf} confidence</span>`:""}</div>
-   <p><span class="hs" style="font-size:22px">${hs?esc(fhs(hs)):"-"}</span> ${inS?esc(byH[hs].d):"<span class='meta'>not one of the products covered</span>"}</p>
+   <p><span class="hs" style="font-size:22px">${hs?esc(fhs(hs)):"-"}</span> ${inS?esc(byH[hs].d):S.dir==="IO"&&omHits(hs).length===1?esc(omHits(hs)[0].d):""}</p>
    ${ln.length?`<p class="meta">National lines selected: ${esc(ln.join(" and "))}</p>`:""}
    <p class="meta">${esc(j.reasoning||"")}</p>
-   ${pr?`<p class="meta">This is not one of the ${ITEMS.length} products covered in detail. Its product-specific rule in Annex 3B is <b>${esc(psrCode(pr))}</b> (${esc(pr.ref)}).</p>`:""}
+   ${pr?`<p class="meta">This is not one of the ${ITEMS.length} products covered in detail. ${ruleHtml(pr,party(S.dir).exp)}</p>`:""}
    ${alts.length?`<p class="meta">Also considered: ${alts.map(a=>{const h=String(a.hs6).replace(/\D/g,"").slice(0,6);return byH[h]?`<button class="btn" data-h="${h}" style="min-height:36px;padding:2px 10px">${esc(fhs(h))}</button> ${esc(dot(a.why))}`:`${esc(fhs(h.padEnd(6,"0")))}. ${esc(dot(a.why))}`}).join(" ")}</p>`:""}
    ${asks.length?`<p class="meta">To confirm the code, please check: ${esc(asks.join(" "))}</p>`:""}
    ${pick?`<p class="meta">${pick}</p>`:""}
@@ -1147,14 +1192,14 @@ const DOCS={
   ["Importer","Answer verification promptly","If customs has a doubt about the claim, it writes to the importer first. Reply within 10 working days. Customs may release the goods against a guarantee in the meantime. Any excess duty paid is refunded if the goods are found to qualify (Art. 3.22, 3.23, 3.26 and Rules 23, 24, 27).","v",["ch3","n48"]],
   ["Importer","Pay the other levies","The CEPA rate covers customs duty only. Internal taxes such as IGST, and anti-dumping, countervailing or safeguard duties, are outside the agreement's definition of customs duty and are still payable (Art. 2.2).","v",["ch2"]]]}
 };
-let checks=store.get("docs2",{});
+let checks=store.get("docs3",{});
 function docProg(k){const n=DOCS[k].s.length,d=DOCS[k].s.filter((s,i)=>checks[k+i]).length;return d===n?`All ${n} steps done`:`${d} of ${n} steps done`}
 function renderDocs(){
  const order=S.dir==="OI"?["OI","IO"]:["IO","OI"];
  $("#docs").innerHTML=order.map(k=>`<div><h3>${esc(DOCS[k].t).replace(/^(India|Oman) → (India|Oman)/,(m,x,y)=>`${FLAG[x]} ${x} → ${FLAG[y]} ${y}`)}</h3><p class="dprog" id="dp-${k}">${docProg(k)}</p><ol class="steps">${DOCS[k].s.map((s,i)=>{const id=k+i;return `<li><input type="checkbox" id="c-${id}" data-c="${id}" ${checks[id]?"checked":""} aria-label="${esc(s[1])} done"><div><span class="who">${esc(s[0])}</span><b>${esc(s[1])}</b><span>${esc(s[2])}</span> ${badge(s[3])}${s[4].length?`<div class="src">${srcl(s[4])}</div>`:""}</div></li>`}).join("")}</ol></div>`).join("");
 }
-$("#docs").addEventListener("change",ev=>{const c=ev.target.dataset.c;if(c){checks[c]=ev.target.checked;store.set("docs2",checks);for(const k of ["IO","OI"])$("#dp-"+k).textContent=docProg(k)}});
-$("#cleardocs").onclick=()=>{checks={};store.set("docs2",checks);renderDocs()};
+$("#docs").addEventListener("change",ev=>{const c=ev.target.dataset.c;if(c){checks[c]=ev.target.checked;store.set("docs3",checks);for(const k of ["IO","OI"])$("#dp-"+k).textContent=docProg(k)}});
+$("#cleardocs").onclick=()=>{checks={};store.set("docs3",checks);renderDocs()};
 $("#copydocs").onclick=()=>copy(["IO","OI"].map(k=>DOCS[k].t+"\n"+DOCS[k].s.map((s,i)=>`${checks[k+i]?"[x]":"[ ]"} ${s[1]} (${s[0]}): ${s[2]}`).join("\n")).join("\n\n"),"#copydocsmsg");
 
 /* ---------- data & sources ---------- */
@@ -1171,7 +1216,7 @@ function renderData(){
  const mix=t=>{const g={};for(const it of ITEMS)for(const l of it[t]){const k=l.q||/quota/i.test(l.cond)?"Quota or import limit":{TEI:"0% from 1 June 2026",TEP:"Reduces to 0% over several years",TR:"Reduces over several years, but not to 0%",TRC:"Reduces with conditions",TRI:"Reduced from 1 June 2026, but not to 0%",EXC:"Excluded, normal duty applies",NC:"No concession, normal duty applies",PRO:"Import prohibited"}[l.k]||"Other";g[k]=(g[k]||0)+1}return Object.entries(g).sort((a,b)=>b[1]-a[1])};
  const mixHtml=(t,n)=>mix(t).map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${v/n*100}%"></i><span>${v}</span></div>`).join("");
  const phased=ITEMS.reduce((n,it)=>n+[...it.in,...it.om].filter(l=>l.ns==="i").length,0);
- $("#data").innerHTML=`
+ $("#datain").innerHTML=`
  <h2>Data and sources</h2>
  <p class="meta" style="max-width:74ch">The tool covers ${ITEMS.length} products in detail, with ${(NL_IN+NL_OM).toLocaleString("en-GB")} national tariff lines. For all other HS codes it shows the duty in Oman, from the ${OMALL.n.toLocaleString("en-GB")} lines of Oman's schedule, and the rule of origin. The base rates, modalities and product-specific rules are taken from the CEPA annexes published by India's Department of Commerce, which are Annex 2A (India), Annex 2B (Oman) and Annex 3B. India's rates for CEPA year 1 are checked against Notification 20/2026-Customs. Oman has not published its year-by-year rates yet, and India's rates from 1 June 2027 will be set by later notifications.</p>
  <p class="meta" style="max-width:74ch">${n20Summary()}</p>
@@ -1197,7 +1242,7 @@ function renderData(){
  <div class="cov">
   ${[["Oman, tariff lines at zero duty",98.08],["Oman, share of India's exports covered",99.38],["India, tariff lines liberalised",77.79],["India, share of imports from Oman covered",94.81]].map(([l,v])=>`<div class="bar"><span>${l}</span><i style="width:${v}%"></i><span>${v}%</span></div>`).join("")}
  </div>
- <p class="src">Source: ${srcl(["knn"])}</p>
+ <p class="src">Source: ${srcl(["pib"])}</p>
 
  <h3 style="margin-top:28px">How the tool works</h3>
  <div class="pipe">
@@ -1210,7 +1255,7 @@ function renderData(){
 
  <h3 style="margin-top:28px">Key dates</h3>
  <div class="timeline">
-  ${[["18 Dec 2025","The CEPA was signed in Muscat. Most sources give this date, and one report gives 24 July 2025."],["15 Feb 2026","Oman ratified the CEPA by Royal Decree No. 30/2026."],["29 May 2026","India notified the rules of origin in Notification 48/2026-Customs (N.T.)."],["31 May 2026","India notified the first set of tariff concessions in Notification 20/2026-Customs (G.S.R. 423(E))."],["1 Jun 2026","The CEPA came into force. The concessions and rules of origin apply from this date."],["Jul 2026","DGFT notified the procedure for TRQ allocation."],["By 1 Jun 2028","The product-specific rules are to be reviewed within 2 years of the CEPA coming into force (Annex 3B, Rule 2)."]].map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join("")}
+  ${[["18 Dec 2025","The CEPA was signed in Muscat."],["15 Feb 2026","Oman ratified the CEPA by Royal Decree No. 30/2026."],["29 May 2026","India notified the rules of origin in Notification 48/2026-Customs (N.T.)."],["31 May 2026","India notified the first set of tariff concessions in Notification 20/2026-Customs (G.S.R. 423(E))."],["1 Jun 2026","The CEPA came into force. The concessions and rules of origin apply from this date."],["Jul 2026","DGFT notified the procedure for TRQ allocation."],["By 1 Jun 2028","The product-specific rules are to be reviewed within 2 years of the CEPA coming into force (Annex 3B, Rule 2)."]].map(([d,t])=>`<div><b>${d}</b><span>${esc(t)}</span></div>`).join("")}
  </div>
 
  <h3 style="margin-top:28px">Sources</h3>
@@ -1254,8 +1299,8 @@ function renderProducts(){
   <span class="meta" style="align-self:center">${L.length} shown</span>
  </div>
  <div class="scroll"><table class="stack"><thead><tr><th>HS</th><th>Product</th><th>ICAI top 100</th><th>India → Oman, FY ${FY}, US$ m</th><th>Oman → India, FY ${FY}, US$ m</th><th>${FLAG.Oman} Oman: base → CEPA</th><th>${FLAG.India} India: base → CEPA</th><th>Rule of origin</th></tr></thead><tbody>
- ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td><span class="pnm"><span title="${grpOf(i.ch)[3]}">${gIcon(i.ch,16)}</span>${esc(i.d)}</span></td><td>${icaiRanks(i.h)}</td><td>${num(t[0])}</td><td>${num(t[2])}</td><td>${esc(brief(i.om))}</td><td>${esc(brief(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
- </tbody></table></div>
+ ${L.map(i=>{const t=TRADE.rows[i.h]||[];return `<tr><td><a href="#hs-${i.h}" class="hs">${fhs(i.h)}</a></td><td><span class="pnm"><span title="${grpOf(i.ch)[3]}">${gIcon(i.ch,16)}</span>${esc(i.d)}</span></td><td>${icaiRanks(i.h)}</td>${[["To Oman",t[0]],["To India",t[2]]].map(([a,v])=>`<td data-l="${a}" ${v?"":`class="nil"`}>${v?`<span class="pho">US$</span>${num(v)}<span class="pho"> m</span>`:"-"}</td>`).join("")}<td data-l="Duty, Oman">${esc(brief(i.om))}</td><td data-l="Duty, India">${esc(brief(i.in))}</td><td>${esc(psrCode(i.psr))}</td></tr>`}).join("")}
+ </tbody></table></div>${L.length?"":`<p>No product in this list matches “${esc(fs)}”. Please use the search box at the top, which also covers Oman's full tariff schedule.</p>`}
  <p class="src">Sources: ${srcl(["ts","icai","a2a","a2b","a3b"])}</p>`;
  $("#pflow").onchange=renderProducts;
  $("#pfind").oninput=()=>{const pos=$("#pfind").selectionStart;renderProducts();const f=$("#pfind");f.focus();try{f.setSelectionRange(pos,pos)}catch(e){}};
@@ -1315,7 +1360,7 @@ const GL=[
 const GLK={};for(const [,g] of GL)for(const [t,f,d] of g)GLK[t]={f,d};
 const GLRE=/\b(CTSH|CTH|CC|VA|WO|MFN|FOB|CIF|TRQ|TEI|TEP|TRI|TR|EXC|MIP|PSR|CVD|IGST|eCoO|DGFT|CAROTAR)\b/g;
 const glTitle=k=>{const g=GLK[k];return `${k}: ${g.f?g.f.toLowerCase().replace(/^./,c=>c.toUpperCase())+". ":""}${g.d}`};
-const GLSKIP="a,button,input,textarea,select,option,summary,script,style,abbr,svg,.hero,header,nav,.fl,#sugg,#gltip,.dir,.chips,#glossary";
+const GLSKIP="a,button,input,textarea,select,option,summary,script,style,abbr,svg,.hero,header,nav,.fl,#sugg,#gltip,.dir,.chips,#glossin";
 function glossify(root){
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{GLRE.lastIndex=0;return !n.parentElement||n.parentElement.closest(GLSKIP)||!GLRE.test(n.nodeValue)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
  const ns=[];while(w.nextNode())ns.push(w.currentNode);
@@ -1338,7 +1383,7 @@ document.addEventListener("click",ev=>{const a=ev.target.closest&&ev.target.clos
 document.addEventListener("keydown",ev=>{if(ev.key==="Escape")GT.hidden=true});
 addEventListener("scroll",()=>{GT.hidden=true},{passive:true});
 function renderGlossary(){
- $("#glossary").innerHTML=`<h2>Glossary</h2><p class="meta" style="max-width:62ch;font-size:16px;margin-top:10px">This page explains the terms and codes used in the tool. Codes with a dotted underline also show their meaning when you hover over them or tap them.</p>
+ $("#glossin").innerHTML=`<h2>Glossary</h2><p class="meta" style="max-width:62ch;font-size:16px;margin-top:10px">This page explains the terms and codes used in the tool. Codes with a dotted underline also show their meaning when you hover over them or tap them.</p>
  ${GL.map(([h,g])=>`<h3>${esc(h)}</h3><dl class="gloss">${g.map(([t,f,d])=>`<div id="g-${esc(t.replace(/\W+/g,"-"))}"><dt>${esc(t)}${f?`<span>${esc(f)}</span>`:""}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>`).join("")}`;
 }
 const VIEWS=["products","origin","documents","data","glossary"];
@@ -1377,22 +1422,31 @@ for(const b of document.querySelectorAll(".dir button"))b.onclick=()=>setDir(b.d
 const SG=$("#sugg");
 function openH(h){S.sel=h;store.set("sel",h);S.miss="";SG.hidden=true;if(S.view==="origin"){route(true);return}if(location.hash==="#hs-"+h)route(true);else location.hash="hs-"+h}
 const runQ=v=>{S.q=v;pickNational(v);const r=search(v);if(codeOf(v).length>=7&&r[0]){S.sel=r[0].h;store.set("sel",S.sel)}};
+// the answer comes below the search box on the home page: on a phone, close the keyboard and bring it into view
+function showMiss(){
+ if(matchMedia("(pointer:coarse)").matches)$("#q").blur();
+ if($("#res").getBoundingClientRect().top>innerHeight*.5)window.scrollTo({top:$(".ask").getBoundingClientRect().top+scrollY-16,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
 function doSearch(v){
  v=v.trim();SG.hidden=true;clearAI();
  if(!v){$("#q").focus();return}
  runQ(v);
  const r=search(v);
- // a weak match opens another product: when the words do name lines of Oman's schedule, show those lines instead
- if(!r.length||(S.dir==="IO"&&!codeOf(v)&&fit(v,r[0])<0.6&&omHits(v).length)){S.miss=v;S.q="";if(location.hash&&location.hash!=="#")location.hash="";else route();return}
+ // only part of the words match: when all of them name lines of Oman's schedule, show those lines instead
+ if(!r.length||(S.dir==="IO"&&!codeOf(v)&&!wordCodes(v)&&fit(v,r[0])<0.6&&omHits(v).length)){S.miss=v;S.q="";if(location.hash&&location.hash!=="#")location.hash="";else route();setTimeout(showMiss,30);return}
  openH(r[0].h);
 }
 function suggest(){
  const q=$("#q").value.trim();
  if(q.length<2){SG.hidden=true;return}
  const r=search(q).slice(0,7),p=party(S.dir);
+ const acts=`<div class="sgf"><button type="button" data-act="search">Search for “${esc(q.length>40?q.slice(0,40)+"…":q)}”</button>${aiReady?`<button type="button" data-act="ai">Classify with AI</button>`:""}</div>`;
+ const row=i=>`<button type="button" data-h="${i.h}"><span class="gic" title="${grpOf(i.ch)[3]}">${gIcon(i.ch,18)}</span><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumShort(i,p))}</span></span></button>`;
+ const part=!r.length&&!codeOf(q)&&!omHits(q).length?rank(q).slice(0,3):[];
+ if(part.length){SG.innerHTML=`<p class="sgm">These products match only a part of your search.</p>`+part.map(row).join("")+acts;SG.hidden=false;return}
+ if(!r.length&&!codeOf(q)&&aiReady){const n=S.dir==="IO"?omHits(q).length:0;SG.innerHTML=(n?`<p class="sgm">${n===1?"One line":n+" lines"} in Oman's schedule match${n===1?"es":""} “${esc(q)}”.</p>`:"")+acts;SG.hidden=false;return}
  if(!r.length){const d=codeOf(q),n=S.dir==="IO"?omHits(q).length:0;SG.hidden=!n&&d.length<4;if(!SG.hidden)SG.innerHTML=n?`<p class="sgm">${n===1?"One line":n+" lines"} in Oman's schedule match${n===1?"es":""} “${esc(q)}”. Press Search to see the duty.</p>`:`<p class="sgm">The tool does not cover a product under ${esc(q)}.${d.length>=6?" Press Search to see its rule of origin.":""}</p>`;return}
- SG.innerHTML=r.map(i=>`<button type="button" data-h="${i.h}"><span class="gic" title="${grpOf(i.ch)[3]}">${gIcon(i.ch,18)}</span><span class="hs">${fhs(i.h)}</span><span><span class="d">${esc(i.d)}</span><span class="fl">${esc(p.imp)}: ${esc(sumShort(i,p))}</span></span></button>`).join("")
-  +`<div class="sgf"><button type="button" data-act="search">Search for “${esc(q.length>40?q.slice(0,40)+"…":q)}”</button>${aiReady?`<button type="button" data-act="ai">Classify with AI</button>`:""}</div>`;
+ SG.innerHTML=r.map(row).join("")+acts;
  SG.hidden=false;
 }
 $("#sform").onsubmit=ev=>{ev.preventDefault();doSearch($("#q").value)};

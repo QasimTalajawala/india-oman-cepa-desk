@@ -12,7 +12,7 @@ Enter a product or an HS code. The tool shows the import duty with and without t
 
 ## What it does
 
-- **Search**: You can search by product description, six-digit HS code or eight-digit national line, and suggestions appear as you type. If a code is not one of the 157 products covered in detail, the tool shows the duty in Oman from Oman's full schedule, the rule of origin from Annex 3B and the nearest products it covers. For imports into India it says that the code is not covered and links to India's official schedule. It does not open a different product. If a description matches only the wording of a tariff line, the tool opens the closest product with a caution. It also recognises codes that have lost a leading zero in a spreadsheet, and codes that India has since renumbered.
+- **Search**: You can search by product description, six-digit HS code or eight-digit national line, and suggestions appear as you type. If a code is not one of the 157 products covered in detail, the tool shows the duty in Oman from Oman's full schedule, the rule of origin from Annex 3B and the nearest products it covers. For imports into India it says that the code is not covered and links to India's official schedule. It does not open a different product. About 700 everyday words, such as mobile phone, TMT bars or turmeric, are linked to their HS heading in `data/words.txt`, because the official descriptions often use other terms. If only a part of the search matches, the tool lists the possible products and does not open one. It also recognises codes that have lost a leading zero in a spreadsheet, and codes that India has since renumbered.
 - **Product page**: This shows the base rate and this year's CEPA rate. If the duty is still reducing, it also shows the final rate and the year, with a chart of the rate for each year. "This year" follows today's date. Below this are the rule of origin, the proof of origin and the tariff line. Further sections have the duty saving calculator, the rule of origin in detail, all national lines with their official modality and source, and trade data.
 - **Origin check**: This asks simple questions about the product you searched, such as whether it is made in the exporting country and which imported materials it has. The result updates as you type and gives the reasons. If a cost or HS code is missing, the tool asks for it and does not assume one. It applies the 10% allowance by value, or by weight for textiles of chapters 50 to 63. The build-up method and the legal tests with article references are in separate sections. The exporting country follows the direction switch, and the answers are saved separately for each product. If the importing country has not given a CEPA rate on the line, the result says so even if the origin rule is met. The worked example (aluminium profiles) is marked as made up figures on screen and in the PDF.
 - **Documents**: This is a checklist of steps for each direction, with the article or notification for each step. It shows how many steps are done, and the ticks can be cleared.
@@ -81,6 +81,7 @@ tools/parse_n48.py          reads the product rules of Notification 48/2026-Cust
 data/hs6.txt                the 157 HS codes covered
 data/sched.json             national lines for those codes, from the annexes
 data/oman_all.json          every line of Oman's schedule (Annex 2B)
+data/words.txt              everyday words and their HS headings, used by the search
 data/updates.json           the date the rates were last checked, and the list of updates
 data/trade.json             FY 2025-26 trade values and ranks
 data/icai_top100.json       ICAI's list of India's top 100 exports to Oman
@@ -117,9 +118,11 @@ node tests/see_why.test.js             # phone: "See why" reaches the result, al
 node tests/features.test.js            # this year's rate, labels, counters and resets, glossary, PDF report
 node tests/ai_mock.test.js             # AI classification and client note with a simulated model
 node tests/review.test.js              # codes not covered, excluded lines, stale or malformed AI, the worked example, later CEPA years, the origin notification
+node tests/words.test.js                # everyday words, weak matches and rules which cover only part of a heading
 node tests/oman_schedule.test.js       # Oman's duty for codes and words outside the 157 products
 python3 -I tests/check_against_annex.py sources   # 1,063 national lines against the annex text
 python3 -I tests/check_oman_all.py sources        # all 7,872 lines of Oman's schedule against the annex text
+python3 -I tests/check_words.py                   # every code in the word list is in Oman's schedule
 python3 -I tests/check_against_n48.py             # product rules against India's origin notification (needs Node.js)
 ```
 
