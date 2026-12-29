@@ -575,6 +575,8 @@ const SRC={
  adda:{t:"Adda247: India notifies TRQ allocation procedure under India-Oman CEPA (DGFT, July 2026)",u:"https://currentaffairs.adda247.com/india-notifies-trq-allocation-procedure-under-india-oman-cepa/"},
  pib:{t:"Press Information Bureau: note on the India-Oman CEPA, 10 January 2026 (share of tariff lines and trade covered, EIC certificates and approval of medicines)",u:"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jan/doc2026110754501.pdf"},
  ib:{t:"India Briefing: India-Oman CEPA goes live (certificates of origin through DGFT's eCoO platform, Trade Notice 06/2026-27)",u:"https://www.india-briefing.com/news/india-oman-cepa-2026-tariff-benefits-trade-opportunities-45308.html"},
+ pn:{t:"TaxGuru: DGFT Public Notice 15/2026-27, 2 June 2026 (agencies authorised to issue certificates of origin under the India-Oman CEPA)",u:"https://taxguru.in/dgft/dgft-notifies-authorised-agencies-issuance-preferential-coo-india-oman-cepa.html"},
+ adv:{t:"ICES Advisory No. 33/2026: India-Oman CEPA in the customs EDI system (Directorate General of Systems, CBIC, on the Chennai Customs website)",u:"https://chennaicustoms.gov.in/wp-content/uploads/2026/08/ICES-Advisory-33_2026-Implementation-of-India-Oman-CEPA-in-Customs-EDI-Systems-%E2%80%93-reg.pdf"},
  ts:{t:"DGCI&S export-import data bank (tradestat.commerce.gov.in): India's exports to and imports from Oman by HS six-digit line, FY 2025-26, US$ million",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
  icai:{t:"ICAI Muscat Chapter: India's Export of Top 100 items to Oman (eight-digit lines, FY 2025-26, from DGCI&S), shared with hackathon participants",u:"https://tradestat.commerce.gov.in/eidb/country_wise_all_commodities_export"},
  moc:{t:"Department of Commerce: India-Oman CEPA page (all chapters and annexes)",u:"https://www.commerce.gov.in/?p=21780"}
@@ -929,7 +931,7 @@ const OMALL={"n":7872,"r":[["0","A"],["Prohibited","Prohibited"],["5","A"],["100
  "log": [
   [
    "29 December 2026",
-   "Oman's full tariff schedule was added (7,872 lines), so the tool now shows Oman's duty for every HS code. Steps on EIC certificates and medicine approvals were added to the checklist. The search now recognises about 700 everyday words, and rules of origin with exceptions show the exception."
+   "Oman's full tariff schedule was added (7,872 lines), so the tool now shows Oman's duty for every HS code. Steps on EIC certificates and medicine approvals were added to the checklist. The search now recognises about 700 everyday words, and rules of origin with exceptions show the exception. The document code for the Bill of Entry was added from ICES Advisory No. 33/2026."
   ],
   [
    "27 December 2026",
@@ -1756,7 +1758,7 @@ const DOCS={
   ["Exporter","Confirm the Omani tariff line","Find the 8-digit line in Annex 2B and its staging category. There is no duty on A from 1 June 2026, B is phased out over 5 years and C over 10 years. A few lines have no concession and some goods are prohibited.","v",["a2b"]],
   ["Exporter","Check origin and prepare the cost sheet","Check the goods against the product-specific rule in Annex 3B. Prepare the minimum information required by Annex 3A. This includes the HS code, CIF value, supplier and origin of each input (India, Oman or non-originating), along with labour, overheads, profit and a description of the process.","v",["a3b","a3a"]],
   ["Exporter","Apply for the certificate of origin in time","Apply to India's issuing authority before shipment or within 5 working days after it. After that, and up to 12 months from shipment, the certificate can be issued only if it is marked 'Issued Retrospectively' in Box 4. It must have the export declaration or bill of lading number, and the reasons must be recorded (Art. 3.14.11, Annex 3C note 3).","v",["ch3"]],
-  ["Exporter","File through DGFT's eCoO platform","India issues CEPA certificates of origin electronically. This is based on published reports of DGFT Trade Notice 06/2026-27.","s",["ib"]],
+  ["Exporter","File through DGFT's eCoO platform","India issues CEPA certificates of origin electronically. The authorised agencies are listed in DGFT Public Notice 15/2026-27, and they include DGFT's regional offices. This is based on published reports of the Public Notice and of DGFT Trade Notice 06/2026-27.","s",["ib","pn"]],
   ["Exporter","Check the certificate against Annex 3C","The certificate must be in English. Box 5 is for cumulation (Yes or No), Box 7 is for the invoice number and date, Box 8 is for the six-digit HS code and Box 10 is for 'WO' or 'PSR'. If a third party issues the invoice, Box 7 must also have its name, address and country (Art. 3.15). All boxes except 2 and 4 are mandatory. There should be no erasures or overwriting. Small typing or formatting errors do not by themselves make the certificate invalid, if it matches the goods (Art. 3.14.13).","v",["a3c","ch3"]],
   ["Exporter","Ship directly to Oman","Ship the goods directly, or through a third country only under customs control, with no operations other than unloading, reloading or keeping the goods in good condition. Keep the bill of lading or air waybill. Customs may also ask for a certificate from the customs authority of the transit country (Art. 3.12).","v",["ch3"]],
   ["Exporter","Send the certificate to the buyer","The certificate is valid for 12 months from issue and for one import declaration, which may cover several products (Art. 3.13.2, 3.14.5). Customs may ask for the original if it was issued on paper.","v",["ch3"]],
@@ -1770,17 +1772,18 @@ const DOCS={
   ["Exporter","Obtain the certificate of origin in Oman","Apply to Oman's issuing authority before shipment or within 5 working days after it, with the Annex 3A information. The competent authority is the Ministry of Commerce, Industry and Investment Promotion (Art. 3.14.11, 3.17 and Rules 15(11), 18).","v",["ch3","a3a","n48"]],
   ["Exporter","Ship directly to India","Ship the goods directly, or through a third country only under customs control, with no operations other than unloading, reloading or keeping the goods in good condition (Art. 3.12 and Rule 13).","v",["ch3","n48"]],
   ["Importer","File the Bill of Entry claiming the CEPA rate","Quote Notification 20/2026-Customs and the serial number shown on the Lookup tab. The CEPA rate applies only if you prove Omani origin to the Deputy or Assistant Commissioner of Customs under CAROTAR 2020. Make the origin declaration and have the origin information with you before filing. Submit the certificate of origin with the Bill of Entry (Art. 3.20.1 and Rule 21(1) of Notification 48/2026-Customs (N.T.)). Small typing errors do not by themselves make the certificate invalid (Rule 15(13)). If the rate was not given at the time of import, a refund can be claimed within 1 year of importation or within the period set by Indian law (Rule 21(3)).","v",["n20","n48","car","ch3"]],
+  ["Importer","Enter the document code on the Bill of Entry","Use supporting document code 861020, which Indian Customs has created for claims under Notification 20/2026-Customs. In the single window table, enter type ORC, qualifier COO and code OM, with the certificate number and date as the text. In the statement table, enter type DEC and code CUF02, and leave the text blank (ICES Advisory No. 33/2026).","v",["adv"]],
   ["Importer","Answer verification promptly","If customs has a doubt about the claim, it writes to the importer first. Reply within 10 working days. Customs may release the goods against a guarantee in the meantime. Any excess duty paid is refunded if the goods are found to qualify (Art. 3.22, 3.23, 3.26 and Rules 23, 24, 27).","v",["ch3","n48"]],
   ["Importer","Pay the other levies","The CEPA rate covers customs duty only. Internal taxes such as IGST, and anti-dumping, countervailing or safeguard duties, are outside the agreement's definition of customs duty and are still payable (Art. 2.2).","v",["ch2"]]]}
 };
-let checks=store.get("docs3",{});
+let checks=store.get("docs4",{});
 function docProg(k){const n=DOCS[k].s.length,d=DOCS[k].s.filter((s,i)=>checks[k+i]).length;return d===n?`All ${n} steps done`:`${d} of ${n} steps done`}
 function renderDocs(){
  const order=S.dir==="OI"?["OI","IO"]:["IO","OI"];
  $("#docs").innerHTML=order.map(k=>`<div><h3>${esc(DOCS[k].t).replace(/^(India|Oman) → (India|Oman)/,(m,x,y)=>`${FLAG[x]} ${x} → ${FLAG[y]} ${y}`)}</h3><p class="dprog" id="dp-${k}">${docProg(k)}</p><ol class="steps">${DOCS[k].s.map((s,i)=>{const id=k+i;return `<li><input type="checkbox" id="c-${id}" data-c="${id}" ${checks[id]?"checked":""} aria-label="${esc(s[1])} done"><div><span class="who">${esc(s[0])}</span><b>${esc(s[1])}</b><span>${esc(s[2])}</span> ${badge(s[3])}${s[4].length?`<div class="src">${srcl(s[4])}</div>`:""}</div></li>`}).join("")}</ol></div>`).join("");
 }
-$("#docs").addEventListener("change",ev=>{const c=ev.target.dataset.c;if(c){checks[c]=ev.target.checked;store.set("docs3",checks);for(const k of ["IO","OI"])$("#dp-"+k).textContent=docProg(k)}});
-$("#cleardocs").onclick=()=>{checks={};store.set("docs3",checks);renderDocs()};
+$("#docs").addEventListener("change",ev=>{const c=ev.target.dataset.c;if(c){checks[c]=ev.target.checked;store.set("docs4",checks);for(const k of ["IO","OI"])$("#dp-"+k).textContent=docProg(k)}});
+$("#cleardocs").onclick=()=>{checks={};store.set("docs4",checks);renderDocs()};
 $("#copydocs").onclick=()=>copy(["IO","OI"].map(k=>DOCS[k].t+"\n"+DOCS[k].s.map((s,i)=>`${checks[k+i]?"[x]":"[ ]"} ${s[1]} (${s[0]}): ${s[2]}`).join("\n")).join("\n\n"),"#copydocsmsg");
 
 /* ---------- data & sources ---------- */
