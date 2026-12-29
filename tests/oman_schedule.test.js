@@ -1,13 +1,17 @@
-// Oman's full schedule: codes and words outside the detailed products show the duty in Oman, and only for India to Oman
+// Both full schedules: codes and words outside the detailed products show the duty in the importing country
 const {chromium}=require('playwright');const path=require('path');const URL='file://'+path.resolve(__dirname,'../index.html');
 (async()=>{const b=await chromium.launch();const bad=[],errs=[];const ok=(c,m)=>{if(!c)bad.push(m)};
 const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>errs.push(e.message));await p.goto(URL);await p.waitForTimeout(300);
 const go=async(d,q)=>{await p.click('#brand');await p.click('#d-'+d);await p.fill('#q',q);await p.press('#q','Enter');await p.waitForTimeout(120);return p.evaluate(()=>[location.hash,document.querySelector('#res').innerText.replace(/\s+/g,' '),document.documentElement.scrollWidth-innerWidth])};
 const T=[['IO','8471.30',/8471\.30\.00.*0%, as before.*rule of origin/],['IO','02021000',/0202\.10\.00.*5%.*0% Verified/],['IO','2021000',/0202\.10\.00/],['IO','69060000',/6906\.00\.00.*4%, reducing to 0% by CEPA year 5 Projected/],['IO','040510',/HS 0405\.10 is (as below|not a code)|0405\.10/],
 ['IO','02031100',/100%.*No CEPA rate, so the normal duty applies/],['IO','01031000',/Import prohibited/],['IO','24022000',/100% with a minimum charge.*No CEPA rate/],['IO','bicycles',/normally classified under HS 8712.*8712\.00\.10/],['IO','gaskets',/in Oman's schedule match.*gasket/i],['IO','999999',/not a code in Oman's schedule/],
-['OI','8471.30',/cannot show its duty in India.*Annex 2A.*Switch direction to see the duty in Oman/]];
+// India: excluded, phased with the serial number, under a new code, by the old code, quota not set, AIDC, a misprint in the notification, a wrong code, no cut in the first years
+['OI','8471.30',/The duty in India for HS 8471\.30 is as below.*8471\.30\.10.*Notification 20\/2026-Customs.*rule of origin/],['OI','frankincense',/normally classified under HS 1301\.90.*duty in India.*1301\.90\.32.*30%.*0% Verified Table I, S\.No \d+/],['OI','01012910',/30%.*27%, reducing to 15% by CEPA year 5 Verified Table I, S\.No 2\b/],['OI','1012910',/0101\.29\.10/],['OI','01064110',/No CEPA rate, so the normal duty applies/],
+['OI','72259110',/new code, was 7225\.91\.00.*7\.5% in 2022, and higher now.*12\.86%/],['OI','72259100',/7225\.91\.10/],['OI','39031100',/No quota has been set this year/],['OI','29053100',/4\.5%, reducing to 2\.5% by CEPA year 5, for a quota of 150,000 tonnes/],['OI','31042000',/5%, including 5% AIDC/],['OI','39044000',/prints the code of S\.No 22 as 3404\.40\.00, which appears to be a misprint for 3904\.40\.00/],
+['OI','30041020',/30041020|3004\.10/],['OI','29181610',/No reduction until CEPA year 6 \(2031-32\)/],['OI','19053211',/not in India's notification/],['OI','999999',/not a code in India's schedule/],['OI','bicycles',/HS 8712.*8712\.00\.10/]];
 for(const [d,q,w] of T){const [h,t,o]=await go(d,q);ok(w.test(t)&&h==='',d+' '+q+' -> '+h+' '+t.slice(0,260));ok(o<=0,q+' overflows')}
-await p.click('#mnsw');await p.waitForTimeout(100);ok(/8471\.30\.00/.test(await p.innerText('#res')),'switch direction did not show the duty');
+{const [,t]=await go('OI','turmeric');ok(/No CEPA rate/.test(t)&&!/quote its table/.test(t),'asks for a serial number on excluded lines')}
+await go('OI','8471.30');await p.click('#d-IO');await p.waitForTimeout(100);ok(/8471\.30\.00/.test(await p.innerText('#res')),'changing the direction did not show the duty in Oman');
 const [h]=await go('IO','ceramic tiles');ok(/^#hs-69/.test(h),'a covered product still opens: '+h);
-const n=await p.evaluate(()=>document.querySelector('.tagf').textContent);ok(/7,872 lines/.test(n)&&!/__/.test(n),n);
-console.log(bad.length||errs.length?'FAIL oman':'OK oman schedule',bad,errs);await b.close();process.exit(bad.length||errs.length?1:0)})();
+const n=await p.evaluate(()=>document.querySelector('.tagf').textContent);ok(/12,556 lines/.test(n)&&/7,872 lines/.test(n)&&!/__/.test(n),n);
+console.log(bad.length||errs.length?'FAIL oman':'OK both schedules',bad,errs);await b.close();process.exit(bad.length||errs.length?1:0)})();

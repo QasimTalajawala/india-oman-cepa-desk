@@ -41,7 +41,7 @@ semolina, suji, sooji, rava>1103.11
 soybeans, soyabeans, soya beans>1201
 groundnuts, groundnut, peanuts, peanut>1202
 sesame, sesame seeds, til>1207.40
-frankincense, luban, loban, olibanum>1301.90.70
+frankincense, luban, loban, olibanum>1301.90.60 1301.90.70 1301.90.32
 soyabean oil, soybean oil, soya oil>1507
 groundnut oil, peanut oil>1508
 olive oil>1509

@@ -12,7 +12,7 @@ Enter a product or an HS code. The tool shows the import duty with and without t
 
 ## What it does
 
-- **Search**: You can search by product description, six-digit HS code or eight-digit national line, and suggestions appear as you type. If a code is not one of the 157 products covered in detail, the tool shows the duty in Oman from Oman's full schedule, the rule of origin from Annex 3B and the nearest products it covers. For imports into India it says that the code is not covered and links to India's official schedule. It does not open a different product. About 700 everyday words, such as mobile phone, TMT bars or turmeric, are linked to their HS heading in `data/words.txt`, because the official descriptions often use other terms. If only a part of the search matches, the tool lists the possible products and does not open one. It also recognises codes that have lost a leading zero in a spreadsheet, and codes that India has since renumbered.
+- **Search**: You can search by product description, six-digit HS code or eight-digit national line, and suggestions appear as you type. If a code is not one of the 157 products covered in detail, the tool shows the duty from the full schedule of the importing country, the rule of origin from Annex 3B and the nearest products it covers. It does not open a different product. About 700 everyday words, such as mobile phone, TMT bars or turmeric, are linked to their HS heading in `data/words.txt`, because the official descriptions often use other terms. If only a part of the search matches, the tool lists the possible products and does not open one. It also recognises codes that have lost a leading zero in a spreadsheet, and codes that India has since renumbered.
 - **Product page**: This shows the base rate and this year's CEPA rate. If the duty is still reducing, it also shows the final rate and the year, with a chart of the rate for each year. "This year" follows today's date. Below this are the rule of origin, the proof of origin and the tariff line. Further sections have the duty saving calculator, the rule of origin in detail, all national lines with their official modality and source, and trade data.
 - **Origin check**: This asks simple questions about the product you searched, such as whether it is made in the exporting country and which imported materials it has. The result updates as you type and gives the reasons. If a cost or HS code is missing, the tool asks for it and does not assume one. It applies the 10% allowance by value, or by weight for textiles of chapters 50 to 63. The build-up method and the legal tests with article references are in separate sections. The exporting country follows the direction switch, and the answers are saved separately for each product. If the importing country has not given a CEPA rate on the line, the result says so even if the origin rule is met. The worked example (aluminium profiles) is marked as made up figures on screen and in the PDF.
 - **Documents**: This is a checklist of steps for each direction, with the article or notification for each step. It shows how many steps are done, and the ticks can be cleared.
@@ -28,7 +28,8 @@ Enter a product or an HS code. The tool shows the import duty with and without t
 
 - **ICAI's top 100**: The tool covers all 100 lines on the ICAI Muscat Chapter's list of India's top 100 exports to Oman (eight-digit, FY 2025-26, US$3.24 bn). These lines fall under 90 six-digit products. Each of these products shows its rank on ICAI's list, and you can search using ICAI's wording and eight-digit codes. The build stops if any line on the list is missing.
 - **157 products in all**: There are 700 national lines in India's schedule and 363 in Oman's, which is 1,063 in total. The products beyond ICAI's list were selected mainly by the value of two-way trade in the DGCI&S data, so that imports from Oman are also covered.
-- **Oman's full schedule**: For India to Oman, the tool has all 7,872 lines of Annex 2B, so the duty in Oman can be seen for any HS code or by a word in the official description. Of these, 7,721 lines (98.08%) go to 0%, which is the same as the official figure.
+- **Both full schedules**: The tool has all 7,872 lines of Oman's schedule (Annex 2B) and all 12,556 lines of India's schedule (Annex 2A), so the duty can be seen for any HS code or by a word in the official description. In Oman's schedule 7,721 lines (98.08%) go to 0%, and in India's schedule 9,767 lines (77.79%) have a concession. Both are the same as the official figures.
+- **India's current codes**: India's rates for this year are from Notification 20/2026-Customs, and the tool shows the table and serial number to quote on the Bill of Entry. Where India has renumbered a code since 2022, the tool shows the current code and the earlier one.
 - **Share of trade in FY 2025-26 (DGCI&S)**: Together the products cover 91.3% of trade between India and Oman (US$11.19 bn). This is 83.0% of India's exports to Oman and 96.0% of its imports from Oman. 90 of the products are among the 100 largest six-digit lines by two-way value.
 
 ## Data and accuracy
@@ -46,10 +47,10 @@ Enter a product or an HS code. The tool shows the import duty with and without t
 
 **How the schedules were checked**
 
-- **Two separate readings**: Each national line was read from the annex PDFs as a table, using pdfplumber. It was then compared with a second reading of the same pages as plain text, using `tests/check_against_annex.py`. All 1,063 lines agree. The same was done for all 7,872 lines of Oman's schedule, using `tests/check_oman_all.py`, and they agree as well.
+- **Two separate readings**: Each national line was read from the annex PDFs as a table, using pdfplumber. It was then compared with a second reading of the same pages as plain text, using `tests/check_against_annex.py`. All 1,063 lines agree. The same was done for all 7,872 lines of Oman's schedule (`tests/check_oman_all.py`) and all 12,556 lines of India's schedule (`tests/check_india_all.py`), and they agree as well.
 - **Rules of origin**: The product-specific rules were read from Annex 3B in full, so codes which are not covered also show their rule. Every row was checked against the annex. The origin check was compared with Chapter 3 (Art. 3.3 value addition, 3.5 de minimis, 3.6 minimal operations, 3.7 cumulation, 3.10 indirect materials).
 - **India's origin notification**: Notification No. 48/2026-Customs (N.T.) dated 29 May 2026 gives the origin rules legal effect in India. Its product table (170 codes) was read separately using `tools/parse_n48.py` and matches the tool's rules with no differences (`tests/check_against_n48.py`). Its 35 rules and the certificate form were compared with Chapter 3 and Annex 3C, and the conditions, percentages and time limits are the same. Each rule number is one higher than the article, so Art. 3.5 is Rule 6.
-- **India's tariff notification**: Every Indian line covered was matched to Notification No. 20/2026-Customs using `tools/n20.py` and the build. There are 464 lines with a CEPA rate. Of these, 449 are listed under the same code and 10 under codes which India has since renumbered. 458 of these 459 lines match the year 1 rate calculated from the agreement exactly. One line (2309.90.31, prawn and shrimp feed) is notified at a lower rate, so the tool shows the notified rate. The 5 lines which have no reduction in the first years and the 236 excluded lines are not listed, as expected. If the notification splits a rate into basic customs duty and AIDC, or sets a tariff-rate quota, the tool says so.
+- **India's tariff notification**: Every Indian line of the 157 products was matched to Notification No. 20/2026-Customs using `tools/n20.py` and the build. There are 464 lines with a CEPA rate. Of these, 449 are listed under the same code and 10 under codes which India has since renumbered. 458 of these 459 lines match the year 1 rate calculated from the agreement exactly. One line (2309.90.31, prawn and shrimp feed) is notified at a lower rate, so the tool shows the notified rate. The 5 lines which have no reduction in the first years and the 236 excluded lines are not listed, as expected. If the notification splits a rate into basic customs duty and AIDC, or sets a tariff-rate quota, the tool says so. The rest of India's schedule was matched in the same way. In the whole schedule, 9,533 lines are listed in the notification under the same code, and 9,498 of them match the rate calculated from the agreement. The others mostly have a normal duty which India has changed since 2022, and the tool shows the notified rate. 6 lines are not in the notification, and the tool asks the user to check the current code. The notification prints the code at S.No 22 of Table III as 3404.40.00. There is no such code, so the tool shows it as 3904.40.00 and says that it appears to be a misprint.
 - **Status labels**: Every rate in the tool has a label, which is Verified, Projected (calculated from the official schedule), Reported (from a published report) or Set by notification.
 
 **Limitations**
@@ -73,6 +74,7 @@ tools/build.py              assembles index.html from the shell, the script and 
 tools/fetch_sources.sh      downloads the official CEPA texts
 tools/extract.py            extracts national lines from Annex 2A and 2B (pdfplumber tables)
 tools/oman_all.py           reads every line of Oman's schedule (Annex 2B) into data/oman_all.json
+tools/india_all.py          reads every line of India's schedule (Annex 2A) into data/india_all.json
 tools/tradestat.py          fetches India-Oman trade by HS six-digit line from DGCI&S
 tools/trade.py              turns that into data/trade.json for the products covered
 tools/icai.py               converts ICAI's top-100 list (.xls) into data/icai_top100.json
@@ -81,6 +83,7 @@ tools/parse_n48.py          reads the product rules of Notification 48/2026-Cust
 data/hs6.txt                the 157 HS codes covered
 data/sched.json             national lines for those codes, from the annexes
 data/oman_all.json          every line of Oman's schedule (Annex 2B)
+data/india_all.json         every line of India's schedule (Annex 2A)
 data/words.txt              everyday words and their HS headings, used by the search
 data/updates.json           the date the rates were last checked, and the list of updates
 data/trade.json             FY 2025-26 trade values and ranks
@@ -100,6 +103,7 @@ python3 -I tools/trade.py sources 2025 data/hs6.txt data/trade.json
 python3 -I tools/icai.py <ICAI list.xls> data/icai_top100.json  # needs xlrd
 pdftotext -layout <Notification 20/2026.pdf> n20.txt && python3 -I tools/n20.py n20.txt data/n20.json
 python3 -I tools/oman_all.py sources/annex2B_oman.pdf data/oman_all.json
+python3 -I tools/india_all.py sources/annex2A_india.pdf data/india_all.json
 python3 -I tools/build.py rows.json data/hs6.txt data/sched.json # writes index.html
 ```
 
@@ -119,10 +123,11 @@ node tests/features.test.js            # this year's rate, labels, counters and 
 node tests/ai_mock.test.js             # AI classification and client note with a simulated model
 node tests/review.test.js              # codes not covered, excluded lines, stale or malformed AI, the worked example, later CEPA years, the origin notification
 node tests/words.test.js                # everyday words, weak matches and rules which cover only part of a heading
-node tests/oman_schedule.test.js       # Oman's duty for codes and words outside the 157 products
+node tests/oman_schedule.test.js       # the duty in both countries for codes and words outside the 157 products
 python3 -I tests/check_against_annex.py sources   # 1,063 national lines against the annex text
 python3 -I tests/check_oman_all.py sources        # all 7,872 lines of Oman's schedule against the annex text
-python3 -I tests/check_words.py                   # every code in the word list is in Oman's schedule
+python3 -I tests/check_india_all.py sources       # all 12,556 lines of India's schedule against the annex text and the notification
+python3 -I tests/check_words.py                   # every code in the word list is in both schedules
 python3 -I tests/check_against_n48.py             # product rules against India's origin notification (needs Node.js)
 ```
 
