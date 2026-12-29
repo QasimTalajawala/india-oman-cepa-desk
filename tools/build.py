@@ -10,6 +10,8 @@ Data pipeline (re-run when the schedules change):
   6. ICAI's top-100 list: python3 -I tools/icai.py <list.xls> data/icai_top100.json
   7. India's first-year rates: pdftotext -layout <Notification 20/2026-Customs.pdf> n20.txt, then
      python3 -I tools/n20.py n20.txt data/n20.json (matched to the sample's lines by n20_match below)
+  8. Oman's full schedule: python3 -I tools/oman_all.py annex2B_oman.pdf data/oman_all.json
+  9. data/updates.json holds the date the rates were last checked and the list of updates
 
 usage: python3 -I tools/build.py   (from the project root)
 """
@@ -101,6 +103,17 @@ if __name__ == '__main__':
     n20m, n20s = n20_match(json.loads(sched), json.load(open(root / 'data' / 'n20.json')))
     assert n20s['exc_listed'] == 0 and n20s['none'] == 0, n20s
     hs = [l.strip() for l in open(root / 'data' / 'hs6.txt') if l.strip()]
+    # Oman's lines outside the detailed products, as one tab-separated text: code, index into the rate list, description
+    om_all, rates = json.load(open(root / 'data' / 'oman_all.json')), []
+    om_txt = []
+    for code, desc, base, mod in om_all:
+        if code[:6] in hs:
+            continue
+        if [base, mod] not in rates:
+            rates.append([base, mod])
+        om_txt.append(f"{code}\t{rates.index([base, mod])}\t{desc}")
+    om_js = json.dumps({'n': len(om_all), 'r': rates, 't': '\n'.join(om_txt)}, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    upd = (root / 'data' / 'updates.json').read_text()
     data = json.loads(sched)
     missing = [h for h in hs if h not in data or not data[h]['in'] or not data[h]['om']]
     assert not missing, missing
@@ -112,6 +125,9 @@ if __name__ == '__main__':
     sched = sched.replace('</', '<\\/')
     assert app.count('__SCHED__') == 1 and app.count('__TRADE__') == 1 and app.count('__ICAI__') == 1 and app.count('__N20__') == 1
     app = app.replace('__SCHED__', sched).replace('__TRADE__', trade.replace('</', '<\\/')).replace('__ICAI__', icai.replace('</', '<\\/')).replace('__N20__', json.dumps({k: {f: v for f, v in e.items() if v not in (None, '', [])} for k, e in n20m.items()}, separators=(',', ':')).replace('</', '<\\/'))
+    assert app.count('__OMALL__') == 1 and app.count('__UPD__') == 1
+    app = app.replace('__OMALL__', om_js).replace('__UPD__', upd.replace('</', '<\\/'))
+    head = head.replace('__OMN__', f'{len(om_all):,}').replace('__CHECKED__', json.loads(upd)['checked'])
     page = head + '<script>\n' + app + '\n</script>\n</body>\n</html>\n'
     (root / 'index.html').write_text(page)
     print('index.html', len(page), 'bytes;', len(hs), 'products; Notification 20/2026 matches', n20s)

@@ -52,7 +52,7 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
  // documents: steps done, kept, and cleared
  await p.goto(URL+'#documents');await p.waitForTimeout(250);await p.click('#c-IO0');await p.click('#c-IO1');
  const d1=await txt('#dp-IO');await p.click('#cleardocs');await p.waitForTimeout(100);const d2=await txt('#dp-IO');
- ok(d1==='2 of 9 steps done'&&d2==='0 of 9 steps done','documents progress: '+d1+' / '+d2);
+ ok(d1==='2 of 10 steps done'&&d2==='0 of 10 steps done','documents progress: '+d1+' / '+d2);
 
  // glossary: footer page, and a tap on a code shows its meaning
  await p.click('.fl a[data-t=glossary]');await p.waitForTimeout(250);

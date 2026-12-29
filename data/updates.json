@@ -1,0 +1,21 @@
+{
+ "checked": "29 December 2026",
+ "log": [
+  [
+   "29 December 2026",
+   "Oman's full tariff schedule was added (7,872 lines), so the tool now shows Oman's duty for every HS code. Steps on EIC certificates and medicine approvals were added to the checklist."
+  ],
+  [
+   "27 December 2026",
+   "The rules of origin were matched with India's Notification 48/2026-Customs (N.T.), with no differences."
+  ],
+  [
+   "17 December 2026",
+   "India's rates for CEPA year 1 were added from Notification 20/2026-Customs."
+  ],
+  [
+   "15 December 2026",
+   "The tool was started with 157 products, including all 100 lines on ICAI's list of India's top 100 exports to Oman."
+  ]
+ ]
+}

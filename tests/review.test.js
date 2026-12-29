@@ -10,7 +10,7 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
 
  const search=async()=>{const p=await page();
   // a code outside the sample must never open another product
-  for(const q of ['847130','8471.30.10','730840','85171300','8471','999999']){const r=await p.go(q);ok(r.hash===''&&!r.title&&/is not one of the 157 products covered/.test(r.miss),q+' opened '+r.hash+' '+r.title);
+  for(const q of ['847130','8471.30.10','730840','85171300','8471','999999']){const r=await p.go(q);ok(r.hash===''&&!r.title&&/is not one of the 157 products covered|is not a code in Oman's schedule/.test(r.miss),q+' opened '+r.hash+' '+r.title);
    if(q==='847130')ok(/CTH \+ VA 40%/.test(r.miss),'rule for 8471.30: '+r.miss)}
   // codes that lost a leading zero, and codes India has renumbered
   for(const [q,h] of [['30389','030389'],['80410','080410'],['804','0804'],['8041010','080410'],['31021010','310210'],['0804.10','080410'],['7604','7604'],['27','27']]){const r=await p.go(q);ok(r.hash.startsWith('#hs-'+h),q+' -> '+r.hash)}
