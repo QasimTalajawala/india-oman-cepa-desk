@@ -8,7 +8,7 @@
 <meta name="description" content="Import duty, rules of origin and documents for India-Oman trade under the CEPA. Covers 157 products in detail and the full tariff schedules of both countries.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="India–Oman CEPA Desk">
-<meta property="og:description" content="Import duty, rules of origin and documents for India-Oman trade under the CEPA.">
+<meta property="og:description" content="Know your CEPA duty before you ship. Import duty, rules of origin and documents for India-Oman trade under the CEPA.">
 <meta property="og:url" content="https://qasimtalajawala.github.io/india-oman-cepa-desk/">
 <meta property="og:image" content="https://qasimtalajawala.github.io/india-oman-cepa-desk/docs/preview.png">
 <meta property="og:image:width" content="1200">
@@ -444,8 +444,7 @@ ol.srcs li{margin:6px 0;font-size:15px}
 <header class="band"><div class="wrap">
   <div>
     <a href="#" class="brand" id="brand"><h1><svg class="mark" viewBox="0 0 40 32" aria-hidden="true"><path d="M2 21 C10 29 29 29 37 21 L39 18 C29 23 12 23 1 19Z" fill="currentColor"/><path d="M10 2 L33 16 C27 19 21 20 15 21 C13 14 12 8 10 2Z" fill="currentColor" opacity=".55"/><path d="M8 1 L35 17 M20 22 L19 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>India–Oman CEPA Desk</h1></a>
-    <p class="sub">Import duty, rules of origin and documents for India-Oman trade</p>
-    <p class="tagf">The tool covers 157 products in detail, and the full tariff schedules of India (12,556 lines) and Oman (7,872 lines). The rates were last checked on 29 December 2026.</p>
+    <p class="sub">Know your CEPA duty before you ship</p>
     <noscript><p class="tagf">This tool needs JavaScript to run. The coverage, sources and limitations can be read on <a href="https://github.com/QasimTalajawala/india-oman-cepa-desk#readme">GitHub</a>.</p></noscript>
   </div>
   <div class="ask">
@@ -998,7 +997,7 @@ function natTable(L,n=25){
  const io=S.dir==="IO",rule=x=>ruleCell(psrFor(x.c.slice(0,6))),many=new Set(L.slice(0,n).map(rule)).size>1,R=L.slice(0,n).map(io?omLine:inLine),mis=R.filter(l=>l.n20&&l.n20.w);
  const ref=l=>l.s&&l.n20.t?`<span class="src sn">Table ${l.n20.t}, S.No ${esc(l.s)}</span>`:"";
  return `<div class="scroll omall${many?" r5":""}"><table class="stack"><thead><tr><th>National line</th><th>Description (official)</th><th>Duty without CEPA</th><th>CEPA duty this year</th>${many?"<th>Rule of origin</th>":""}</tr></thead><tbody>${R.map(l=>`<tr><td data-l="National line"><span class="hs">${fh8(l.h8)}</span></td><td data-l="Description">${esc(short(l.d.replace(/ +(?=[),;])/g,""),180))}</td><td data-l="Duty without CEPA">${esc(natBase(l))}</td><td data-l="CEPA duty this year"><b>${esc(natCell(l))}</b> ${l.n20&&l.n20.k==="n"?"":badge(l.ns)}${ref(l)}</td>${many?`<td data-l="Rule of origin">${esc(rule({c:l.h8}))}</td>`:""}</tr>`).join("")}</tbody></table></div>
- <p class="src">${L.length>n?`The first ${n} of ${L.length} lines are shown. Please enter a longer HS code or one more word to see fewer lines. `:""}The duty without CEPA is the MFN rate on 1 April 2022. ${io||!R.some(l=>l.s)?"":`${Y1?"The CEPA duty is from Notification 20/2026-Customs. Please quote its table and serial number on the Bill of Entry. ":`The CEPA duty is projected from the agreement and from Notification 20/2026-Customs, which was for ${YR1}. `}`}${mis.map(l=>`The notification prints the code of S.No ${esc(l.s)} as ${l.n20.w}, which appears to be a misprint for ${fh8(l.h8)}. `).join("")}${srcl(io?["a2b"]:["a2a","n20"])}</p>`;
+ <p class="src">${L.length>n?`The first ${n} of ${L.length} lines are shown. Please enter a longer HS code or one more word to see fewer lines. `:""}The duty without CEPA is the MFN rate on 1 April 2022. ${io||!R.some(l=>l.s)?"":`${Y1?"The CEPA duty is from Notification 20/2026-Customs. Please quote its table and serial number on the Bill of Entry. ":`The CEPA duty is projected from the agreement and from Notification 20/2026-Customs, which was for ${YR1}. `}`}${mis.map(l=>`The notification prints the code of S.No ${esc(l.s)} as ${l.n20.w}, which appears to be a misprint for ${fh8(l.h8)}. `).join("")}The rates were last checked on ${esc(UPD.checked)}. ${srcl(io?["a2b"]:["a2a","n20"])}</p>`;
 }
 const usd=v=>"US$"+(v>=1000?(v/1000).toFixed(2)+" bn":(v>=10?v.toFixed(1):v.toFixed(2))+" m");
 function tradeTxt(h){

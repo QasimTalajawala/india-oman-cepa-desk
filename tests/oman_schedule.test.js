@@ -13,5 +13,8 @@ for(const [d,q,w] of T){const [h,t,o]=await go(d,q);ok(w.test(t)&&h==='',d+' '+q
 {const [,t]=await go('OI','turmeric');ok(/No CEPA rate/.test(t)&&!/quote its table/.test(t),'asks for a serial number on excluded lines')}
 await go('OI','8471.30');await p.click('#d-IO');await p.waitForTimeout(100);ok(/8471\.30\.00/.test(await p.innerText('#res')),'changing the direction did not show the duty in Oman');
 const [h]=await go('IO','ceramic tiles');ok(/^#hs-69/.test(h),'a covered product still opens: '+h);
-const n=await p.evaluate(()=>document.querySelector('.tagf').textContent);ok(/12,556 lines/.test(n)&&/7,872 lines/.test(n)&&!/__/.test(n),n);
+// the header stays clean: the title and one line. The coverage is on Data and sources, and the date is under the rates
+{const [,t]=await go('OI','8471.30');ok(/The rates were last checked on \d+ \w+ 20\d\d/.test(t),'no date under the rates')}
+await p.click('#brand');const hd=await p.evaluate(()=>document.querySelector('header').innerText);ok(/Know your CEPA duty before you ship/.test(hd)&&!/checked|lines/.test(hd),'header: '+hd.slice(0,200));
+await p.goto(URL+'#data');await p.waitForTimeout(200);const n=await p.evaluate(()=>document.querySelector('#datain').innerText);ok(/12,556 lines/.test(n)&&/7,872 lines/.test(n)&&!/__/.test(n),n.slice(0,300));
 console.log(bad.length||errs.length?'FAIL oman':'OK both schedules',bad,errs);await b.close();process.exit(bad.length||errs.length?1:0)})();
